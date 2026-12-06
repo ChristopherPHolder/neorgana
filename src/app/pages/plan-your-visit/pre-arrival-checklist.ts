@@ -109,14 +109,14 @@ const ITEMS: readonly ChecklistItem[] = [
     }
     .bar {
       height: 6px;
-      border-radius: 100px;
+      border-radius: 999px;
       background: var(--line);
       overflow: hidden;
     }
     .bar span {
       display: block;
       height: 100%;
-      background: var(--leaf);
+      background: var(--ok);
       transition: width 0.25s var(--ease);
     }
     fieldset {
@@ -139,7 +139,7 @@ const ITEMS: readonly ChecklistItem[] = [
       width: 1.5rem;
       height: 1.5rem;
       margin: 0.95rem 0 0;
-      accent-color: var(--leaf-text);
+      accent-color: var(--ink);
       cursor: pointer;
     }
     .item label {

@@ -4,11 +4,23 @@
 
 .block {
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* A hairline between two plain blocks; a tinted block is an inset sheet instead. */
+.block:not(.tint) + .block:not(.tint) {
   border-top: 1px solid var(--line);
 }
 
 .block.tint {
+  margin-block: clamp(0.5rem, 2vw, 1.5rem);
+  margin-inline: var(--sheet-inset);
+  border-radius: var(--radius-xl);
   background: var(--wash);
+}
+
+.block.tint .wrap {
+  max-width: calc(var(--max) - 2 * var(--sheet-inset));
+  padding-inline: calc(var(--gutter) - var(--sheet-inset));
 }
 
 .split {
@@ -63,11 +75,11 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1.5px solid var(--rose-deep);
+  border: 1.5px solid var(--action-deep);
   border-radius: 50%;
   font-family: var(--disp);
-  font-weight: 600;
-  color: var(--rose-deep);
+  font-weight: 500;
+  color: var(--action-deep);
 }
 
 /* ---------- Factors ---------- */
@@ -93,7 +105,7 @@
 .factors dt {
   font-family: var(--disp);
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
 }
 

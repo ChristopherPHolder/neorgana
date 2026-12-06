@@ -10,7 +10,7 @@
     @for (s of steps; track s.n) {
       <li>
         <a routerLink="." [fragment]="'step-' + s.n">
-          <span class="dot" aria-hidden="true">0{{ s.n }}</span>
+          <span class="dot" aria-hidden="true">{{ s.n }}</span>
           <span class="ov-name"
             ><span class="visually-hidden">Step {{ s.n }}: </span>{{ s.name }}</span
           >
@@ -41,7 +41,7 @@
       @for (s of steps; track s.n) {
         @let d = detail(s);
         <li [id]="'step-' + s.n">
-          <span class="dot" aria-hidden="true">0{{ s.n }}</span>
+          <span class="dot" aria-hidden="true">{{ s.n }}</span>
           <div class="step">
             <div class="step-head">
               <h3 class="h3"><span class="visually-hidden">Step {{ s.n }}: </span>{{ s.name }}</h3>

@@ -5,9 +5,10 @@ import { MoreLink } from './more-link';
 import { Tm } from './tm';
 
 /**
- * The four protocol stages, in order. Each stage keeps its number, name and
- * thread together: a cross-stitch flower in the stage colour beside an Ink
- * numeral. The colour is never the only marker (manual, "Colour").
+ * The four protocol stages, in order, as one ruled row: each stage sits under
+ * its part of a single rule that runs from rose to blue along the logo's
+ * gradient, with a large Ink numeral. Colour is never the only marker
+ * (manual, "Colour"): the numeral and the name carry the order.
  */
 @Component({
   selector: 'section[appHomeStages]',
@@ -15,7 +16,7 @@ import { Tm } from './tm';
   imports: [RouterLink, MoreLink, Tm],
   template: `
     <div class="wrap">
-      <div class="head">
+      <div class="head split">
         <h2 class="h2" id="home-stages">The Neorgana paediatric protocol</h2>
         <p class="lede">
           Four stages, in the same order for every child. Preparation continues until your child is
@@ -24,8 +25,8 @@ import { Tm } from './tm';
       </div>
       <ol class="stages">
         @for (s of stages; track s.n) {
-          <li [style.--c]="'var(--' + s.colour + ')'">
-            <span class="n" aria-hidden="true"><span class="flower"></span>{{ s.n }}</span>
+          <li [style.--c]="'var(--stage-' + s.n + ')'">
+            <span class="n" aria-hidden="true">{{ s.n }}</span>
             <h3 class="h3">
               <span class="visually-hidden">Stage {{ s.n }}: </span><app-tm [text]="s.name" />
             </h3>
@@ -41,59 +42,59 @@ import { Tm } from './tm';
       display: block;
     }
     .head {
-      max-width: 44rem;
-      margin-bottom: clamp(2rem, 5vw, 3rem);
+      display: grid;
+      gap: 0 3rem;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .head .lede {
+      margin-bottom: 0;
     }
     .stages {
       display: grid;
-      gap: 2rem;
-      margin: 0 0 2rem;
+      gap: 2.5rem 0;
+      margin: 0 0 2.5rem;
       padding: 0;
       list-style: none;
     }
     .stages li {
-      padding: 1.5rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--card);
+      padding: 1.5rem 0 0;
+      border-top: 3px solid var(--c);
     }
     .n {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      font-family: var(--disp);
-      font-weight: 800;
-      font-size: clamp(2.75rem, 5vw, 3.5rem);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      display: block;
+      margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
+      font: 500 clamp(2.75rem, 5vw, 4rem) / 1 var(--disp);
+      letter-spacing: -0.04em;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
-    }
-    .flower {
-      width: 2.625rem;
-      height: 2.625rem;
-      background: var(--c);
-      mask: url('/img/stitch/flower.svg') center / contain no-repeat;
     }
     .h3 {
       margin-bottom: 0.6rem;
     }
     .stages p {
+      max-width: 34ch;
       margin: 0;
+      font-size: 0.9375rem;
       color: var(--ink-2);
       text-wrap: pretty;
     }
     @media (min-width: 40rem) {
       .stages {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 1.5rem;
+      }
+      .stages li {
+        padding-right: 1.75rem;
+      }
+    }
+    @media (min-width: 60rem) {
+      .head {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: end;
       }
     }
     @media (min-width: 64rem) {
       .stages {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        column-gap: 1rem;
       }
     }
   `,

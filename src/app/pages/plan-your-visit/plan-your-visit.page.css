@@ -28,7 +28,7 @@
   min-height: 44px;
   padding: 0 1rem;
   border: 1px solid var(--line-strong);
-  border-radius: 100px;
+  border-radius: 999px;
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 600;
@@ -64,10 +64,10 @@
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1.5px solid var(--rose-deep);
+  border: 1.5px solid var(--action-deep);
   border-radius: 50%;
-  color: var(--rose-deep);
-  font: 600 1rem/1 var(--disp);
+  color: var(--action-deep);
+  font: 500 1rem/1 var(--disp);
 }
 
 .steps p {
@@ -93,7 +93,7 @@
 }
 
 .ticks li::marker {
-  color: var(--rose-deep);
+  color: var(--action-deep);
 }
 
 .stages {
@@ -113,26 +113,32 @@
 }
 
 .num {
-  display: block;
-  margin-bottom: 0.75rem;
-  font: 600 2.25rem/1 var(--disp);
-  letter-spacing: -0.03em;
+  display: grid;
+  margin-bottom: 1.25rem;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--c, var(--line-strong));
+  border-radius: 50%;
+  font: 500 1.125rem/1 var(--disp);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
-.coral .num {
-  color: var(--coral);
+.coral {
+  --c: var(--stage-1);
 }
 
-.cornflower .num {
-  color: var(--cornflower);
+.cornflower {
+  --c: var(--stage-2);
 }
 
-.leaf .num {
-  color: var(--leaf);
+.leaf {
+  --c: var(--stage-3);
 }
 
-.mustard .num {
-  color: var(--mustard-text);
+.mustard {
+  --c: var(--stage-4);
 }
 
 .stages p {

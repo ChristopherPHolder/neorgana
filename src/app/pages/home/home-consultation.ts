@@ -16,7 +16,19 @@ import { CONTACT } from '../../content/site';
           your child. Bring every question you have. None of them is a burden.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+          <a class="btn btn-primary btn-hero" routerLink="/consultation">
+            Book a consultation
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M4 10h11M11 5.5 15.5 10 11 14.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
         </div>
         <p class="aside">
           You may add your child's medical records when you book, if you wish. Only the clinical
@@ -61,38 +73,26 @@ import { CONTACT } from '../../content/site';
     .lede {
       margin-bottom: 2rem;
     }
-    .btn-primary {
-      box-shadow: none;
-    }
     .aside {
       max-width: 52ch;
-      margin: 1.5rem 0 0;
+      margin: 1.75rem 0 0;
       font-size: 0.9375rem;
       color: var(--on-field-2);
     }
-    .aside a {
-      color: var(--paper);
-    }
-    .aside a:hover {
-      color: var(--pink);
-    }
     .terms {
       margin: 0;
-      border-top: 1px solid #ffffff40;
+      border-top: 1px solid var(--line);
     }
     .terms div {
       display: grid;
       grid-template-columns: 8rem minmax(0, 1fr);
       gap: 1rem;
       align-items: baseline;
-      padding-block: 1rem;
-      border-bottom: 1px solid #ffffff26;
+      padding-block: 1.1rem;
+      border-bottom: 1px solid var(--line);
     }
     dt {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 0.875rem;
       color: var(--on-field-2);
     }
     dd {
@@ -101,6 +101,12 @@ import { CONTACT } from '../../content/site';
       font-weight: 500;
       font-size: 1.25rem;
       line-height: 1.3;
+      letter-spacing: -0.012em;
+    }
+    @media (max-width: 30rem) {
+      .actions .btn {
+        width: 100%;
+      }
     }
     @media (min-width: 60rem) {
       .cta {

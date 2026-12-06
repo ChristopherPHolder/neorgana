@@ -55,17 +55,18 @@ import { MoreLink } from './more-link';
       gap: 0 1.75rem;
     }
     figure {
-      margin: 0 0 1.5rem;
+      margin: 0 0 1.75rem;
     }
     blockquote {
-      margin: 1rem 0 1rem;
+      margin: 1.25rem 0 1.25rem;
     }
     blockquote p {
       margin: 0;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-      line-height: 1.25;
+      font-family: var(--disp);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
       text-wrap: pretty;
     }
     figcaption {
@@ -74,7 +75,6 @@ import { MoreLink } from './more-link';
     }
     .disclaimer {
       margin: 0;
-      background: var(--card);
     }
     @media (min-width: 60rem) {
       .stories {

@@ -23,9 +23,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     :host {
       display: inline-block;
       padding-block: 0.625rem;
-      font-weight: 600;
+      font-weight: 550;
       line-height: 1.5;
-      color: var(--rose-deep);
+      color: var(--action-deep);
       text-decoration: none;
     }
     .t {
@@ -39,7 +39,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       transition: transform 0.25s var(--ease);
     }
     :host(:hover) {
-      color: var(--plum);
+      color: var(--action-dark);
     }
     :host(:hover) svg {
       transform: translateX(3px);

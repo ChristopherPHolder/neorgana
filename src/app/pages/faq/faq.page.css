@@ -31,7 +31,7 @@
   min-height: 44px;
   padding: 0.4rem 1rem;
   border: 1px solid var(--line-strong);
-  border-radius: 100px;
+  border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--ink);
@@ -73,7 +73,7 @@
   justify-content: space-between;
   min-height: 48px;
   padding: 1.1rem 0;
-  font: 600 clamp(1.0625rem, 1.6vw, 1.1875rem) / 1.35 var(--disp);
+  font: 500 clamp(1.0625rem, 1.6vw, 1.1875rem) / 1.35 var(--disp);
   letter-spacing: -0.005em;
   list-style: none;
   cursor: pointer;
@@ -84,7 +84,7 @@
 }
 
 .qa summary:hover .q {
-  color: var(--rose-deep);
+  color: var(--action-deep);
 }
 
 .mark {
@@ -159,7 +159,7 @@
   }
 
   .topics a:hover {
-    color: var(--rose-deep);
+    color: var(--action-deep);
     text-decoration: underline;
   }
 }

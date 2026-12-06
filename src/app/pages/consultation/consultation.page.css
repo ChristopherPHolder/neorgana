@@ -28,7 +28,7 @@
 .facts strong {
   font-family: var(--disp);
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
 }
 
@@ -96,12 +96,12 @@ button.step:hover .name {
   background: var(--card);
 }
 .done .num {
-  border-color: var(--rose-deep);
-  color: var(--rose-deep);
+  border-color: var(--action-deep);
+  color: var(--action-deep);
 }
 .current .num {
-  border-color: var(--rose-deep);
-  background: var(--rose-deep);
+  border-color: var(--action-deep);
+  background: var(--action-deep);
   color: #fff;
 }
 .current .step {
@@ -203,16 +203,15 @@ fieldset {
 .not-sent {
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem;
-  border: 1.5px solid var(--coral-text);
-  border-left-width: 6px;
-  border-radius: var(--radius-s);
-  background: #d4105a0d;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-wash);
   outline: none;
   scroll-margin-top: calc(var(--hdr) + 1.5rem);
 }
 .summary:focus-visible,
 .not-sent:focus-visible {
-  box-shadow: 0 0 0 3px #b00c4c40;
+  box-shadow: 0 0 0 3px #b3261e40;
 }
 .sum-h {
   margin: 0 0 0.5rem;
@@ -226,7 +225,7 @@ fieldset {
   margin-bottom: 0.35rem;
 }
 .summary a {
-  color: var(--coral-text);
+  color: var(--ink);
 }
 
 /* Records */
@@ -245,8 +244,8 @@ fieldset {
   border-radius: var(--radius);
 }
 .drop.over {
-  border-color: var(--rose-deep);
-  background: #d4105a14;
+  border-color: var(--action-deep);
+  background: var(--action-wash);
 }
 .drop-hint {
   font-size: 0.875rem;
@@ -291,14 +290,14 @@ fieldset {
   border: 0;
   background: none;
   font: 600 0.875rem/1 var(--body);
-  color: var(--rose-deep);
+  color: var(--action-deep);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
 .remove:hover,
 .change:hover {
-  color: var(--plum);
+  color: var(--action-dark);
 }
 .placeholder-note {
   margin-top: 1rem;
@@ -327,15 +326,15 @@ fieldset {
   cursor: pointer;
 }
 .choice:has(:checked) {
-  border-color: var(--rose-deep);
-  background: #d4105a14;
+  border-color: var(--action-deep);
+  background: var(--action-wash);
 }
 .choice input {
   width: 1.25rem;
   height: 1.25rem;
   margin: 0.1rem 0 0;
   flex: none;
-  accent-color: var(--rose-deep);
+  accent-color: var(--action-deep);
 }
 .choice strong {
   display: block;
@@ -432,6 +431,6 @@ fieldset {
   display: block;
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem;
-  border: 1.5px solid var(--coral-text);
+  border: 1.5px solid var(--ink);
   border-radius: var(--radius-s);
 }

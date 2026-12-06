@@ -18,7 +18,7 @@ import { HomeTeam } from './home-team';
  * people, the places, family stories with the disclaimer, then the booking.
  *
  * Each section is its own component on a native <section>, so the shared
- * `.section + .section` rule draws the dividers between them.
+ * `.section` rules set the space between them and turn tinted ones into sheets.
  */
 @Component({
   selector: 'app-home-page',
@@ -43,7 +43,7 @@ import { HomeTeam } from './home-team';
     <section appHomeCustody class="section tint" aria-labelledby="home-custody"></section>
     <section appHomeChildren class="section" aria-labelledby="home-children"></section>
     <section appHomeOversight class="section" aria-labelledby="home-oversight"></section>
-    <section appHomeStages class="section tint" aria-labelledby="home-stages"></section>
+    <section appHomeStages class="section" aria-labelledby="home-stages"></section>
     <section appHomeTeam class="section" aria-labelledby="home-team"></section>
     <section appHomeLocations class="section tint" aria-labelledby="home-locations"></section>
     <section appHomeStories class="section" aria-labelledby="home-stories"></section>

@@ -2,10 +2,33 @@
 @import './app/ui/ui.css';
 
 /*
- * Brand faces, self-hosted from the live programme site (all SIL OFL 1.1).
- * Bricolage Grotesque for display, Inter for text and interface, Newsreader
- * Italic for quotations and family stories.
+ * Faces, self-hosted (all SIL OFL 1.1). Host Grotesk for display, Inter for
+ * text and interface. Bricolage Grotesque and Newsreader Italic stay for the
+ * brand manual at /brand, which documents the live programme site's type.
  */
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/host-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/host-grotesk-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @font-face {
   font-family: 'Bricolage Grotesque';
   font-style: normal;
@@ -99,13 +122,13 @@
 }
 
 /*
- * Site tokens: the "counted thread" world (DESIGN.md). White cotton ground,
- * an añil (indigo-cobalt) field that carries the hero, the closing call and
- * the footer, and four thread colours. Measured (WCAG 2.2 AA):
- *   Ink 17.4, Ink 2 10.1, Muted Text 6.6 on Cotton; Action Deep 7.0 on Cotton;
- *   white 5.2 on Action; white 10.7 and Marigold 6.5 on Field; Ink 10.5 on
- *   Marigold; Muted 4.3 on Cotton for control borders (SC 1.4.11).
- * Thread colours mark numerals, markers and stitches, never small text.
+ * Site tokens: the "daylight" system (DESIGN.md). White ground, charcoal
+ * ink, cool grey sheets; the logo's blue is the one action colour and its
+ * soft rose a quiet secondary tint. Measured (WCAG 2.2 AA):
+ *   Ink 17.6, Ink 2 8.9, Muted Text 5.9 on white; Action Deep 7.0 on white;
+ *   white 5.2 on Action; Muted 3.2 on white for control borders (SC 1.4.11);
+ *   On Field 2 10.2 and Field Accent 10.4 on Field.
+ * Stage, status and ring colours mark things; they never carry small text.
  * Light only at launch (D16).
  */
 :root {
@@ -113,67 +136,63 @@
 
   --paper: #ffffff;
   --card: #ffffff;
-  --wash: #f2f3fb;
-  --ink: #16163a;
-  --ink-2: #3c3e66;
-  --muted: #7577a0;
-  --muted-text: #585a7e;
-  --line: #16163a1f;
+  --wash: #f3f6fa;
+  --ink: #14181d;
+  --ink-2: #434b56;
+  --muted: #8791a0;
+  --muted-text: #5d6672;
+  --line: #14181d1a;
   --line-strong: var(--muted);
 
-  /* The field: añil. White and Marigold read on it; Action does not. */
-  --field: #1f2f9e;
-  --field-deep: #172378;
+  /* Action: the blue of the logo's "o". Action Deep for links and text. */
+  --action: #386eb0;
+  --action-deep: #2b5a96;
+  --action-dark: #1f4576;
+  --action-wash: #eaf1f9;
+
+  /* The logo's soft rose: a tint and a marker, never text on white. */
+  --rose: #e29d9a;
+  --rose-wash: #fbf1f0;
+
+  /* The field: a charcoal sheet for the closing call and a few key statements. */
+  --field: #14181d;
   --on-field: #ffffff;
-  --on-field-2: #c9d0ff;
+  --on-field-2: #b9c2ce;
+  --field-accent: #a9c8ec;
 
-  /* Action: bugambilia. Buttons on Cotton; Action Deep for links and text. */
-  --action: #d4105a;
-  --action-deep: #b00c4c;
-  --action-dark: #8a0a3c;
+  /* Status: markers and tints beside a written label, never colour alone. */
+  --ok: #1f7a5c;
+  --ok-wash: #e6f3ee;
+  --pending: #a8690a;
+  --pending-wash: #fbf1dd;
+  --danger: #b3261e;
+  --danger-wash: #fbecea;
 
-  /* Thread colours. */
-  --marigold: #ffbf1f;
-  --marigold-wash: #fff4d6;
-  --emerald: #0e8a5f;
-  --cobalt: #2f4fd8;
+  /*
+   * Protocol stages run along the logo's gradient, rose to blue, so the
+   * colour itself reads as progress. Markers only; numerals and names in Ink.
+   */
+  --stage-1: #dc8f8c;
+  --stage-2: #b583a4;
+  --stage-3: #7d7bb1;
+  --stage-4: #386eb0;
 
-  /* Protocol stages: numerals (24px or more) and markers only. Names in Ink. */
-  --stage-1: var(--action);
-  --stage-2: var(--cobalt);
-  --stage-3: var(--emerald);
-  --stage-4: #e8a200;
+  /* The ring: the logo's "o", rose to blue. */
+  --ring: linear-gradient(135deg, #e29d9a, #386eb0);
 
-  /* Earlier names, kept so every page follows the new world. */
-  --rose: var(--action);
-  --rose-deep: var(--action-deep);
-  --plum: var(--action-dark);
-  --pink: var(--marigold);
-  --rose-wash: var(--marigold-wash);
-  --coral: var(--stage-1);
-  --cornflower: var(--stage-2);
-  --leaf: var(--stage-3);
-  --mustard: var(--stage-4);
-  --coral-text: var(--ink);
-  --cornflower-text: var(--ink);
-  --leaf-text: var(--ink);
-  --mustard-text: var(--ink);
-
-  --stitch-band: url('/img/stitch/band.svg');
-  --stitch-hem: url('/img/stitch/hem.svg');
-
-  --disp: 'Bricolage Grotesque', system-ui, sans-serif;
+  --disp: 'Host Grotesk', system-ui, sans-serif;
   --body: 'Inter', system-ui, sans-serif;
-  --serif: 'Newsreader', Georgia, serif;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-s: 4px;
-  --radius: 8px;
-  --radius-l: 14px;
-  --max: 76rem;
-  --gutter: clamp(1rem, 4vw, 3rem);
+  --radius-s: 10px;
+  --radius: 16px;
+  --radius-l: 24px;
+  --radius-xl: clamp(1.5rem, 3.2vw, 2.5rem);
+  --max: 80rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --sheet-inset: clamp(0.5rem, 1.25vw, 1.25rem);
   --measure: 68ch;
-  --hdr: 4.25rem;
+  --hdr: 4.5rem;
 }
 
 *,
@@ -185,6 +204,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--hdr) + 1rem);
+  scrollbar-color: #c3cad4 transparent;
+  accent-color: var(--action);
+  caret-color: var(--action);
 }
 
 body {
@@ -205,20 +227,14 @@ svg {
 }
 
 ::selection {
-  background: var(--marigold);
+  background: #cfe0f4;
   color: var(--ink);
 }
 
-html {
-  scrollbar-color: var(--muted) var(--wash);
-  accent-color: var(--action);
-  caret-color: var(--action);
-}
-
 :focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -229,6 +245,16 @@ html {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+ * The fill of a ring marker, registered so it can animate as a colour when a
+ * custody step lights up.
+ */
+@property --ring-fill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
 }
 
 /* Printing (checklists, the clinician handover): the page only, no site frame. */

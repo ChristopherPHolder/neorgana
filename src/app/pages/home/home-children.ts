@@ -28,10 +28,10 @@ import { MoreLink } from './more-link';
         <!-- Photograph from the live programme site; family consent for web use is open decision D14. -->
         <img
           class="photo"
-          src="/img/neorgana-therapy-mirror.webp"
-          alt="A small boy in glasses standing at a table in a therapy room, with a treadmill and walking frame behind him."
-          width="1600"
-          height="1200"
+          src="/img/neorgana-hero-play.webp"
+          alt="A boy in glasses reaching to stack bright plastic rings on a soft play block during a therapy session."
+          width="1036"
+          height="1295"
           loading="lazy"
         />
         <h3 class="h3">Regeneration is more than cell administration</h3>
@@ -67,7 +67,9 @@ import { MoreLink } from './more-link';
       --pad: clamp(1.25rem, 3vw, 2rem);
       overflow: clip;
       padding: 0 var(--pad) var(--pad);
+      border: 0;
       border-radius: var(--radius-l);
+      background: var(--wash);
     }
     .photo {
       display: block;
@@ -75,8 +77,9 @@ import { MoreLink } from './more-link';
       max-width: none;
       height: auto;
       aspect-ratio: 16 / 10;
-      margin: 0 calc(-1 * var(--pad)) 1.5rem;
+      margin: 0 calc(-1 * var(--pad)) 1.75rem;
       object-fit: cover;
+      object-position: 50% 30%;
     }
     .panel p {
       margin: 0 0 1.25rem;
@@ -91,8 +94,9 @@ import { MoreLink } from './more-link';
       list-style: none;
     }
     .therapies .chip {
-      font-size: 0.875rem;
       padding: 0.45em 1em;
+      background: var(--card);
+      font-size: 0.875rem;
     }
     @media (min-width: 60rem) {
       .split {
@@ -101,7 +105,7 @@ import { MoreLink } from './more-link';
         align-items: center;
       }
       .panel {
-        --pad: 2.5rem;
+        --pad: 2.25rem;
       }
     }
   `,

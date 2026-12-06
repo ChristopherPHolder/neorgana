@@ -52,15 +52,15 @@ fieldset {
   cursor: pointer;
 }
 .topic:has(:checked) {
-  border-color: var(--rose-deep);
-  background: #d4105a14;
+  border-color: var(--action-deep);
+  background: var(--action-wash);
 }
 .topic input {
   width: 1.25rem;
   height: 1.25rem;
   margin: 0.1rem 0 0;
   flex: none;
-  accent-color: var(--rose-deep);
+  accent-color: var(--action-deep);
 }
 .topic strong {
   display: block;
@@ -84,14 +84,13 @@ fieldset {
 .summary {
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem;
-  border: 1.5px solid var(--coral-text);
-  border-left-width: 6px;
-  border-radius: var(--radius-s);
-  background: #d4105a0d;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-wash);
   outline: none;
 }
 .summary:focus-visible {
-  box-shadow: 0 0 0 3px #b00c4c40;
+  box-shadow: 0 0 0 3px #b3261e40;
 }
 .sum-h {
   margin: 0 0 0.5rem;
@@ -102,7 +101,7 @@ fieldset {
   padding-left: 1.2rem;
 }
 .summary a {
-  color: var(--coral-text);
+  color: var(--ink);
 }
 
 .privacy {
@@ -138,7 +137,7 @@ fieldset {
 .email {
   font-family: var(--disp);
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 .places {
@@ -167,6 +166,6 @@ fieldset {
   display: block;
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem;
-  border: 1.5px solid var(--coral-text);
+  border: 1.5px solid var(--ink);
   border-radius: var(--radius-s);
 }

@@ -29,9 +29,8 @@
 .no-medical {
   margin: 0 0 1.75rem;
   padding: 0.85rem 1rem;
-  border-left: 3px solid var(--rose-deep);
-  border-radius: 0 var(--radius-s) var(--radius-s) 0;
-  background: #d4105a14;
+  border-radius: var(--radius);
+  background: var(--action-wash);
   font-weight: 500;
   line-height: 1.5;
 }
@@ -61,7 +60,7 @@
 .count {
   margin: 0;
   font-size: 0.9375rem;
-  color: var(--coral-text);
+  color: var(--ink);
 }
 
 .count:empty {
@@ -81,7 +80,7 @@
   height: 2.75rem;
   margin-bottom: 1rem;
   fill: none;
-  stroke: var(--leaf-text);
+  stroke: var(--ink);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;

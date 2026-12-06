@@ -78,7 +78,7 @@
     <ol class="stages" role="list">
       @for (s of stages; track s.n) {
         <li [class]="s.colour">
-          <span class="num" aria-hidden="true">0{{ s.n }}</span>
+          <span class="num" aria-hidden="true">{{ s.n }}</span>
           <h3 class="h3"><span class="visually-hidden">Stage {{ s.n }}: </span>{{ s.name }}</h3>
           <p>{{ s.summary }}</p>
         </li>
