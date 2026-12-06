@@ -1,0 +1,187 @@
+<app-page-header
+  title="Contact"
+  lede="Write to the programme team about anything that is not yet clear. A real person will read it and reply within 2 business days."
+/>
+
+<div class="wrap layout">
+  <div class="panel main">
+    @if (sent()) {
+      <div class="done">
+        <h2 class="h2" #doneHeading tabindex="-1">Message Received</h2>
+        <p class="lede">
+          We have your message. A real person will read it and reply within 2 business days.
+        </p>
+        <p>We will write to {{ form().email }}.</p>
+        <p class="placeholder-note">
+          Preview site: no message service is connected yet (open decision D19), so nothing was
+          sent.
+        </p>
+        <p>
+          To reach the team now, <a [href]="mailto()">open this message in your email app</a>. It
+          goes to {{ contact.email }}.
+        </p>
+        <button type="button" class="btn btn-ghost" (click)="startAgain()">
+          Write another message
+        </button>
+      </div>
+    } @else {
+      <noscript class="no-js"
+        >This form needs JavaScript, which is turned off in your browser. Write to
+        {{ contact.email }} instead; a real person will reply within 2 business days.</noscript
+      >
+      <form novalidate (submit)="onSubmit($event)" aria-labelledby="ct-h">
+        <h2 class="h2" id="ct-h">Write to Us</h2>
+
+        @if (errors().length) {
+          <div class="summary" #summary tabindex="-1" aria-labelledby="ct-sum-h">
+            <h3 class="sum-h" id="ct-sum-h">
+              {{ errors().length === 1 ? 'One thing' : errors().length + ' things' }} to check
+              before you send
+            </h3>
+            <ul>
+              @for (e of errors(); track e.id) {
+                <li>
+                  <a [attr.href]="'#' + e.id" (click)="jump($event, e.id)">{{ e.message }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        <fieldset
+          class="field"
+          [attr.aria-describedby]="err('ct-topic-0') ? 'ct-topic-0-err' : null"
+        >
+          <legend>What is it about? <span class="req">Required</span></legend>
+          <div class="topics">
+            @for (t of topics; track t.name; let i = $index) {
+              <label class="topic">
+                <input
+                  type="radio"
+                  name="ct-topic"
+                  [id]="'ct-topic-' + i"
+                  [checked]="form().topic === t.name"
+                  [attr.aria-invalid]="err('ct-topic-0') ? true : null"
+                  (change)="set('topic', t.name)"
+                />
+                <span>
+                  <strong>{{ t.name }}</strong>
+                  <span class="note">{{ t.note }}</span>
+                </span>
+              </label>
+            }
+          </div>
+          @if (err('ct-topic-0'); as e) {
+            <p class="error" id="ct-topic-0-err">{{ e }}</p>
+          }
+        </fieldset>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="ct-name">Your name <span class="req">Required</span></label>
+            <input
+              id="ct-name"
+              class="input"
+              type="text"
+              autocomplete="name"
+              [value]="form().name"
+              (input)="set('name', value($event))"
+              [attr.aria-invalid]="err('ct-name') ? true : null"
+              [attr.aria-describedby]="describedBy('ct-name')"
+            />
+            @if (err('ct-name'); as e) {
+              <p class="error" id="ct-name-err">{{ e }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="ct-email">Email <span class="req">Required</span></label>
+            <input
+              id="ct-email"
+              class="input"
+              type="email"
+              autocomplete="email"
+              spellcheck="false"
+              [value]="form().email"
+              (input)="set('email', value($event))"
+              [attr.aria-invalid]="err('ct-email') ? true : null"
+              [attr.aria-describedby]="describedBy('ct-email')"
+            />
+            @if (err('ct-email'); as e) {
+              <p class="error" id="ct-email-err">{{ e }}</p>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ct-message">Your message <span class="req">Required</span></label>
+          <p class="help" id="ct-message-help">
+            Please do not include medical details or records here. To share records,
+            <a routerLink="/consultation">book a consultation</a>: only the clinical team reviews
+            them.
+          </p>
+          <textarea
+            id="ct-message"
+            class="textarea"
+            rows="6"
+            [value]="form().message"
+            (input)="set('message', value($event))"
+            [attr.aria-invalid]="err('ct-message') ? true : null"
+            [attr.aria-describedby]="describedBy('ct-message', true)"
+          ></textarea>
+          @if (err('ct-message'); as e) {
+            <p class="error" id="ct-message-err">{{ e }}</p>
+          }
+        </div>
+
+        <p class="small privacy">
+          {{ contact.entity }} uses your name and email only to reply to this message, and asks for
+          no health information here. To have them deleted, write to {{ contact.email }}. More in
+          the <a routerLink="/privacy-policy">privacy policy</a>.
+        </p>
+
+        <div class="send">
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="small">
+            Prefer your own email?
+            <a [href]="mailto()">Write to {{ contact.email }}</a>
+          </p>
+        </div>
+      </form>
+    }
+  </div>
+
+  <aside class="aside">
+    <section aria-labelledby="ct-direct">
+      <h2 class="h3" id="ct-direct">Write Directly</h2>
+      <p>
+        <a class="email" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      </p>
+      <p class="small">We reply {{ contact.responseTime }}.</p>
+    </section>
+
+    <section aria-labelledby="ct-book">
+      <h2 class="h3" id="ct-book">Ready to Talk?</h2>
+      <p class="small">
+        A complimentary one-hour consultation, by video or telephone. There is no obligation.
+      </p>
+      <a class="btn btn-ghost" routerLink="/consultation">Book a consultation</a>
+    </section>
+
+    <section aria-labelledby="ct-where">
+      <h2 class="h3" id="ct-where">Where the Programme Runs</h2>
+      <ul class="places">
+        @for (l of locations; track l.slug) {
+          <li>
+            <a [routerLink]="['/locations', l.slug]">{{ l.name }}</a>
+            <span class="small">{{ l.country }} · {{ statusWords[l.status] }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="ct-who">
+      <h2 class="h3" id="ct-who">Who We Are</h2>
+      <p class="small">{{ contact.entity }}, {{ contact.city }}.</p>
+    </section>
+  </aside>
+</div>

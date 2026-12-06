@@ -1,0 +1,195 @@
+:host {
+  display: block;
+  padding-bottom: clamp(3.5rem, 9vw, 7rem);
+}
+
+.layout {
+  display: grid;
+  gap: 2rem;
+}
+.main {
+  min-width: 0;
+}
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .aside {
+    position: sticky;
+    top: calc(var(--hdr) + 1.5rem);
+  }
+}
+
+/* The three rules come first: consent before the form. */
+.rules {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+.rules li {
+  position: relative;
+  margin-bottom: 1rem;
+  padding-left: 3rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  counter-increment: rule;
+}
+.rules li::before {
+  content: counter(rule);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #c2567814;
+  color: var(--plum);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.rules strong {
+  display: block;
+  color: var(--ink);
+}
+.aside .small {
+  margin: 0 0 0.5rem;
+}
+.disclaimer {
+  margin: 0;
+}
+
+h2[tabindex] {
+  outline: none;
+  scroll-margin-top: calc(var(--hdr) + 1.5rem);
+}
+
+.grid-2 {
+  display: grid;
+  column-gap: 1.25rem;
+}
+@media (min-width: 40rem) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.prompt p {
+  margin: 0 0 0.35rem;
+}
+.prompt ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+}
+.story {
+  min-height: 14rem;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 1.75rem 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+.uses legend {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.uses .help {
+  margin: 0.35rem 0 0.75rem;
+}
+.uses .check {
+  min-height: 44px;
+}
+.consent legend {
+  margin-bottom: 0.5rem;
+}
+.consent > .help {
+  margin: 0 0 1rem;
+}
+.consent-item {
+  margin-bottom: 0.75rem;
+}
+.consent-item .check {
+  min-height: 44px;
+  margin-bottom: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.consent-item .check:has(:checked) {
+  border-color: var(--rose-deep);
+}
+.consent-item .check:has([aria-invalid='true']) {
+  border-color: var(--coral-text);
+}
+.tag {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-text);
+  white-space: nowrap;
+}
+.error {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--coral-text);
+}
+
+.summary {
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid var(--coral-text);
+  border-left-width: 6px;
+  border-radius: var(--radius-s);
+  background: #d9503f0d;
+  outline: none;
+}
+.summary:focus-visible {
+  box-shadow: 0 0 0 3px #ad476840;
+}
+.sum-h {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+.summary ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.summary li {
+  margin-bottom: 0.35rem;
+}
+.summary a {
+  color: var(--coral-text);
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.send p {
+  margin: 0;
+}
+
+.done .lede {
+  margin-bottom: 1rem;
+}
+
+/* Text only inside <noscript>: element children break hydration (NG0500). */
+.no-js {
+  display: block;
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid var(--coral-text);
+  border-radius: var(--radius-s);
+}
