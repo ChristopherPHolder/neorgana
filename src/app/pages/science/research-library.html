@@ -35,6 +35,9 @@
 </div>
 
 <p class="status" role="status">Showing {{ results().length }} of {{ total }}, newest first.</p>
+<p class="reviewed">
+  Last reviewed {{ reviewed }}: every entry and link checked against its source.
+</p>
 
 @if (results().length) {
   <ol class="list">

@@ -1,5 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { KINDS, PUBLICATIONS, type Publication, type StudyKind } from './publications';
+import {
+  KINDS,
+  LIBRARY_REVIEWED,
+  PUBLICATIONS,
+  type Publication,
+  type StudyKind,
+} from './publications';
 
 const byYear = (a: Publication, b: Publication): number => (b.year ?? 0) - (a.year ?? 0);
 
@@ -13,6 +19,7 @@ const byYear = (a: Publication, b: Publication): number => (b.year ?? 0) - (a.ye
 export class ResearchLibrary {
   protected readonly kinds = KINDS;
   protected readonly total = PUBLICATIONS.length;
+  protected readonly reviewed = LIBRARY_REVIEWED;
   protected readonly kind = signal<StudyKind | 'all'>('all');
   protected readonly query = signal('');
 

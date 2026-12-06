@@ -17,6 +17,9 @@
  * Never add an entry without a working link to its source.
  */
 
+/** When every entry and link was last checked. Update it with each review. */
+export const LIBRARY_REVIEWED = '6 December 2026';
+
 export type StudyKind = 'trial' | 'animal' | 'lab' | 'review' | 'resource';
 
 export interface KindInfo {

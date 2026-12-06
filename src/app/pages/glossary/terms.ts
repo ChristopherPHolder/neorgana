@@ -159,6 +159,15 @@ export const TERMS: readonly Term[] = [
     see: ['integration-therapies'],
   },
   {
+    slug: 'exosomes',
+    term: 'Exosomes',
+    def: [
+      'Tiny packages that cells release, carrying proteins and genetic material from one cell to another. They are not cells.',
+      'Some clinics offer exosome products. The US Food and Drug Administration (FDA) has warned the public about unapproved regenerative medicine products, including stem cells and exosomes.',
+    ],
+    see: ['dezawa-musecells', 'mesenchymal-stem-cells'],
+  },
+  {
     slug: 'genetic-neurological-conditions',
     term: 'Genetic neurological condition',
     def: [
@@ -233,6 +242,16 @@ export const TERMS: readonly Term[] = [
     def: ['A light-based therapy.', ON_ARRIVAL],
     see: ['integration-therapies'],
     pending: true,
+  },
+  {
+    slug: 'mesenchymal-stem-cells',
+    term: 'Mesenchymal stem cells',
+    aka: 'MSC, mesenchymal stromal cells',
+    def: [
+      'A broad family of cells found in connective tissues such as bone marrow, fat and the umbilical cord. Many clinics use them.',
+      'Muse cells are a small group found within mesenchymal cell populations. A product described as “Muse-enriched mesenchymal stem cells” is not necessarily authentic Dezawa MuseCells®.',
+    ],
+    see: ['dezawa-musecells', 'mci'],
   },
   {
     slug: 'mci',
