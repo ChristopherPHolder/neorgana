@@ -1,0 +1,29 @@
+/**
+ * Neorgana Paediatric NeuroRegeneration Program — Cloudflare Worker.
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "neorgana-pediatrics",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-11-29",
+  /**
+   * `assets.directory` is deliberately absent: the Vite plugin points it at
+   * the `client` build output and writes the deployed config itself.
+   *
+   * `html_handling: "none"` makes SSR work: only exact file paths match an
+   * asset, so every navigation falls through to the Worker, which reads
+   * `/index.html` through the binding as the template to render into.
+   */
+  "assets": {
+    "binding": "ASSETS",
+    "html_handling": "none",
+  },
+  "triggers": {
+    "crons": [],
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "upload_source_maps": true,
+}

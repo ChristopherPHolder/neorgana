@@ -1,0 +1,63 @@
+/*
+ * Placeholder tokens for the holding page. The real visual world (palette,
+ * type, components) is decided in Impeccable's new-work step and recorded in
+ * DESIGN.md; replace these then.
+ */
+:root {
+  color-scheme: light dark;
+  --paper: #fbfcfd;
+  --ink: #1d2a33;
+  --ink-soft: #4a5862;
+  --ink-hover: #33475a;
+  --rule: #d5dbe0;
+  --focus: #2f6f8f;
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: ui-serif, 'Iowan Old Style', Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141b20;
+    --ink: #e6ebef;
+    --ink-soft: #a9b3ba;
+    --ink-hover: #cfd6dc;
+    --rule: #2c3840;
+    --focus: #7fb8d4;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
