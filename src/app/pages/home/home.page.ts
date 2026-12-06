@@ -1,18 +1,53 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { PageHeader } from '../../ui/page-header';
+import { HomeAudience } from './home-audience';
+import { HomeAuthenticity } from './home-authenticity';
+import { HomeChildren } from './home-children';
+import { HomeConsultation } from './home-consultation';
+import { HomeCustody } from './home-custody';
+import { HomeHero } from './home-hero';
+import { HomeLocations } from './home-locations';
+import { HomeOversight } from './home-oversight';
+import { HomeStages } from './home-stages';
+import { HomeStories } from './home-stories';
+import { HomeTeam } from './home-team';
 
-/** Placeholder for the "Neorgana® Paediatric NeuroRegeneration Program" page. Replaced by its page build issue. */
+/**
+ * Home: takes a frightened, sceptical parent from "what is this?" to a booked
+ * consultation, in order: who it is for, the four-part case (authenticity,
+ * chain of custody, designed for children, oversight), the protocol, the
+ * people, the places, family stories with the disclaimer, then the booking.
+ *
+ * Each section is its own component on a native <section>, so the shared
+ * `.section + .section` rule draws the dividers between them.
+ */
 @Component({
   selector: 'app-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeader],
+  imports: [
+    HomeHero,
+    HomeAudience,
+    HomeAuthenticity,
+    HomeCustody,
+    HomeChildren,
+    HomeOversight,
+    HomeStages,
+    HomeTeam,
+    HomeLocations,
+    HomeStories,
+    HomeConsultation,
+  ],
   template: `
-    <app-page-header
-      title="Neorgana® Paediatric NeuroRegeneration Program"
-      lede="Paediatric NeuroRegeneration at a Higher Standard."
-    >
-      <p class="placeholder-note">This page is being built.</p>
-    </app-page-header>
+    <section appHomeHero aria-labelledby="home-title"></section>
+    <section appHomeAudience class="section" aria-labelledby="home-audience"></section>
+    <section appHomeAuthenticity class="section" aria-labelledby="home-authenticity"></section>
+    <section appHomeCustody class="section tint" aria-labelledby="home-custody"></section>
+    <section appHomeChildren class="section" aria-labelledby="home-children"></section>
+    <section appHomeOversight class="section" aria-labelledby="home-oversight"></section>
+    <section appHomeStages class="section tint" aria-labelledby="home-stages"></section>
+    <section appHomeTeam class="section" aria-labelledby="home-team"></section>
+    <section appHomeLocations class="section tint" aria-labelledby="home-locations"></section>
+    <section appHomeStories class="section" aria-labelledby="home-stories"></section>
+    <section appHomeConsultation class="section ink" aria-labelledby="home-consultation"></section>
   `,
 })
 export class HomePage {}
