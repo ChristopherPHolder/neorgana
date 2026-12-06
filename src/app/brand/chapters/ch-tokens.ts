@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   ACCENTS,
+  FIELDS,
   LOGO_COLOURS,
   NEUTRALS,
   STAGE_COLOURS,
   STATUS_LABEL,
   type Swatch,
+  THREADS,
 } from '../manual.data';
 
 interface Row extends Pick<Swatch, 'name' | 'token' | 'hex' | 'status'> {
@@ -29,8 +31,10 @@ const FONT_FILES: readonly [family: string, style: string, weight: string, file:
 export class ChTokens {
   /** Every colour with a token, in the order the CSS block lists them. */
   protected readonly rows: readonly Row[] = [
-    ...NEUTRALS.map((s) => ({ ...s, group: 'Neutral' })),
-    ...ACCENTS.map((s) => ({ ...s, group: 'Accent' })),
+    ...NEUTRALS.map((s) => ({ ...s, group: 'Cotton and ink' })),
+    ...FIELDS.map((s) => ({ ...s, group: 'Field' })),
+    ...ACCENTS.map((s) => ({ ...s, group: 'Action' })),
+    ...THREADS.map((s) => ({ ...s, group: 'Thread' })),
     ...STAGE_COLOURS.map((s) => ({ ...s, group: s.job })),
     ...LOGO_COLOURS.map((s) => ({ ...s, group: 'Logo artwork' })),
   ];
@@ -47,7 +51,7 @@ export class ChTokens {
     },
     {
       path: '/brand/neorgana-pediatrics-logo-reversed.svg',
-      what: 'Reversed, for Ink grounds: Paper letters, light descriptor, gradient kept.',
+      what: 'Reversed, for the Field: near-white letters, light descriptor, gradient kept.',
       status: 'proposed' as const,
     },
     {
@@ -60,6 +64,16 @@ export class ChTokens {
       what: 'Eight files: Latin and Latin Extended subsets of the four styles. All SIL OFL 1.1.',
       status: 'live' as const,
     },
+    {
+      path: '/img/stitch/*.svg',
+      what: 'The stitch motifs: band (the seam), hem, flower, and the Action and Ink crosses.',
+      status: 'decided' as const,
+    },
+    {
+      path: '/img/*.webp',
+      what: 'The live site’s photographs, self-hosted. Children’s photos pending consent (D14).',
+      status: 'live' as const,
+    },
   ];
 }
 
@@ -68,16 +82,26 @@ function buildCss(): string {
     `  ${s.token}: ${s.hex};${s.status === 'live' ? '' : ` /* ${s.status} */`}`;
   return [
     ':root {',
-    '  /* Neutrals */',
+    '  /* Cotton and ink. Cotton keeps the token name --paper. */',
     ...NEUTRALS.map(line),
-    '  --line: #23201d21; /* Ink at 13 %: decorative dividers only */',
+    '  --card: #ffffff; /* decided */',
     '  --line-strong: var(--muted); /* borders of fields and controls */',
     '',
-    '  /* Accents */',
+    '  /* The field: añil. White and Marigold read on it; Action does not. */',
+    ...FIELDS.map(line),
+    '',
+    '  /* Action: bugambilia */',
     ...ACCENTS.map(line),
     '',
-    '  /* Protocol stages: numerals (24px or more) and markers only; names in Ink */',
+    '  /* Thread colours: never small text */',
+    ...THREADS.map(line),
+    '',
+    '  /* Protocol stages: flowers and markers; numerals and names in Ink */',
     ...STAGE_COLOURS.map(line),
+    '',
+    '  /* Stitch motifs */',
+    "  --stitch-band: url('/img/stitch/band.svg'); /* the seam under each yoke */",
+    "  --stitch-hem: url('/img/stitch/hem.svg'); /* the hem over the footer */",
     '',
     '  /* Type */',
     "  --disp: 'Bricolage Grotesque', system-ui, sans-serif;",
@@ -85,13 +109,13 @@ function buildCss(): string {
     "  --serif: 'Newsreader', Georgia, serif;",
     '',
     '  /* Shape and motion */',
-    '  --max: 1200px;',
-    '  --hdr: 63px;',
-    '  --btn: 48px;',
-    '  --radius-field: 6px; /* proposed */',
-    '  --radius-card: 14px;',
-    '  --radius-pill: 100px;',
-    '  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);',
+    '  --max: 76rem;',
+    '  --hdr: 4.25rem;',
+    '  --gutter: clamp(1rem, 4vw, 3rem);',
+    '  --radius-s: 4px; /* buttons, chips, fields */',
+    '  --radius: 8px; /* cards, panels */',
+    '  --radius-l: 14px; /* photographs */',
+    '  --ease: cubic-bezier(0.16, 1, 0.3, 1);',
     '}',
   ].join('\n');
 }

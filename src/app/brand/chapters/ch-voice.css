@@ -33,7 +33,7 @@
 .rw-before {
   color: var(--ink-2);
   text-decoration: line-through;
-  text-decoration-color: #8c284180;
+  text-decoration-color: #8a0a3c80;
   text-decoration-thickness: 1px;
 }
 
@@ -60,5 +60,5 @@
 
 .checklist li::marker {
   font-weight: 700;
-  color: var(--rose-deep);
+  color: var(--action-deep);
 }

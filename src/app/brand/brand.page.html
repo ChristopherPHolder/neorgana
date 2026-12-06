@@ -91,6 +91,13 @@
             </dd>
           </div>
           <div>
+            <dt><span class="status decided">Decided</span></dt>
+            <dd>
+              Chosen for the rebuild and in use on it, pending the team's sign-off. The
+              counted-thread palette is decided (D4).
+            </dd>
+          </div>
+          <div>
             <dt><span class="status proposed">Proposed</span></dt>
             <dd>This manual's recommendation. It holds once the team approves it.</dd>
           </div>
@@ -114,6 +121,7 @@
             </li>
           }
         </ol>
+        <span class="bm-seam" [style.background-image]="band" aria-hidden="true"></span>
       </header>
 
       @for (c of chapters; track c.id; let i = $index) {

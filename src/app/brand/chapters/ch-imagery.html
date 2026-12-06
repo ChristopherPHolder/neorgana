@@ -4,9 +4,57 @@
   a design decision. When in doubt, leave the child out of the frame.
 </p>
 <p>
-  <span class="status proposed">Proposed</span> This repo has no photo library, and this manual does
-  not invent one. The frames below are drawn diagrams of a composition, not photographs.
+  <span class="status decided">Decided</span> The site uses the live site's real photographs,
+  self-hosted in <code>public/img</code>: children in therapy, a family, the Mérida clinic, Cancún
+  and the three clinicians' portraits. Nothing is stock and nothing is generated.
 </p>
+<dl class="rules">
+  <dt class="decide">To decide</dt>
+  <dd>
+    The photographs of children are in use pending the family's written consent for the web (D14,
+    still open). If consent is not confirmed for a photograph, it comes down and a hands-only frame,
+    like the stacking rings below, takes its place.
+  </dd>
+</dl>
+
+<h3>Frames</h3>
+<p>
+  A photograph sits in a white cotton frame, like a picture tacked to cloth, or takes the 14 px
+  corners of the cards around it. Never a circle, a blob or a tilted polaroid.
+</p>
+<div class="photos">
+  @for (p of photos; track p.file) {
+    <figure class="figure ph" [class.ph-cotton]="p.frame === 'cotton'">
+      <img
+        [src]="'/img/' + p.file"
+        [alt]="p.alt"
+        [width]="p.w"
+        [height]="p.h"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        {{ p.caption }}
+        @if (p.child) {
+          <span class="status decide">Consent pending</span>
+        }
+      </figcaption>
+    </figure>
+  }
+</div>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    The cotton frame is white, 8 px wide, with a Line edge and no shadow. It is for photographs on
+    Wash or on the Field, where white needs an edge. On Cotton, a photograph takes 14 px corners and
+    no frame.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Photographs are neutral and true to the room. Never tint one añil, lay a colour wash over it or
+    put a stitch motif across it. The thread belongs to the page, not the picture.
+  </dd>
+</dl>
 
 <h3>Art direction</h3>
 <div class="tbl-wrap">
@@ -86,8 +134,8 @@
   <dt>Rule</dt>
   <dd>
     Illustration explains; it never decorates. Diagrams of the protocol and the chain of custody are
-    simple, flat and warm, in the stage colours, with numbers and labels, in an adult register. No
-    cartoon children: the readers are adults.
+    counted cross-stitch: flowers in the stage threads, añil squares on a running stitch, with
+    numbers and labels, in an adult register. No cartoon children: the readers are adults.
   </dd>
   <dt>Rule</dt>
   <dd>
@@ -97,8 +145,8 @@
   </dd>
   <dt>Rule</dt>
   <dd>
-    Photographs are neutral and true to the room: warm daylight, no tint. On Paper they take the
-    card radius and no drop shadow, so they read as documents.
+    Photographs are neutral and true to the room: daylight, no tint, no drop shadow, so they read as
+    documents.
   </dd>
   <dt class="dont">Don't</dt>
   <dd>
@@ -287,8 +335,8 @@
 
 <h3>The live site's images</h3>
 <p>
-  Twelve images are on pediatrics.neorgana.com today. They are listed here from their file names
-  only: none of them is in this repo, and none has been reviewed against this chapter.
+  Twelve images are on pediatrics.neorgana.com today. Eleven are now self-hosted in
+  <code>public/img</code> and used by the rebuild; the Nashville skyline is not.
 </p>
 <div class="tbl-wrap">
   <table class="tbl stack">
@@ -296,6 +344,7 @@
       <tr>
         <th scope="col">File</th>
         <th scope="col">Where it is used</th>
+        <th scope="col">Rebuild</th>
         <th scope="col">Written consent on file</th>
       </tr>
     </thead>
@@ -304,7 +353,20 @@
         <tr>
           <td><code>{{ img.file }}</code></td>
           <td data-label="Where it is used">{{ img.use }}</td>
-          <td data-label="Written consent on file"><span class="status decide">To decide</span></td>
+          <td data-label="Rebuild">{{ img.hosted ? 'In use' : 'Not used' }}</td>
+          <td data-label="Written consent on file">
+            @switch (img.people) {
+              @case ('child') {
+                <span class="status decide">To decide</span>
+              }
+              @case ('clinician') {
+                The clinician's own portrait
+              }
+              @default {
+                No people
+              }
+            }
+          </td>
         </tr>
       }
     </tbody>
@@ -314,13 +376,13 @@
   <dt class="decide">To decide</dt>
   <dd>
     Which of these photographs show a real Neorgana family? For each one, is written consent on file
-    that covers the new site? Until this is confirmed, the rebuild uses none of the photographs of
-    children.
+    that covers the new site (D14)? The rebuild uses them pending that answer; any photograph whose
+    consent is not confirmed comes down.
   </dd>
   <dt class="decide">To decide</dt>
   <dd>
     <code>nashville-skyline.webp</code> stands in for the United States clinic, which opens in 2027
-    and has no confirmed details. Keep a city photograph, or show no image until there is a real
-    place?
+    and has no confirmed details, so the rebuild leaves it out. <code>Cancun.webp</code> is an
+    aerial of the hotel zone, not the hospital campus: keep it, or replace it with the campus?
   </dd>
 </dl>

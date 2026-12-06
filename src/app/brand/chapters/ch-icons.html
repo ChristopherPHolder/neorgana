@@ -70,7 +70,7 @@
   </div>
   <figcaption>
     The same five icons at the four approved sizes. The stroke scales with the icon: 1 px at 16, 2
-    px at 32. Check every new icon this way, on Paper and on Ink, before it ships.
+    px at 32. Check every new icon this way, on Cotton and on the Field, before it ships.
   </figcaption>
 </figure>
 <dl class="rules">
@@ -102,13 +102,13 @@
       <tr>
         <td>Navigation</td>
         <td data-label="Size">24 px</td>
-        <td data-label="Colour">Ink 2; Ink on hover; Rose Deep when current</td>
+        <td data-label="Colour">Ink 2; Ink on hover; Ink with a row of crosses when current</td>
         <td data-label="Example">Location, Message, Appointment beside their menu words</td>
       </tr>
       <tr>
         <td>Step</td>
         <td data-label="Size">24 or 32 px</td>
-        <td data-label="Colour">The stage colour, as a mark of 3 : 1 or more; the name in Ink</td>
+        <td data-label="Colour">Ink; the stage's thread goes on its flower, not the icon</td>
         <td data-label="Example">The four protocol stages; the five chain-of-custody steps</td>
       </tr>
       <tr>
@@ -133,7 +133,7 @@
     <ol class="steps">
       @for (s of steps; track s.icon; let n = $index) {
         <li>
-          <bm-icon [name]="s.icon" [size]="32" [style.color]="s.colour" />
+          <bm-icon [name]="s.icon" [size]="32" />
           <span class="step-n">Stage {{ n + 1 }}</span>
           <span class="step-name">{{ s.name }}</span>
         </li>
@@ -141,8 +141,9 @@
     </ol>
   </div>
   <figcaption>
-    Step icons take the stage colour, which passes 3 : 1 as a mark; the stage number and name stay
-    in Ink. The colour helps; the word carries the meaning.
+    Step icons are Ink, like the stage number and name. A thread colour is not reliable on a thin
+    stroke: stage 4's Marigold Dark measures 2.19 : 1 on Cotton. The stage's thread appears on its
+    cross-stitch flower instead (chapter Colour). The word carries the meaning.
   </figcaption>
 </figure>
 
@@ -155,17 +156,18 @@
     <span class="st st-disabled"><bm-icon name="location" />Locations</span>
   </div>
   <figcaption>
-    Default (Ink 2), hover (Ink, underlined), current (Rose Deep, 600 weight) and not available
-    (Muted, with the reason said in words nearby). Icon and word always change together.
+    Default (Ink 2), hover (Ink, underlined), current (Ink, 700 weight, a row of bugambilia crosses
+    under it) and not available (Muted, with the reason said in words nearby). Icon and word always
+    change together.
   </figcaption>
 </figure>
 
 <h3>Icons in controls</h3>
 <figure class="figure">
   <div class="stage controls">
-    <span class="btn primary"><bm-icon name="calendar" [size]="20" />Book a consultation</span>
-    <span class="btn ghost"><bm-icon name="upload" [size]="20" />Upload records</span>
-    <span class="btn ghost"><bm-icon name="video" [size]="20" />Video call</span>
+    <span class="bm-btn primary"><bm-icon name="calendar" [size]="20" />Book a consultation</span>
+    <span class="bm-btn ghost"><bm-icon name="upload" [size]="20" />Upload records</span>
+    <span class="bm-btn ghost"><bm-icon name="video" [size]="20" />Video call</span>
   </div>
   <figcaption>
     Demonstration only, not working buttons. The icon leads, 20 px, 0.5 rem from the word. The word

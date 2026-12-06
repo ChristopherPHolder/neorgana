@@ -28,7 +28,7 @@
 .p-n {
   font-family: var(--disp);
   font-size: 30cqw;
-  font-weight: 300;
+  font-weight: 800;
   line-height: 0.85;
   color: var(--stage-2);
 }
@@ -73,13 +73,13 @@
 }
 
 .post-research {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  border-color: var(--field);
+  background: var(--field);
+  color: var(--on-field);
 }
 
 .post-research .p-label {
-  color: var(--pink);
+  color: var(--marigold);
 }
 
 .p-quote {
@@ -94,11 +94,11 @@
   margin-top: 6cqw !important;
   font-size: 3.6cqw;
   line-height: 1.45;
-  color: #d8d2c7;
+  color: var(--on-field-2);
 }
 
 .post-custody .p-label {
-  color: var(--rose-deep);
+  color: var(--action-deep);
 }
 
 .p-steps {
@@ -112,11 +112,10 @@
 .p-steps li {
   width: 4cqw;
   height: 4cqw;
-  border: 0.5cqw solid var(--rose);
-  border-radius: 50%;
+  border: 0.5cqw solid var(--field);
+  border-radius: 0.3cqw;
 }
 
 .p-steps li.on {
-  background: var(--rose-deep);
-  border-color: var(--rose-deep);
+  background: var(--field);
 }

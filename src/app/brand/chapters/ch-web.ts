@@ -1,42 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { BmIcon } from '../icons';
-import { ACCENTS, contrast, NEUTRALS, STAGE_COLOURS } from '../manual.data';
+import { ACCENTS, contrast, COTTON, INK, MARIGOLD, STAGE_COLOURS, THREADS } from '../manual.data';
+import { stitch } from '../stitch';
 
 type Demo = 'idle' | 'loading' | 'done';
 
-interface DarkToken {
-  readonly name: string;
-  readonly token: string;
-  readonly hex: string;
-  readonly note: string;
-}
-
-const DARK_GROUND = '#1c1a17';
-
-/**
- * The reserved dark palette (research §10.3). Reserved, not approved: there is
- * no dark theme at launch (D16). Kept so the work is ready if D16 reopens.
- */
-const DARK: readonly DarkToken[] = [
-  { name: 'Ground', token: '--paper', hex: DARK_GROUND, note: 'Warm near-black, never #000.' },
-  { name: 'Surface', token: '--card', hex: '#272420', note: 'Raised surfaces.' },
-  { name: 'Text', token: '--ink', hex: '#ece6dc', note: 'Body text, headings, focus ring.' },
-  { name: 'Text 2', token: '--ink-2', hex: '#c8c0b3', note: 'Text of 18px or more only (APCA).' },
-  { name: 'Muted Text', token: '--muted-text', hex: '#aea699', note: 'Captions of 16px or more.' },
-  { name: 'Muted', token: '--muted', hex: '#857e72', note: 'Borders of fields and controls.' },
-  {
-    name: 'Rose Light',
-    token: '--rose-deep',
-    hex: '#f381a2',
-    note: 'Button fill with a Ground label; links.',
-  },
-  { name: 'Stage 1', token: '--stage-1', hex: '#e0684a', note: 'Numerals and markers.' },
-  { name: 'Stage 2', token: '--stage-2', hex: '#5a8ad0', note: 'Numerals and markers.' },
-  { name: 'Stage 3', token: '--stage-3', hex: '#4cb894', note: 'Numerals and markers.' },
-  { name: 'Stage 4', token: '--stage-4', hex: '#ebb85a', note: 'Numerals and markers.' },
-];
-
-const hexOf = (token: string) => [...NEUTRALS, ...ACCENTS].find((s) => s.token === token)!.hex;
+const hexOf = (token: string) => [...ACCENTS, ...THREADS].find((s) => s.token === token)!.hex;
 
 /** Chapter 10 of the brand design manual: the website and the booking portal. */
 @Component({
@@ -49,18 +18,19 @@ const hexOf = (token: string) => [...NEUTRALS, ...ACCENTS].find((s) => s.token =
 export class ChWeb {
   protected readonly stages = STAGE_COLOURS;
 
-  /** White label on the live Rose fill, and on the decided Rose Deep. */
-  protected readonly liveRatio = contrast('#ffffff', hexOf('--rose'));
-  protected readonly proposedRatio = contrast('#ffffff', hexOf('--rose-deep'));
-  protected readonly hoverRatio = contrast('#ffffff', hexOf('--plum'));
-  protected readonly borderRatio = contrast(hexOf('--muted'), hexOf('--card'));
+  /** The site's motifs, drawn by the manual. */
+  protected readonly band = stitch('band');
+  protected readonly hem = stitch('hem');
+  protected readonly flowers = STAGE_COLOURS.map((s, i) =>
+    stitch('flower', s.hex, i === 3 ? INK : MARIGOLD),
+  );
 
-  /** The reserved dark palette, each value measured against the dark ground. */
-  protected readonly dark = DARK.map((t) => ({
-    ...t,
-    ratio: t.hex === DARK_GROUND ? null : contrast(t.hex, DARK_GROUND),
-  }));
-  protected readonly darkStages = DARK.filter((t) => t.token.startsWith('--stage'));
+  /** Ratios quoted in the text, measured from the data. */
+  protected readonly whiteAction = contrast('#ffffff', hexOf('--action'));
+  protected readonly hoverRatio = contrast('#ffffff', hexOf('--action-deep'));
+  protected readonly linkRatio = contrast(hexOf('--action-deep'), COTTON);
+  protected readonly inkMarigold = contrast(INK, MARIGOLD);
+  protected readonly disclaimerRatio = contrast(INK, hexOf('--marigold-wash'));
 
   protected readonly custody = [
     { name: 'Lab verification', gloss: 'Verified at the authorised laboratory' },

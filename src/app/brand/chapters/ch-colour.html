@@ -1,183 +1,99 @@
 <p class="lede">
-  The palette is warm paper and near-black ink, one deep rose for action and four stage colours that
-  mark the steps of the protocol. Colour supports the reading; it never carries a meaning on its
-  own. Every ratio on this page is measured from the hex values when the page renders, so it cannot
-  drift from the palette.
+  The palette is counted thread. It comes from Yucatecan cross-stitch,
+  <i lang="yua">xokbil chuy</i>, on the white cotton hipil of Mérida, the programme's home. The page
+  is white cotton. An añil field carries the yoke: the top of every page and its footer. Bugambilia
+  is the one colour for action, and four thread colours mark the protocol and the stitches. Colour
+  supports the reading; it never carries a meaning on its own. Every ratio on this page is measured
+  from the hex values when the page renders, so it cannot drift from the palette.
 </p>
 <p class="small source">
-  Source: the audience and brand research,
-  <a [href]="researchUrl"><code>{{ researchPath }}</code></a
-  >, sections 6 and 10. Colours marked <span class="status decided">Decided</span> were chosen on 6
-  December 2026 on the research's recommendation, pending the team's sign-off (D4).
+  <span class="status decided">Decided</span> 6 December 2026 (D4), at the client's request, in
+  <a [href]="issueUrl">issue #39</a>. It replaces the research palette, which the client found dull.
+  The team has still to sign it off.
 </p>
 
-<h3>Grounds and text</h3>
-<div class="swatches">
-  @for (s of neutrals; track s.name) {
-    <figure class="sw">
-      <div class="sw-chip" [style.background]="s.hex"></div>
-      <figcaption>
-        <span class="sw-name">{{ s.name }}</span>
-        <span class="status" [class]="s.status">{{ label[s.status] }}</span>
-        <code>{{ s.hex }}</code> <code>{{ s.token }}</code>
-        <span class="sw-job">{{ s.job }}</span>
-      </figcaption>
-    </figure>
-  }
-</div>
+<figure class="figure">
+  <div
+    class="world"
+    role="img"
+    aria-label="The palette on one page: an añil yoke over white cotton"
+  >
+    <div class="w-yoke on-field">
+      <p class="w-h">Your child's cells, tracked at every step</p>
+      <p class="w-lede">A safety-first protocol, built for children.</p>
+      <span class="bm-btn primary" aria-hidden="true">Book a consultation</span>
+    </div>
+    <span class="bm-seam" [style.background-image]="band"></span>
+    <div class="w-body">
+      <p class="w-h2">Four stages, one child at a time</p>
+      <p>Read <span class="w-link">how the protocol works</span>, then book when you are ready.</p>
+      <span class="bm-btn primary" aria-hidden="true">Book a consultation</span>
+    </div>
+    <span class="bm-seam hem" [style.background-image]="hem"></span>
+    <div class="w-foot">Neorgana® · Mérida, Yucatán</div>
+  </div>
+  <figcaption>
+    The world on one page. The añil yoke with a Marigold action, the stitched seam, Cotton with an
+    Action button and an Action Deep link, then the hem and the Field Deep footer.
+  </figcaption>
+</figure>
 
-<h3>Accent and action</h3>
-<div class="swatches">
-  @for (s of accents; track s.name) {
-    <figure class="sw">
-      <div class="sw-chip" [style.background]="s.hex"></div>
-      <figcaption>
-        <span class="sw-name">{{ s.name }}</span>
-        <span class="status" [class]="s.status">{{ label[s.status] }}</span>
-        <code>{{ s.hex }}</code> <code>{{ s.token }}</code>
-        <span class="sw-job">{{ s.job }}</span>
-      </figcaption>
-    </figure>
-  }
-</div>
-
-<h3>The jobs</h3>
-<p>Each colour has one job, and the same colour does the same job everywhere.</p>
-<div class="tbl-wrap">
-  <table class="tbl stack">
-    <thead>
-      <tr>
-        <th scope="col">Job</th>
-        <th scope="col">Colour</th>
-        <th scope="col">Token</th>
-        <th scope="col">Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Text, headings, stage names, focus ring</td>
-        <td data-label="Colour"><span class="dot" style="background: #23201d"></span>Ink</td>
-        <td data-label="Token"><code>--ink</code></td>
-        <td data-label="Status"><span class="status live">Live</span></td>
-      </tr>
-      <tr>
-        <td>Secondary text, ledes</td>
-        <td data-label="Colour"><span class="dot" style="background: #4a463f"></span>Ink 2</td>
-        <td data-label="Token"><code>--ink-2</code></td>
-        <td data-label="Status"><span class="status live">Live</span></td>
-      </tr>
-      <tr>
-        <td>Captions, credits, metadata (14px or more)</td>
-        <td data-label="Colour"><span class="dot" style="background: #645f56"></span>Muted Text</td>
-        <td data-label="Token"><code>--muted-text</code></td>
-        <td data-label="Status"><span class="status decided">Decided</span></td>
-      </tr>
-      <tr>
-        <td>Borders of fields and controls</td>
-        <td data-label="Colour"><span class="dot" style="background: #7a756b"></span>Muted</td>
-        <td data-label="Token"><code>--muted</code>, <code>--line-strong</code></td>
-        <td data-label="Status"><span class="status decided">Decided</span></td>
-      </tr>
-      <tr>
-        <td>Action, links</td>
-        <td data-label="Colour"><span class="dot" style="background: #a73d61"></span>Rose Deep</td>
-        <td data-label="Token"><code>--rose-deep</code></td>
-        <td data-label="Status"><span class="status decided">Decided</span></td>
-      </tr>
-      <tr>
-        <td>Hover and pressed, emphasis, errors</td>
-        <td data-label="Colour"><span class="dot" style="background: #8c2841"></span>Plum</td>
-        <td data-label="Token"><code>--plum</code></td>
-        <td data-label="Status"><span class="status live">Live</span></td>
-      </tr>
-      <tr>
-        <td>Display type 24px or more, illustration</td>
-        <td data-label="Colour"><span class="dot" style="background: #c25678"></span>Rose</td>
-        <td data-label="Token"><code>--rose</code></td>
-        <td data-label="Status"><span class="status live">Live</span></td>
-      </tr>
-      <tr>
-        <td>Callout ground: disclaimer, consent notes</td>
-        <td data-label="Colour"><span class="dot" style="background: #faeef1"></span>Rose Wash</td>
-        <td data-label="Token"><code>--rose-wash</code></td>
-        <td data-label="Status"><span class="status decided">Decided</span></td>
-      </tr>
-      <tr>
-        <td>Stage numerals and markers</td>
-        <td data-label="Colour">
-          @for (s of stages; track s.token) {
-            <span class="dot" [style.background]="s.hex"></span>
-          }
-          Stages 1–4
-        </td>
-        <td data-label="Token"><code>--stage-1</code> … <code>--stage-4</code></td>
-        <td data-label="Status"><span class="status decided">Decided</span></td>
-      </tr>
-      <tr>
-        <td>Ground</td>
-        <td data-label="Colour"><span class="dot" style="background: #f2efe9"></span>Paper</td>
-        <td data-label="Token"><code>--paper</code></td>
-        <td data-label="Status"><span class="status live">Live</span></td>
-      </tr>
-      <tr>
-        <td>Raised surface</td>
-        <td data-label="Colour"><span class="dot" style="background: #ffffff"></span>Card</td>
-        <td data-label="Token"><code>--card</code></td>
-        <td data-label="Status"><span class="status live">Live</span></td>
-      </tr>
-      <tr>
-        <td>Decorative dividers</td>
-        <td data-label="Colour">
-          <span class="dot" style="background: #23201d21"></span>Ink at 13%
-        </td>
-        <td data-label="Token"><code>--line</code></td>
-        <td data-label="Status"><span class="status live">Live</span></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+@for (g of groups; track g.title) {
+  <h3>{{ g.title }}</h3>
+  <div class="swatches">
+    @for (s of g.swatches; track s.token) {
+      <figure class="sw">
+        <div class="sw-chip" [style.background]="s.hex"></div>
+        <figcaption>
+          <span class="sw-name">{{ s.name }}</span>
+          <span class="status" [class]="s.status">{{ label[s.status] }}</span>
+          <code>{{ s.hex }}</code> <code>{{ s.token }}</code>
+          <span class="sw-job">{{ s.job }}</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+}
 
 <h3>What the measurements say</h3>
 <dl class="rules">
-  <dt class="dont">Finding</dt>
+  <dt>Rule</dt>
   <dd>
-    Muted (<code>#7a756b</code>) on Paper is {{ m.mutedPaper }} : 1. It fails for small text, and
-    the live site uses it for captions. Muted Text (<code>#645f56</code>) takes that job at
-    {{ m.mutedTextPaper }} : 1, with a margin for phones in sunlight. Muted keeps a new job: the
-    borders of fields and controls, where 3 : 1 is enough ({{ m.mutedPaper }} on Paper,
-    {{ m.mutedCard }} on Card).
-  </dd>
-  <dt class="dont">Finding</dt>
-  <dd>
-    The live <code>--line-strong</code> (Ink at 25 %) outlines fields and the ghost button at 1.69 :
-    1 on Card, under the 3 : 1 that SC 1.4.11 asks of a control's edge. It now points to Muted.
-  </dd>
-  <dt class="dont">Finding</dt>
-  <dd>
-    White on Rose (<code>#c25678</code>) is {{ m.whiteRose }} : 1, so the live button label fails.
-    Rose Deep (<code>#a73d61</code>) carries white at {{ m.whiteRoseDeep }} : 1 and works as link
-    text on Paper at {{ m.roseDeepPaper }} : 1.
-  </dd>
-  <dt class="dont">Finding</dt>
-  <dd>
-    The live stage accents run together for colour-blind readers: under deuteranopia the live stage
-    1 and stage 3 colours are only ΔE₀₀ 7.3 apart. Darkening them to text grade made it worse (4.2).
-    The live stage 4 colour was 1.88 : 1 on Paper, too faint even for a numeral.
+    Text under 24px is set only in Ink ({{ m.ink }} : 1 on Cotton), Ink 2, Muted Text ({{
+      m.mutedText
+    }}
+    : 1), Action Deep for links ({{ m.actionDeep }} : 1) or Action Dark for errors ({{
+      m.actionDark
+    }}
+    : 1). On the Field, only white ({{ m.whiteField }} : 1) and On Field 2 ({{ m.onField2 }} : 1).
   </dd>
   <dt>Rule</dt>
   <dd>
-    Stage names are set in Ink; stage colours mark numerals (24px or more) and markers only. The
-    four stage text shades are retired.
+    Action is a fill, not a text colour. White on it is {{ m.whiteAction }} : 1, so the button label
+    passes. As text it is thin, {{ m.actionWash }} : 1 on Wash, so links and small action text take
+    Action Deep ({{ m.actionDeep }} : 1 on Cotton) for a margin on a phone in sunlight.
   </dd>
   <dt>Rule</dt>
   <dd>
-    Text under 24px is set only in Ink, Ink 2, Muted Text, Rose Deep (links) or Plum (errors and
-    emphasis).
+    On the Field the action is Marigold with an Ink label. Ink on Marigold is
+    {{ m.inkMarigold }} : 1, and the Marigold patch stands out from the Field at
+    {{ m.marigoldField }} : 1. Action on the Field is {{ m.actionField }} : 1 and never used there.
   </dd>
   <dt>Rule</dt>
   <dd>
-    Rose Wash is a ground for callouts. Ink reads on it at {{ m.inkWash }} : 1 and Rose Deep at
-    {{ m.roseDeepWash }} : 1.
+    Muted outlines fields and controls: {{ m.muted }} : 1 on Cotton and {{ m.mutedWash }} : 1 on
+    Wash, above the 3 : 1 that SC 1.4.11 asks of a control's edge. It never sets text.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Thread colours never carry small text. Marigold on Cotton is {{ m.marigoldCotton }} : 1 and
+    Marigold Dark {{ m.stage4 }} : 1: both are thread, flower and border only. Marigold Wash is the
+    ground of the outcome disclaimer, with Ink text at {{ m.inkWash }} : 1.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    The focus ring is Ink, 2px, with a 2px offset. On the Field it turns Marigold, so it still
+    shows.
   </dd>
 </dl>
 
@@ -187,8 +103,9 @@
     <thead>
       <tr>
         <th scope="col">Colour</th>
-        <th scope="col">On Paper</th>
-        <th scope="col">On Card</th>
+        <th scope="col">On Cotton</th>
+        <th scope="col">On Wash</th>
+        <th scope="col">On Field</th>
         <th scope="col">White on it</th>
       </tr>
     </thead>
@@ -199,13 +116,17 @@
             <span class="dot" [style.background]="r.swatch.hex"></span>{{ r.swatch.name }}
             <code class="hex">{{ r.swatch.hex }}</code>
           </td>
-          <td data-label="On Paper">
-            {{ r.onPaper.ratio.toFixed(2) }}
-            <span class="g" [class]="gradeClass(r.onPaper.grade)">{{ r.onPaper.grade }}</span>
+          <td data-label="On Cotton">
+            {{ r.onCotton.ratio.toFixed(2) }}
+            <span class="g" [class]="gradeClass(r.onCotton.grade)">{{ r.onCotton.grade }}</span>
           </td>
-          <td data-label="On Card">
-            {{ r.onCard.ratio.toFixed(2) }}
-            <span class="g" [class]="gradeClass(r.onCard.grade)">{{ r.onCard.grade }}</span>
+          <td data-label="On Wash">
+            {{ r.onWash.ratio.toFixed(2) }}
+            <span class="g" [class]="gradeClass(r.onWash.grade)">{{ r.onWash.grade }}</span>
+          </td>
+          <td data-label="On Field">
+            {{ r.onField.ratio.toFixed(2) }}
+            <span class="g" [class]="gradeClass(r.onField.grade)">{{ r.onField.grade }}</span>
           </td>
           <td data-label="White on it">
             {{ r.white.ratio.toFixed(2) }}
@@ -223,48 +144,53 @@
 
 <h3>The four stages</h3>
 <p>
-  Each stage of the protocol has its own colour. The order is fixed, so a family meets the same
-  colour for the same stage on every page, leaflet and post. Stage 2 is the logo's own Origin Blue.
+  Each stage of the protocol has its own thread. The order is fixed, so a family meets the same
+  colour for the same stage on every page, leaflet and post. On the site a stage is a cross-stitch
+  flower in its thread, beside an Ink numeral and an Ink name.
 </p>
-<div class="stages">
+<ol class="stages">
   @for (s of stages; track s.token; let i = $index) {
-    <figure class="stg">
-      <p class="stg-n" [style.color]="s.hex" aria-hidden="true">0{{ i + 1 }}</p>
-      <figcaption>
-        <span class="stg-name">{{ s.stage }}</span>
-        <span class="small">
-          Stage {{ i + 1 }} · {{ s.name }} <code>{{ s.hex }}</code> ·
-          {{ onPaper(s.hex).toFixed(2) }} : 1 on Paper
-        </span>
-      </figcaption>
-    </figure>
+    <li class="stg">
+      <span class="motif" [style.background-image]="flowers[i]" aria-hidden="true"></span>
+      <span class="stg-n" aria-hidden="true">0{{ i + 1 }}</span>
+      <span class="stg-name"
+        ><span class="visually-hidden">Stage {{ i + 1 }}: </span>{{ s.stage }}</span
+      >
+      <span class="small stg-meta">
+        {{ s.name }} <code>{{ s.hex }}</code> · {{ onCotton(s.hex).toFixed(2) }} : 1 on Cotton
+      </span>
+    </li>
   }
-</div>
+</ol>
 <dl class="rules">
   <dt>Rule</dt>
   <dd>
     A stage is never told by colour alone. The number and the name always stand together: “03
-    Regenerative Readiness”, never a green dot.
+    Regenerative Readiness”, never a green flower on its own.
   </dd>
   <dt>Rule</dt>
   <dd>
-    The stage colour marks the numeral (24px or more) and the marker: a dot, bar or timeline node
-    that measures 3 : 1 or more. The stage name, and every word smaller than 24px, is set in Ink.
+    The thread colour marks the flower, a marker, or a numeral of 24px or more where it measures 3 :
+    1. Stage 4's Marigold Dark measures {{ m.stage4 }} : 1 on Cotton, so it is a flower and a marker
+    only. Stage names, and every word under 24px, are Ink.
   </dd>
   <dt class="dont">Don't</dt>
   <dd>
-    Reuse a stage colour for something else (an error, a warning, a location, a category), or give
-    the chain-of-custody steps stage colours. They are steps of one process, set in Rose.
+    Set the four thread colours as four equal blocks side by side, as tiles, bars or a striped rule.
+    In a row like that they read as another company's brand. They appear one at a time, as flowers
+    beside numbers.
   </dd>
+  <dt class="dont">Don't</dt>
+  <dd>Reuse a stage colour for something else: an error, a warning, a location, a category.</dd>
 </dl>
 
 <h3>Colour blindness</h3>
 <p>
   About 1 in 12 men of Northern European ancestry has a red–green colour-vision deficiency, so a
-  large share of the fathers reading this site will. The research simulated each stage colour at
-  full severity (Machado, Oliveira and Fernandes, 2009) and measured how far apart the stages stay,
-  as CIEDE2000 colour difference (ΔE₀₀). Under about 10 is risky for small marks; under about 5 is
-  the same colour.
+  large share of the fathers reading this site will. Each stage colour is simulated here at full
+  severity (Machado, Oliveira and Fernandes, 2009), and the page measures how far apart the stages
+  stay, as CIEDE2000 colour difference (ΔE₀₀). Under about 10 is risky for small marks; under about
+  5 is the same colour.
 </p>
 <div class="tbl-wrap">
   <table class="tbl stack sim">
@@ -275,28 +201,23 @@
       <tr>
         <th scope="col">Stage</th>
         <th scope="col">As designed</th>
-        <th scope="col">Protanopia</th>
-        <th scope="col">Deuteranopia</th>
-        <th scope="col">Tritanopia</th>
+        @for (h of visionHeads; track h) {
+          <th scope="col">{{ h }}</th>
+        }
       </tr>
     </thead>
     <tbody>
-      @for (s of simulated; track s.stage; let i = $index) {
+      @for (s of simulated; track s.stage) {
         <tr>
-          <td>{{ s.stage }} {{ stages[i].name }}</td>
+          <td>{{ s.stage }} {{ s.name }}</td>
           <td data-label="As designed">
-            <span class="sim-chip" [style.background]="stages[i].hex"></span
-            ><code>{{ stages[i].hex }}</code>
+            <span class="sim-chip" [style.background]="s.hex"></span><code>{{ s.hex }}</code>
           </td>
-          <td data-label="Protanopia">
-            <span class="sim-chip" [style.background]="s.protan"></span><code>{{ s.protan }}</code>
-          </td>
-          <td data-label="Deuteranopia">
-            <span class="sim-chip" [style.background]="s.deutan"></span><code>{{ s.deutan }}</code>
-          </td>
-          <td data-label="Tritanopia">
-            <span class="sim-chip" [style.background]="s.tritan"></span><code>{{ s.tritan }}</code>
-          </td>
+          @for (hex of s.seen; track $index; let j = $index) {
+            <td [attr.data-label]="visionHeads[j]">
+              <span class="sim-chip" [style.background]="hex"></span><code>{{ hex }}</code>
+            </td>
+          }
         </tr>
       }
     </tbody>
@@ -314,20 +235,21 @@
           <th scope="col">{{ h }}</th>
         }
         <th scope="col">Closest pair</th>
-        <th scope="col">Live accents</th>
+        <th scope="col">Retired set</th>
       </tr>
     </thead>
     <tbody>
       @for (r of pairs; track r.vision) {
         <tr>
           <td>{{ r.vision }}</td>
-          @for (v of r.pairs; track $index; let j = $index) {
-            <td [attr.data-label]="'Stages ' + pairHeads[j]" [class.min]="isMin(r, v)">
-              {{ v.toFixed(1) }}
-            </td>
+          @for (v of r.pairs; track $index) {
+            <td [class.min]="v === r.closest">{{ v.toFixed(1) }}</td>
           }
-          <td data-label="Closest pair"><strong>{{ r.closest }}</strong></td>
-          <td data-label="Live accents, closest pair">{{ r.before }}</td>
+          <td>
+            <strong>{{ r.closest.toFixed(1) }}</strong>
+            <span class="small">({{ r.closestPair }})</span>
+          </td>
+          <td>{{ r.before.toFixed(1) }}</td>
         </tr>
       }
     </tbody>
@@ -335,14 +257,27 @@
 </div>
 <p class="small">
   ΔE₀₀ between each pair of stages; the smallest in each row is in bold. The last column is the
-  closest pair of the retired live accents (Coral, Cornflower, Leaf, Mustard). Simulated values come
-  from the research's audit script; the tritan model is an approximation.
+  closest pair of the retired research stage colours (Coral, Origin Blue, Teal, Amber). Computed
+  when the page renders, with the research's method; the tritan model is an approximation.
 </p>
 <dl class="rules">
+  <dt class="dont">Finding</dt>
+  <dd>
+    Under protanopia, Action loses its red and turns a dark grey, so stage 1 and stage 2 (Cobalt)
+    close from ΔE₀₀ {{ d.normal12 }} to {{ d.protan12 }}. The closest pair for a protanope is
+    {{ d.protan.closestPair }}, at {{ d.protan.closest }}.
+  </dd>
+  <dt class="dont">Finding</dt>
+  <dd>
+    Under deuteranopia, stage 1 (Action) and stage 3 (Emerald) are only ΔE₀₀ {{ d.deutan13 }} apart:
+    for a deuteranope they are effectively the same olive. The retired set kept its closest pair at
+    {{ d.deutan.before }}.
+  </dd>
   <dt>Rule</dt>
   <dd>
-    Even the best set only supports the stage number and name; it never replaces them. Any new
-    colour that marks a category is checked under the same three simulations before it ships.
+    That is why a stage colour is always paired with its numeral and name, and why the stages always
+    appear in order. The colour is a support for the number, never a replacement. Any new colour
+    that marks a category is checked under the same three simulations before it ships.
   </dd>
 </dl>
 
@@ -370,8 +305,8 @@
 <dl class="rules">
   <dt>Rule</dt>
   <dd>
-    The four logo colours are artwork, and no interface element is set in them. The one exception is
-    Origin Blue, which is also the stage 2 colour, <code>--stage-2</code>.
+    The four logo colours are artwork, and no interface element is set in them. On the Field the
+    logo is the reversed file.
   </dd>
   <dt class="dont">Don't</dt>
   <dd>
@@ -405,6 +340,22 @@
   <dt class="dont">Don't</dt>
   <dd>
     Let colour alone carry a meaning or a state. A stage has its number and name; an error has a
-    sentence and an icon. There is no bright red anywhere.
+    sentence and an icon.
   </dd>
 </dl>
+
+<h3>Retired palette</h3>
+<p class="retired">
+  @for (r of retired; track r.name + r.hex) {
+    <span
+      ><span class="dot" [style.background]="r.hex"></span>{{ r.name }}
+      <code>{{ r.hex }}</code></span
+    >
+  }
+</p>
+<p class="small">
+  The research palette (warm Paper, a brown-black Ink, Rose, Rose Deep and Plum, with Coral, Origin
+  Blue, Teal and Amber for the stages) was decided on 6 December 2026 and retired the same day, when
+  the client asked for something less dull. It is kept here only so older drafts can be read. Don't
+  use it.
+</p>

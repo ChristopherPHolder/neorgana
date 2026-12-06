@@ -2,6 +2,8 @@
 
 Research, decisions and plans for the rebuild of the Neorgana® Paediatric NeuroRegeneration Program site. Each page is plain markdown, so it can be read on GitHub or in an editor. Product context lives in [PRODUCT.md](../../PRODUCT.md); the visual and verbal rules are in the brand manual at [`/brand`](https://neorgana-pediatrics.chris-holder.workers.dev/brand) (source: `src/app/brand/`).
 
+**Palette update, 6 December 2026 (#39).** The client turned down the palette recommended in [Audience, colour and brand](research/audience-and-brand.md) as dull. The site and the brand manual now use the "counted thread" world, drawn from Yucatecan cross-stitch on the hipil of Mérida: white cotton, an añil field, bugambilia for action and four thread colours (decision D4). The research page's colour sections describe the retired palette; its method, and its contrast and colour-blindness checks, still apply.
+
 ## Research
 
 | Page                                                                            | What it answers                                                                                           | Issue |
