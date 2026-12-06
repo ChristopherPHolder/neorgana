@@ -1,18 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { PageHeader } from '../../ui/page-header';
+import { LegalDocumentView } from '../privacy-policy/legal-document';
+import { MEDICAL_DOCUMENT_NOTICE } from './medical-document-notice.content';
 
-/** Placeholder for the "Medical document upload & appointment booking notice" page. Replaced by its page build issue. */
+/** Legal page: the live document, reproduced as structured prose. */
 @Component({
   selector: 'app-medical-document-notice-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeader],
-  template: `
-    <app-page-header
-      title="Medical document upload & appointment booking notice"
-      lede="Effective 25 June 2026."
-    >
-      <p class="placeholder-note">This page is being built.</p>
-    </app-page-header>
-  `,
+  imports: [LegalDocumentView],
+  template: `<app-legal-document [doc]="doc" />`,
 })
-export class MedicalDocumentNoticePage {}
+export class MedicalDocumentNoticePage {
+  protected readonly doc = MEDICAL_DOCUMENT_NOTICE;
+}
