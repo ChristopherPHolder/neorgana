@@ -10,9 +10,14 @@ interface Question {
   readonly why: string;
 }
 
-/** MuseCell Innovations® references linked from the live site. */
+/**
+ * MuseCell Innovations® references: the first three are linked from the live
+ * site; `verify` and `centres` come from docs/wiki/research/competitors.md.
+ */
 const MCI = {
   home: 'https://musecellinnovations.com/',
+  verify: 'https://musecellinnovations.com/how-to-verify-muse-cells',
+  centres: 'https://musecellinnovations.com/patients',
   researchHub: 'https://musecellinnovations.com/research-hub/',
   whitePaper: 'https://musecellinnovations.com/articles/purita-authentic-musecells.pdf',
 } as const;
@@ -34,8 +39,8 @@ export class AuthenticityPage {
   /** A practical checklist families can take to any clinic, including ours. */
   protected readonly questions: readonly Question[] = [
     {
-      q: 'Are you authorised by MuseCell Innovations® to provide Dezawa MuseCells®? Can I see the authorisation?',
-      why: 'MCI authorises distribution only through approved partners. A clinic that is one can show you.',
+      q: 'Are you authorised by MuseCell Innovations® to provide Dezawa MuseCells®, and are you on MCI’s published list of authorised centres?',
+      why: 'MCI states that a document on its own is not verification: a clinic is authentic only if it is on MCI’s published list, or if MCI confirms its supply directly.',
     },
     {
       q: 'Where exactly do the cells come from, and which laboratory verified them?',

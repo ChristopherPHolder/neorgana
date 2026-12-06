@@ -116,9 +116,10 @@
 }
 
 .differ a {
-  display: inline-block;
-  margin-left: 0.25rem;
-  padding-block: 0.6rem;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
   font-weight: 600;
 }
 
@@ -201,8 +202,22 @@
   color: var(--ink-2);
 }
 
+.q-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 1.25rem 0 0;
+}
+
+.q-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
 .q-foot {
-  margin: 1rem 0 0;
+  margin: 0.5rem 0 0;
 }
 
 /* ---------- References ---------- */

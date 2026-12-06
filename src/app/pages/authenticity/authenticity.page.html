@@ -42,7 +42,8 @@
       <figcaption>
         <span class="placeholder-note">Placeholder</span>
         The MCI authorisation certificate will be shown here. The document is published on the adult
-        Neorgana site and has not yet been added to this one.
+        Neorgana site and has not yet been added to this one. A certificate on its own is not
+        verification: MCI asks families to check its published list of authorised centres.
       </figcaption>
     </figure>
   </div>
@@ -109,6 +110,18 @@
         </li>
       }
     </ol>
+    <p class="q-links">
+      <a [href]="mci.verify" target="_blank" rel="noopener"
+        >How MCI says to verify a clinic<span class="visually-hidden">
+          (opens in a new tab)</span
+        ></a
+      >
+      <a [href]="mci.centres" target="_blank" rel="noopener"
+        >MCI’s list of authorised centres<span class="visually-hidden">
+          (opens in a new tab)</span
+        ></a
+      >
+    </p>
     <p class="small q-foot">
       Your ticks stay on this page only. Nothing is saved or sent anywhere.
     </p>

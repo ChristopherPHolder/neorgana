@@ -81,6 +81,19 @@
   font-weight: 600;
 }
 
+.notfor {
+  max-width: 48rem;
+  margin-top: 2.5rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1.5px dashed var(--cornflower-text);
+  border-radius: var(--radius);
+}
+
+.notfor p:not(.placeholder-note) {
+  margin: 0.5rem 0 0;
+  color: var(--ink-2);
+}
+
 /* ---------- Decision statement ---------- */
 
 .decide {

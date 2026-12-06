@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BmIcon } from '../../brand/icons';
-import { TEAM, type Clinician } from '../../content/site';
+import { LOCATIONS, TEAM, type Clinician } from '../../content/site';
 import { PageHeader } from '../../ui/page-header';
 
 function clinician(match: string): Clinician {
@@ -23,4 +23,6 @@ export class SafetyPage {
   protected readonly director = clinician('medical director');
   protected readonly emergency = clinician('emergency');
   protected readonly anaesthesia = clinician('anaesthesiology');
+  /** The hospital campus, for medically complex cases. */
+  protected readonly hospital = LOCATIONS.find((l) => l.slug === 'cancun');
 }

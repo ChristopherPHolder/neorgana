@@ -44,6 +44,15 @@
               }
             </span>
           </p>
+          @if (hospital) {
+            <p class="who">
+              <bm-icon name="location" [size]="20" />
+              <span
+                ><a [routerLink]="['/locations', hospital.slug]">{{ hospital.name }}</a>:
+                {{ hospital.summary }}</span
+              >
+            </p>
+          }
         </div>
       </li>
       <li>
@@ -102,6 +111,17 @@
         </div>
       </li>
     </ol>
+
+    <aside class="notfor" aria-labelledby="notfor-h">
+      <h3 class="h3" id="notfor-h">When this programme is not right for a child</h3>
+      <!-- PLACEHOLDER: contraindications and adverse-event reporting, to be written by the clinical team. -->
+      <p class="placeholder-note">Placeholder: to be written by the clinical team.</p>
+      <p>
+        This space is for the conditions under which the programme is not suitable, and for how the
+        team records and reports any adverse event. Until it is written, ask about both in your
+        consultation.
+      </p>
+    </aside>
   </div>
 </section>
 
