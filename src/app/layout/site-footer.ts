@@ -48,7 +48,6 @@ import { CONTACT, FOOTER_NAV, SITE_CLAIMS } from '../content/site';
       display: block;
     }
     .ftr {
-      margin-top: clamp(4rem, 10vw, 8rem);
       padding-block: clamp(3rem, 7vw, 5rem) 2rem;
       border-top: 1px solid var(--line);
       background: #ebe7df;

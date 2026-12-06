@@ -118,7 +118,8 @@ import { PRIMARY_NAV } from '../content/site';
     .hdr-cta {
       flex: none;
       min-height: 44px;
-      padding: 0.75rem 1.25rem;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.9375rem;
     }
     @media (max-width: 70rem) {
       .nav ul {
@@ -143,9 +144,7 @@ import { PRIMARY_NAV } from '../content/site';
         border-radius: 100px;
         background: transparent;
         color: var(--ink);
-        font: 700 0.6875rem/1 var(--body);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+        font: 600 0.9375rem/1 var(--body);
         cursor: pointer;
       }
       .menu svg {

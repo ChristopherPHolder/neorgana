@@ -156,6 +156,8 @@ export interface Location {
   readonly status: 'active' | 'coming' | 'partner';
   readonly summary: string;
   readonly url?: string;
+  /** Open decision that still qualifies this entry (/brand#decisions). Show it as a placeholder note. */
+  readonly pending?: string;
 }
 
 export const LOCATIONS: readonly Location[] = [
@@ -185,7 +187,8 @@ export const LOCATIONS: readonly Location[] = [
     name: 'Hope AMC, Dubai',
     country: 'UAE',
     status: 'partner',
-    summary: 'Partner clinic where the programme is also available. Status: see open decision D9.',
+    summary: 'Partner clinic where the programme is also available.',
+    pending: 'D9',
     url: 'https://www.hope-amc.com',
   },
   {
@@ -213,7 +216,7 @@ export const TEAM: readonly Clinician[] = [
   },
   {
     name: 'Dr. Gabriel Jesús Salazar Estrella',
-    role: 'Emergency & regenerative medicine',
+    role: 'Emergency Response & Regenerative Medicine',
     focus: 'Emergency medicine, regenerative medicine.',
     credentials: ['AHA Advanced CPR'],
   },

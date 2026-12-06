@@ -99,10 +99,12 @@
 }
 
 /*
- * Site tokens, from the brand manual (/brand, chapter "Colour"). Live values
- * come from pediatrics.neorgana.com; the text-grade shades are the manual's
- * proposals (open decision D4) so small text passes WCAG 2.2 AA on Paper.
- * Light only until open decision D16 (dark theme) is settled.
+ * Site tokens. Live values come from pediatrics.neorgana.com; adjusted and
+ * new values follow docs/wiki/research/audience-and-brand.md §10.2 (open
+ * decisions D4, D15, D16). Every value that carries meaning is measured:
+ * text under 24px uses only Ink, Ink 2, Muted Text, Rose Deep or Plum;
+ * control borders pass SC 1.4.11; stage colours mark numerals and markers,
+ * never small text. Light only at launch (D16).
  */
 :root {
   color-scheme: light;
@@ -112,23 +114,34 @@
   --ink: #23201d;
   --ink-2: #4a463f;
   --muted: #7a756b;
-  --muted-text: #6b665d;
+  --muted-text: #645f56;
   --line: #23201d21;
-  --line-strong: #23201d40;
+  /* Control borders: Muted passes 3 : 1 on Paper and Card (SC 1.4.11). */
+  --line-strong: var(--muted);
 
   --rose: #c25678;
-  --rose-deep: #ad4768;
+  --rose-deep: #a73d61;
   --plum: #8c2841;
   --pink: #e499ae;
+  --rose-wash: #faeef1;
 
-  --coral: #d9503f;
-  --cornflower: #4e7fc2;
-  --leaf: #5d8e4e;
-  --mustard: #e8a33d;
-  --coral-text: #b8402f;
-  --cornflower-text: #3d6aa8;
-  --leaf-text: #4a7740;
-  --mustard-text: #8a5a12;
+  /* Protocol stages: numerals (24px or more) and markers only. Names in Ink. */
+  --stage-1: #b63c22;
+  --stage-2: #386eb0;
+  --stage-3: #24936f;
+  --stage-4: #bb7800;
+  --coral: var(--stage-1);
+  --cornflower: var(--stage-2);
+  --leaf: var(--stage-3);
+  --mustard: var(--stage-4);
+  /*
+   * Retired: the old stage-text shades collapse under deuteranopia. Kept as
+   * aliases so existing pages stay readable; new code uses Ink.
+   */
+  --coral-text: var(--ink);
+  --cornflower-text: var(--ink);
+  --leaf-text: var(--ink);
+  --mustard-text: var(--ink);
 
   --disp: 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Inter', system-ui, sans-serif;
@@ -177,8 +190,8 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--rose-deep);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
   border-radius: 4px;
 }
 
