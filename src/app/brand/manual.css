@@ -8,33 +8,47 @@
 
 .bm {
   /*
-   * Palette: live values, plus the values decided on the audience and brand
-   * research (docs/wiki/research/audience-and-brand.md, §10.2). See manual.data.ts.
+   * Palette: the "counted thread" world (issue #39, D4 decided 6 December
+   * 2026), the same values as the site's src/styles.css. See manual.data.ts.
    */
-  --paper: #f2efe9;
+  --paper: #ffffff; /* Cotton */
   --card: #ffffff;
-  --ink: #23201d;
-  --ink-2: #4a463f;
-  --muted-text: #645f56;
-  --muted: #7a756b;
-  --line: #23201d21;
+  --wash: #f2f3fb;
+  --ink: #16163a;
+  --ink-2: #3c3e66;
+  --muted-text: #585a7e;
+  --muted: #7577a0;
+  --line: #16163a1f;
   --line-strong: var(--muted);
-  --rose-deep: #a73d61;
-  --plum: #8c2841;
-  --rose: #c25678;
-  --pink: #e499ae;
-  --rose-wash: #faeef1;
-  /* Protocol stages: numerals (24px or more) and markers only. Names are Ink. */
-  --stage-1: #b63c22;
-  --stage-2: #386eb0;
-  --stage-3: #24936f;
-  --stage-4: #bb7800;
+  /* The field: añil. White and Marigold read on it; Action does not. */
+  --field: #1f2f9e;
+  --field-deep: #172378;
+  --on-field: #ffffff;
+  --on-field-2: #c9d0ff;
+  /* Action: bugambilia. */
+  --action: #d4105a;
+  --action-deep: #b00c4c;
+  --action-dark: #8a0a3c;
+  /* Thread colours: never small text. */
+  --marigold: #ffbf1f;
+  --marigold-dark: #e8a200;
+  --marigold-wash: #fff4d6;
+  --emerald: #0e8a5f;
+  --cobalt: #2f4fd8;
+  /* Protocol stages: flowers and markers; numerals and names in Ink. */
+  --stage-1: var(--action);
+  --stage-2: var(--cobalt);
+  --stage-3: var(--emerald);
+  --stage-4: var(--marigold-dark);
+  /* One bugambilia cross, as the site's /img/stitch/x-action.svg. */
+  --x-action: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23d4105a' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M2 2l6 6M8 2L2 8'/%3E%3C/svg%3E");
 
   --disp: 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Inter', system-ui, sans-serif;
   --serif: 'Newsreader', Georgia, serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+  --radius-s: 4px;
   --radius: 14px;
   --measure: 68ch;
 
@@ -50,7 +64,7 @@
 }
 
 .bm ::selection {
-  background: var(--pink);
+  background: var(--marigold);
   color: var(--ink);
 }
 
@@ -60,13 +74,13 @@
 }
 
 .bm a {
-  color: var(--rose-deep);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  color: var(--action-deep);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
 }
 
 .bm a:hover {
-  color: var(--plum);
+  color: var(--action-dark);
 }
 
 /* ---------- Type ---------- */
@@ -75,7 +89,7 @@
 .bm h3,
 .bm h4 {
   font-family: var(--disp);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -135,7 +149,7 @@
 .bm code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
-  background: #23201d0d;
+  background: #16163a0d;
 }
 
 .bm pre.code {
@@ -210,15 +224,15 @@
   color: var(--ink);
 }
 
-/* Text under 24px: Ink, Ink 2, Rose Deep or Plum only. The word carries the
-   meaning; the colour only supports it. */
+/* Text under 24px: Ink, Ink 2, Action Deep or Action Dark only. The word
+   carries the meaning; the colour only supports it. */
 .bm .rules > dt.dont,
 .bm .rules > dt.decide {
-  color: var(--plum);
+  color: var(--action-dark);
 }
 
 .bm .rules > dt.proposed {
-  color: var(--rose-deep);
+  color: var(--action-deep);
 }
 
 .bm .rules > dd {
@@ -267,11 +281,11 @@
 }
 
 .bm .status.proposed {
-  color: var(--rose-deep);
+  color: var(--action-deep);
 }
 
 .bm .status.decide {
-  color: var(--plum);
+  color: var(--action-dark);
 }
 
 .bm .status.reserved {
@@ -401,7 +415,7 @@
 }
 
 .bm .columns .never .label {
-  color: var(--plum);
+  color: var(--action-dark);
 }
 
 /* ---------- Figures and specimens ---------- */
@@ -419,13 +433,18 @@
 }
 
 .bm .figure > .stage.on-paper {
-  background: var(--paper);
+  background: var(--wash);
 }
 
-.bm .figure > .stage.on-ink {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+.bm .figure > .stage.on-ink,
+.bm .figure > .stage.on-field {
+  border-color: var(--field);
+  background: var(--field);
+  color: var(--on-field);
+}
+
+.bm .figure > .stage.on-field :focus-visible {
+  outline-color: var(--marigold);
 }
 
 .bm .figure > figcaption {
@@ -477,20 +496,153 @@
 }
 
 .bm .verdict.dont {
-  color: var(--plum);
+  color: var(--action-dark);
 }
 
-/* The outcome disclaimer, as the brand sets it: a Rose Wash callout. */
+/* The outcome disclaimer, as the brand sets it: a Marigold Wash box. */
 .bm .disclaimer {
   max-width: 62ch;
   padding: 1rem 1.25rem;
-  /* Transparent, so forced-colours mode still draws the box. */
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  background: var(--rose-wash);
+  border: 1px solid var(--marigold-dark);
+  border-radius: var(--radius-s);
+  background: var(--marigold-wash);
   font-size: 1rem;
   line-height: 1.55;
   color: var(--ink-2);
+}
+
+/* ---------- Counted thread: seams, patches, labels ---------- */
+
+/* A stitched seam: one row of the yoke flowers. Set the image with stitch(). */
+.bm .bm-seam {
+  display: block;
+  height: 33px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: auto 33px;
+}
+
+.bm .bm-seam.hem {
+  height: 21px;
+  background-size: auto 21px;
+}
+
+/* One cross-stitch motif as an inline mark. */
+.bm .motif {
+  display: inline-block;
+  flex: none;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+  vertical-align: middle;
+}
+
+/*
+ * Buttons as the site draws them: a sewn patch. Named bm-btn, not btn, so the
+ * site's global .btn rules (src/app/ui/ui.css) cannot leak in.
+ */
+.bm .bm-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.75rem 1.6rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  font: 650 1rem/1.25 var(--body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+
+.bm .bm-btn.primary {
+  background: var(--action);
+  color: #fff;
+}
+
+/* The running stitch, 4px inside the edge. */
+.bm .bm-btn.primary::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed #ffffff8c;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.bm .bm-btn.primary:hover,
+.bm .bm-btn.primary.is-hover {
+  background: var(--action-deep);
+}
+
+.bm .bm-btn.ghost {
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.bm .bm-btn.ghost:hover,
+.bm .bm-btn.ghost.is-hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.bm .bm-btn.hero {
+  min-height: 56px;
+  padding-inline: 2rem;
+  font-size: 1.0625rem;
+}
+
+/* On the field, the action is Marigold thread with an Ink label. */
+.bm .on-field .bm-btn.primary {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.bm .on-field .bm-btn.primary::after {
+  border-color: #16163a59;
+}
+
+.bm .on-field .bm-btn.ghost {
+  border-color: #ffffffb3;
+  color: var(--on-field);
+}
+
+/* A chip is a sewn label: a cross in the thread colour, then the word in Ink. */
+.bm .bm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.3em 0.8em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.bm .bm-chip::before {
+  content: '';
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  background:
+    linear-gradient(45deg, transparent 42%, var(--thread, var(--action)) 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, var(--thread, var(--action)) 42% 58%, transparent 58%);
+}
+
+@media (forced-colors: active) {
+  .bm .bm-btn.primary,
+  .bm .bm-chip {
+    border: 1.5px solid ButtonText;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

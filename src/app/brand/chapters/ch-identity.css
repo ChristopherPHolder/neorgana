@@ -66,7 +66,7 @@ img {
   top: 38.7%;
   width: 15%;
   aspect-ratio: 1;
-  border: 1.5px dashed var(--rose-deep);
+  border: 1.5px dashed var(--action-deep);
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
@@ -82,8 +82,8 @@ svg.clear {
 }
 
 .clear .zone {
-  fill: #e499ae2e;
-  stroke: var(--rose);
+  fill: #ffbf1f33;
+  stroke: var(--action);
   stroke-width: 4;
   stroke-dasharray: 18 14;
 }
@@ -95,8 +95,8 @@ svg.clear {
 }
 
 .clear .o {
-  fill: #c2567826;
-  stroke: var(--rose);
+  fill: #d4105a1f;
+  stroke: var(--action);
   stroke-width: 3;
 }
 
@@ -127,10 +127,10 @@ svg.clear {
 
 .d-busy {
   background:
-    radial-gradient(circle at 20% 30%, #bb7800 0 14%, transparent 15%),
-    radial-gradient(circle at 75% 65%, #386eb0 0 18%, transparent 19%),
-    radial-gradient(circle at 55% 20%, #24936f 0 10%, transparent 11%),
-    repeating-linear-gradient(45deg, #b63c22 0 6px, #f2efe9 6px 14px);
+    radial-gradient(circle at 20% 30%, #e8a200 0 14%, transparent 15%),
+    radial-gradient(circle at 75% 65%, #2f4fd8 0 18%, transparent 19%),
+    radial-gradient(circle at 55% 20%, #0e8a5f 0 10%, transparent 11%),
+    repeating-linear-gradient(45deg, #d4105a 0 6px, #ffffff 6px 14px);
 }
 
 .d-gradient {
@@ -157,5 +157,5 @@ svg.clear {
   font-family: var(--serif);
   font-style: italic;
   font-size: 0.8125rem;
-  color: var(--rose);
+  color: var(--action);
 }

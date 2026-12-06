@@ -15,8 +15,10 @@
   <dd>
     A token marked <code>/* decided */</code> or <code>/* proposed */</code> is used in the rebuild
     only. It becomes a plain token once the team signs it off in
-    <a href="/brand#decisions">Open decisions</a>. The four stage text shades are retired: stage
-    names are set in Ink.
+    <a href="/brand#decisions">Open decisions</a>. The site still accepts the research palette's
+    names (<code>--rose</code>, <code>--rose-deep</code>, <code>--plum</code>, <code>--pink</code>,
+    <code>--rose-wash</code>) as aliases of the new tokens, so nothing breaks. New code uses the new
+    names.
   </dd>
 </dl>
 
@@ -80,13 +82,7 @@
           <td><code>{{ a.path }}</code></td>
           <td data-label="What it is">{{ a.what }}</td>
           <td data-label="Status">
-            <span
-              class="status"
-              [class.live]="a.status === 'live'"
-              [class.proposed]="a.status === 'proposed'"
-            >
-              {{ a.status === 'live' ? 'Live' : 'Proposed' }}
-            </span>
+            <span class="status" [class]="a.status">{{ label[a.status] }}</span>
           </td>
         </tr>
       }
@@ -110,9 +106,8 @@
   </dd>
   <dt>Next</dt>
   <dd>
-    Once the team approves the proposals, the site's <code>src/styles.css</code> adopts the same
-    tokens and replaces its placeholder values. From then on there is one source of colour for the
-    site, the portal and this manual.
+    The site's <code>src/styles.css</code> carries the same counted-thread tokens. A change to a
+    colour is made in both places, and in <code>manual.data.ts</code>, in the same pull request.
   </dd>
   <dt>Check</dt>
   <dd>

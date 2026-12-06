@@ -1,11 +1,11 @@
 /**
  * Shared data for the brand design manual at `/brand`.
  *
- * Every colour below is either read from the live programme site's CSS
- * (pediatrics.neorgana.com, crawled 2026-12-06), or was decided for the rebuild
- * on the audience and brand research (docs/wiki/research/audience-and-brand.md),
- * or is still a proposal. `status` keeps them apart, and the manual shows it on
- * every swatch.
+ * The palette is the "counted thread" world (issue #39, decided 6 December
+ * 2026 as D4): white cotton, an añil field and four thread colours, drawn from
+ * Yucatecan cross-stitch (xokbil chuy) on the hipil of Mérida. The logo colours
+ * are read from the live programme site. `status` keeps them apart, and the
+ * manual shows it on every swatch. Every ratio is computed from these values.
  */
 
 /**
@@ -28,132 +28,221 @@ export const RESEARCH_PATH = 'docs/wiki/research/audience-and-brand.md';
 export interface Swatch {
   /** Canonical name, as written in copy and in tokens. */
   readonly name: string;
-  /** CSS custom property on the live site (or proposed for the rebuild). */
+  /** CSS custom property on the site (or proposed for it). */
   readonly token: string;
   readonly hex: string;
   readonly job: string;
   readonly status: Status;
 }
 
-export const PAPER = '#f2efe9';
-export const CARD = '#ffffff';
-export const INK = '#23201d';
+/** Where the counted-thread world was asked for, and decided (D4). */
+export const ISSUE_URL = 'https://github.com/ChristopherPHolder/neorgana/issues/39';
 
+export const COTTON = '#ffffff';
+export const WASH = '#f2f3fb';
+export const INK = '#16163a';
+export const FIELD = '#1f2f9e';
+export const MARIGOLD = '#ffbf1f';
+
+/** The ground, and the text set on it. */
 export const NEUTRALS: readonly Swatch[] = [
-  { name: 'Paper', token: '--paper', hex: PAPER, job: 'The ground of every page.', status: 'live' },
   {
-    name: 'Card',
-    token: '--card',
-    hex: CARD,
-    job: 'Raised surfaces: forms, story cards.',
-    status: 'live',
+    name: 'Cotton',
+    token: '--paper',
+    hex: COTTON,
+    job: 'The ground of every page, and every card. White cotton, as the hipil is.',
+    status: 'decided',
+  },
+  {
+    name: 'Wash',
+    token: '--wash',
+    hex: WASH,
+    job: 'The alternate section, a faint añil tint. Never a card.',
+    status: 'decided',
   },
   {
     name: 'Ink',
     token: '--ink',
     hex: INK,
-    job: 'Headings, body text, operational facts.',
-    status: 'live',
+    job: 'Headings, body text, stage names, numerals, the focus ring.',
+    status: 'decided',
   },
   {
     name: 'Ink 2',
     token: '--ink-2',
-    hex: '#4a463f',
+    hex: '#3c3e66',
     job: 'Secondary text, ledes, table cells.',
-    status: 'live',
-  },
-  {
-    name: 'Muted',
-    token: '--muted',
-    hex: '#7a756b',
-    job: 'Borders of controls; decoration; never text under 24px.',
-    status: 'live',
+    status: 'decided',
   },
   {
     name: 'Muted Text',
     token: '--muted-text',
-    hex: '#645f56',
-    job: 'Captions, credits and metadata, 14px or more: 5.52 : 1 on Paper.',
+    hex: '#585a7e',
+    job: 'Captions, credits and metadata, 14px or more.',
+    status: 'decided',
+  },
+  {
+    name: 'Muted',
+    token: '--muted',
+    hex: '#7577a0',
+    job: 'Borders of fields and controls (3 : 1 or more). Never text.',
+    status: 'decided',
+  },
+  {
+    name: 'Line',
+    token: '--line',
+    hex: '#16163a1f',
+    job: 'Ink at 12 %: decorative dividers and card edges only.',
     status: 'decided',
   },
 ];
 
-export const ACCENTS: readonly Swatch[] = [
+/** The field: añil, the yoke of the hipil. */
+export const FIELDS: readonly Swatch[] = [
   {
-    name: 'Rose',
-    token: '--rose',
-    hex: '#c25678',
-    job: 'Display type of 24px or more, illustration. Never a fill with text on it.',
-    status: 'live',
-  },
-  {
-    name: 'Rose Deep',
-    token: '--rose-deep',
-    hex: '#a73d61',
-    job: 'Primary button fill and link text: 6.03 : 1 with white, 5.25 : 1 on Paper.',
+    name: 'Field',
+    token: '--field',
+    hex: FIELD,
+    job: 'Añil. The yoke: home hero, page headers, the closing call.',
     status: 'decided',
   },
   {
-    name: 'Plum',
-    token: '--plum',
-    hex: '#8c2841',
-    job: 'Hover and pressed state of Rose Deep, emphasis, error text.',
-    status: 'live',
+    name: 'Field Deep',
+    token: '--field-deep',
+    hex: '#172378',
+    job: 'The footer, below the hem.',
+    status: 'decided',
   },
   {
-    name: 'Pink',
-    token: '--pink',
-    hex: '#e499ae',
-    job: 'Tint and decoration. Never text.',
-    status: 'live',
+    name: 'On Field',
+    token: '--on-field',
+    hex: '#ffffff',
+    job: 'Headings and body text on the Field.',
+    status: 'decided',
   },
   {
-    name: 'Rose Wash',
-    token: '--rose-wash',
-    hex: '#faeef1',
-    job: 'Ground for callouts: the outcome disclaimer, consent notes.',
+    name: 'On Field 2',
+    token: '--on-field-2',
+    hex: '#c9d0ff',
+    job: 'Ledes, captions and small print on the Field.',
+    status: 'decided',
+  },
+];
+
+/** Action: bugambilia, the bougainvillea on Mérida's walls. */
+export const ACCENTS: readonly Swatch[] = [
+  {
+    name: 'Action',
+    token: '--action',
+    hex: '#d4105a',
+    job: 'Bugambilia. Button fills on Cotton, with a white label. Never text.',
+    status: 'decided',
+  },
+  {
+    name: 'Action Deep',
+    token: '--action-deep',
+    hex: '#b00c4c',
+    job: 'Links and any action text on Cotton; the button on hover.',
+    status: 'decided',
+  },
+  {
+    name: 'Action Dark',
+    token: '--action-dark',
+    hex: '#8a0a3c',
+    job: 'Link hover, pressed states, error text and error borders.',
+    status: 'decided',
+  },
+];
+
+/** The thread colours of the stitch. They never carry small text. */
+export const THREADS: readonly Swatch[] = [
+  {
+    name: 'Marigold',
+    token: '--marigold',
+    hex: MARIGOLD,
+    job: 'The action on the Field, with an Ink label; the focus ring on the Field; selection.',
+    status: 'decided',
+  },
+  {
+    name: 'Marigold Wash',
+    token: '--marigold-wash',
+    hex: '#fff4d6',
+    job: 'The outcome-disclaimer box, with a Marigold Dark border.',
+    status: 'decided',
+  },
+  {
+    name: 'Emerald',
+    token: '--emerald',
+    hex: '#0e8a5f',
+    job: 'Thread: the vine of the seam, stage 3.',
+    status: 'decided',
+  },
+  {
+    name: 'Cobalt',
+    token: '--cobalt',
+    hex: '#2f4fd8',
+    job: 'Thread: stage 2, placeholder notes.',
     status: 'decided',
   },
 ];
 
 /**
- * The four protocol stages. A stage colour marks the numeral (24px or more) and
- * the marker only; the stage name is set in Ink. Chosen to stay apart under
- * simulated colour-vision deficiency (research §6.3).
+ * The four protocol stages. On the site a stage is a cross-stitch flower in the
+ * stage colour beside an Ink numeral; the stage name is Ink. A stage colour may
+ * also set a numeral of 24px or more where it measures 3 : 1 on its ground.
  */
 export const STAGE_COLOURS: readonly (Swatch & { stage: string })[] = [
   {
-    name: 'Coral',
+    name: 'Action',
     token: '--stage-1',
-    hex: '#b63c22',
+    hex: '#d4105a',
     stage: 'Neurological Assessment',
     job: 'Stage 1',
     status: 'decided',
   },
   {
-    name: 'Origin Blue',
+    name: 'Cobalt',
     token: '--stage-2',
-    hex: '#386eb0',
+    hex: '#2f4fd8',
     stage: 'Preparation & Cellular Integration Therapies',
     job: 'Stage 2',
     status: 'decided',
   },
   {
-    name: 'Teal',
+    name: 'Emerald',
     token: '--stage-3',
-    hex: '#24936f',
+    hex: '#0e8a5f',
     stage: 'Regenerative Readiness',
     job: 'Stage 3',
     status: 'decided',
   },
   {
-    name: 'Amber',
+    name: 'Marigold Dark',
     token: '--stage-4',
-    hex: '#bb7800',
+    hex: '#e8a200',
     stage: 'Dezawa MuseCells® Administration',
     job: 'Stage 4',
     status: 'decided',
   },
+];
+
+/**
+ * The research palette the client turned down on 6 December 2026 (issue #39).
+ * Kept only so the manual can say what it replaced.
+ */
+export const RETIRED: readonly Pick<Swatch, 'name' | 'hex'>[] = [
+  { name: 'Paper', hex: '#f2efe9' },
+  { name: 'Ink', hex: '#23201d' },
+  { name: 'Ink 2', hex: '#4a463f' },
+  { name: 'Muted Text', hex: '#645f56' },
+  { name: 'Rose', hex: '#c25678' },
+  { name: 'Rose Deep', hex: '#a73d61' },
+  { name: 'Plum', hex: '#8c2841' },
+  { name: 'Pink', hex: '#e499ae' },
+  { name: 'Rose Wash', hex: '#faeef1' },
+  { name: 'Coral', hex: '#b63c22' },
+  { name: 'Teal', hex: '#24936f' },
+  { name: 'Amber', hex: '#bb7800' },
 ];
 
 export const LOGO_COLOURS: readonly Swatch[] = [
@@ -182,7 +271,7 @@ export const LOGO_COLOURS: readonly Swatch[] = [
     name: 'Origin Blue',
     token: '—',
     hex: '#386eb0',
-    job: 'End of the “o” gradient. Also the stage 2 colour, --stage-2.',
+    job: 'End of the “o” gradient. Artwork only.',
     status: 'live',
   },
 ];
@@ -228,7 +317,7 @@ export const CHAPTERS: readonly Chapter[] = [
     title: 'Typography',
     gist: 'Three faces, one job each',
   },
-  { id: 'colour', n: 3, part: 'General', title: 'Colour', gist: 'Paper, ink, four stages' },
+  { id: 'colour', n: 3, part: 'General', title: 'Colour', gist: 'Cotton, añil, four threads' },
   { id: 'identity', n: 4, part: 'General', title: 'Identity', gist: 'The wordmark and its “o”' },
   {
     id: 'icons',
@@ -242,7 +331,7 @@ export const CHAPTERS: readonly Chapter[] = [
     n: 6,
     part: 'General',
     title: 'Photography',
-    gist: 'Consent before composition',
+    gist: 'Real people, in cotton frames',
   },
   { id: 'voice', n: 7, part: 'General', title: 'Voice', gist: 'Calm, precise, honest' },
   { id: 'print', n: 8, part: 'Print', title: 'Print', gist: 'What families take home' },
@@ -253,7 +342,13 @@ export const CHAPTERS: readonly Chapter[] = [
     title: 'Social media',
     gist: 'Instagram and Facebook',
   },
-  { id: 'web', n: 10, part: 'Website & portal', title: 'Web', gist: 'Tokens, components, booking' },
+  {
+    id: 'web',
+    n: 10,
+    part: 'Website & portal',
+    title: 'Web',
+    gist: 'The yoke, sewn patches, booking',
+  },
   { id: 'tokens', n: 11, part: 'Reference', title: 'Technical appendix', gist: 'Tokens to copy' },
   {
     id: 'decisions',

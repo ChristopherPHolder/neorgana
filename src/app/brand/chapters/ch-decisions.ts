@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CHAPTERS, RESEARCH_URL } from '../manual.data';
+import { CHAPTERS, ISSUE_URL, RESEARCH_URL } from '../manual.data';
 
 interface Decision {
   readonly title: string;
@@ -15,11 +15,13 @@ interface Decision {
   readonly decidedOn?: string;
   /** On what grounds, and with what sign-off still to come. */
   readonly basis?: string;
+  /** Where the grounds are written down; the research by default. */
+  readonly basisUrl?: string;
   /** A decision made in part: what is settled and what still waits. */
   readonly partly?: string;
 }
 
-/** D4, D5, D6, D15 and D16 were decided on the audience and brand research. */
+/** D5, D6, D15 and D16 were decided on the audience and brand research. */
 const ON_RESEARCH = {
   decidedOn: '2026-12-06',
   basis: 'on the research’s recommendation, pending team sign-off',
@@ -58,14 +60,16 @@ const AREAS: readonly Area[] = [
         raised: ['identity'],
       },
       {
-        title: 'Text-grade colours',
+        title: 'Palette',
         question:
-          'Approve Muted Text, Rose Deep and the four stage text shades, so small text passes 4.5 : 1?',
+          'Approve the palette and its text-grade colours, so small text passes 4.5 : 1 and the stages stay apart?',
         fallback: 'The rebuild uses them, marked as proposed; the live site is unchanged.',
         raised: ['colour'],
         decided:
-          'Muted Text #645f56 and Rose Deep #a73d61, darker than proposed for a margin in sunlight. The stage text shades are not approved: they collapse under colour blindness. Stage names are set in Ink, and the stage colours become Coral #b63c22, Origin Blue #386eb0, Teal #24936f and Amber #bb7800. Rose Wash #faeef1 is added.',
-        ...ON_RESEARCH,
+          'Counted-thread palette, replacing the research palette at the client’s request; pending team sign-off. Cotton, an añil Field, Action (bugambilia) for buttons and Action Deep for links, Marigold as the action on the Field, and the stages Action, Cobalt, Emerald and Marigold Dark. The research palette (Paper, Rose Deep, Plum; Coral, Origin Blue, Teal, Amber) is retired.',
+        decidedOn: '2026-12-06',
+        basis: 'issue #39',
+        basisUrl: ISSUE_URL,
       },
       {
         title: 'Kicker labels',
@@ -96,7 +100,7 @@ const AREAS: readonly Area[] = [
       {
         title: 'Print colour and stock',
         question:
-          'Which CMYK and Pantone values match Paper, Ink and Rose, and on which stock? None have been proofed.',
+          'Which CMYK and Pantone values match Ink, the Field, Action and the thread colours, and on which stock? None have been proofed.',
         fallback: 'No print run until a proof is approved; screen values only.',
         raised: ['print'],
       },
@@ -146,7 +150,7 @@ const AREAS: readonly Area[] = [
         question:
           'Is written consent on file for the children in the existing photographs? Do identifiable children ever appear?',
         fallback:
-          'No identifiable child in new work; existing photos only once consent is confirmed.',
+          'The live site’s photographs are in use on the rebuild pending consent; any photograph whose consent is not confirmed comes down. No identifiable child in new work without it.',
         raised: ['imagery'],
       },
     ],
@@ -162,7 +166,7 @@ const AREAS: readonly Area[] = [
         fallback: 'Rose Deep in the rebuild.',
         raised: ['web'],
         decided:
-          'Both. Rose Deep #a73d61 fill, white label at 6.03 : 1, Inter 600 16 px in sentence case, 48 px tall. Hover and pressed in Plum, Ink focus ring; the secondary button has a Muted border.',
+          'Both: a darker fill and a larger label, Inter 16 px in sentence case, 48 px tall, with the Ink focus ring. The fill was Rose Deep #a73d61; with the D4 palette it is Action #d4105a (white at 5.22 : 1) as a sewn patch, and the secondary button has an Ink border.',
         ...ON_RESEARCH,
       },
       {

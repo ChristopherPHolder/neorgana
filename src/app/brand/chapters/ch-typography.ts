@@ -24,7 +24,7 @@ export class ChTypography {
       name: 'Bricolage Grotesque',
       family: 'disp',
       role: 'Display: headings, chapter titles, large stage numerals.',
-      weights: 'Variable 300–800. The brand sets 300 for numerals and 600 for headings.',
+      weights: 'Variable 300–800. The brand sets 800 for page headings and numerals, 700 below.',
       sample: 'Tracked at every step',
     },
     {

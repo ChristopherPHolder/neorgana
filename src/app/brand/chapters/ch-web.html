@@ -10,7 +10,7 @@
     <thead>
       <tr>
         <th scope="col">Measure</th>
-        <th scope="col">Live value</th>
+        <th scope="col">Value</th>
         <th scope="col">Rule</th>
         <th scope="col">Status</th>
       </tr>
@@ -18,97 +18,123 @@
     <tbody>
       <tr>
         <td>Content width</td>
-        <td data-label="Live value"><code>--max: 1200px</code></td>
+        <td data-label="Value"><code>--max: 76rem</code></td>
         <td data-label="Rule">Running text never wider than 68 characters inside it.</td>
-        <td data-label="Status"><span class="status live">Live</span></td>
+        <td data-label="Status"><span class="status decided">Decided</span></td>
       </tr>
       <tr>
         <td>Header height</td>
-        <td data-label="Live value"><code>--hdr: 63px</code></td>
+        <td data-label="Value"><code>--hdr: 4.25rem</code></td>
         <td data-label="Rule">Sticky. The logo and “Book a consultation” are always in it.</td>
-        <td data-label="Status"><span class="status live">Live</span></td>
+        <td data-label="Status"><span class="status decided">Decided</span></td>
       </tr>
       <tr>
         <td>Button height</td>
-        <td data-label="Live value"><code>--btn: 48px</code></td>
+        <td data-label="Value">48 px; 56 px in the hero</td>
         <td data-label="Rule">48 px minimum for every action; 44 px for any other target.</td>
-        <td data-label="Status"><span class="status live">Live</span></td>
+        <td data-label="Status"><span class="status decided">Decided</span></td>
       </tr>
       <tr>
         <td>Corner radii</td>
-        <td data-label="Live value">2, 4, 14, 26, 34, 100 px and 50 %</td>
-        <td data-label="Rule">
-          Three steps only: <code>6px</code> for fields and chips' inner parts,
-          <code>14px</code> for cards, figures and images, <code>100px</code> for buttons and chips.
-          Circles stay 50 %.
+        <td data-label="Value">
+          <code>--radius-s: 4px</code>, <code>--radius: 8px</code>, <code>--radius-l: 14px</code>
         </td>
-        <td data-label="Status"><span class="status proposed">Proposed</span></td>
+        <td data-label="Rule">
+          Square-shouldered, like cloth: 4 px for buttons, chips and fields, 8 px for cards and
+          panels, 14 px for photographs. No pills.
+        </td>
+        <td data-label="Status"><span class="status decided">Decided</span></td>
       </tr>
       <tr>
         <td>Gutter</td>
-        <td data-label="Live value">20–28 px</td>
-        <td data-label="Rule">16 px at phone width, rising with <code>clamp()</code> to 80 px.</td>
-        <td data-label="Status"><span class="status proposed">Proposed</span></td>
+        <td data-label="Value"><code>clamp(1rem, 4vw, 3rem)</code></td>
+        <td data-label="Rule">16 px at phone width, rising to 48 px.</td>
+        <td data-label="Status"><span class="status decided">Decided</span></td>
       </tr>
     </tbody>
   </table>
 </div>
 
+<h3>The yoke</h3>
+<p>
+  A hipil is white cotton with an embroidered yoke at the neck and an embroidered hem. The site is
+  cut the same way. The añil Field is the yoke: it carries the home hero, every page header, the
+  closing call and the footer. A stitched seam, one row of cross-stitch flowers, closes each yoke.
+  The footer opens with a hem.
+</p>
+<figure class="figure">
+  <div class="bm-yoke on-field">
+    <p class="y-h">Your child's cells, tracked at every step</p>
+    <p class="y-lede">
+      A safety-first paediatric protocol, built around authentic Dezawa MuseCells®.
+    </p>
+    <div class="btn-row">
+      <button type="button" class="bm-btn primary hero">Book a consultation</button>
+      <button type="button" class="bm-btn ghost">Our protocol</button>
+    </div>
+  </div>
+  <span class="bm-seam" [style.background-image]="band" aria-hidden="true"></span>
+  <figcaption>
+    <span class="status decided">Decided</span> The yoke and its seam
+    (<code>/img/stitch/band.svg</code>). On the Field the primary button is Marigold with an Ink
+    label, the ghost button is white, and the focus ring turns Marigold.
+  </figcaption>
+</figure>
+<figure class="figure">
+  <div class="foot-demo">
+    <span class="bm-seam hem" [style.background-image]="hem" aria-hidden="true"></span>
+    <p>Neorgana® · Clínica Serum · Mérida, Yucatán, México</p>
+  </div>
+  <figcaption>
+    The footer: the hem (<code>/img/stitch/hem.svg</code>), then Field Deep with On Field 2 text.
+  </figcaption>
+</figure>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    The Field is a band from edge to edge, never a card or a box in the middle of Cotton. Between
+    the yokes the page is Cotton, with Wash for an alternate section.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    A seam or a hem is decoration: an empty element with <code>aria-hidden="true"</code>. It closes
+    a yoke; it never divides two Cotton sections.
+  </dd>
+</dl>
+
 <h3>Buttons and links</h3>
 <p>
-  The live primary button is a Rose pill with a white caps label. At 12 px that label measures
-  {{ liveRatio }} : 1, under the 4.5 : 1 small text needs, and tracked capitals at that size are
-  among the hardest text on the site to read. The rebuild keeps the pill and its character, moves
-  the fill to Rose Deep ({{ proposedRatio }} : 1) and sets the label larger, in sentence case (D15).
+  A button is a sewn patch: a flat colour, square-shouldered at 4 px, 48 px tall (56 px in the
+  hero), with a 1.5 px dashed running stitch 4 px inside its edge. The label is Inter 650, 16 px,
+  sentence case. White on Action measures {{ whiteAction }} : 1.
 </p>
-
-<div class="grid-2">
-  <figure class="figure">
-    <div class="stage on-paper btn-row">
-      <button type="button" class="btn btn-live">Book a consultation</button>
-      <button type="button" class="btn btn-ghost btn-caps">Our protocol</button>
-    </div>
-    <figcaption>
-      <span class="status live">Live</span> Rose fill, white 12 px caps label: {{ liveRatio }} : 1.
-      Fails for text this size.
-    </figcaption>
-  </figure>
-  <figure class="figure">
-    <div class="stage on-paper btn-row">
-      <button type="button" class="btn btn-primary">Book a consultation</button>
-      <button type="button" class="btn btn-ghost">Our protocol</button>
-    </div>
-    <figcaption>
-      <span class="status decided">Decided</span> Rose Deep fill, white 16 px label:
-      {{ proposedRatio }} : 1. Hover and pressed go to Plum ({{ hoverRatio }} : 1). The secondary
-      button has a Muted border ({{ borderRatio }} : 1 on Card) and an Ink label.
-    </figcaption>
-  </figure>
-</div>
-
 <figure class="figure">
-  <div class="stage on-paper states">
+  <div class="stage states">
     <div>
       <span class="label">Default</span>
-      <button type="button" class="btn btn-primary">Request this date</button>
+      <button type="button" class="bm-btn primary">Request this date</button>
     </div>
     <div>
       <span class="label">Hover, pressed</span>
-      <span class="btn btn-primary is-hover" aria-hidden="true">Request this date</span>
+      <span class="bm-btn primary is-hover" aria-hidden="true">Request this date</span>
     </div>
     <div>
       <span class="label">Focus</span>
-      <span class="btn btn-primary is-focus" aria-hidden="true">Request this date</span>
+      <span class="bm-btn primary is-focus" aria-hidden="true">Request this date</span>
     </div>
     <div>
       <span class="label">Disabled</span>
-      <button type="button" class="btn btn-primary" disabled>Request this date</button>
+      <button type="button" class="bm-btn primary" disabled>Request this date</button>
+    </div>
+    <div>
+      <span class="label">Ghost</span>
+      <button type="button" class="bm-btn ghost">Upload records</button>
     </div>
     <div>
       <span class="label">Try it</span>
       <button
         type="button"
-        class="btn btn-primary"
+        class="bm-btn primary"
         [attr.aria-busy]="demo() === 'loading'"
         (click)="runDemo()"
       >
@@ -133,18 +159,20 @@
     </div>
   </div>
   <figcaption>
-    The five states of the primary action. Focus is a 2 px Ink outline with a 2 px offset. Loading
-    keeps the button's width and says what is happening; it never shows a bare spinner.
+    The states of the primary action on Cotton. Hover and pressed go to Action Deep ({{
+      hoverRatio
+    }}
+    : 1). Focus is a 2 px Ink outline with a 2 px offset. Loading keeps the button's width and says
+    what is happening; it never shows a bare spinner.
   </figcaption>
 </figure>
 
 <dl class="rules">
   <dt>Rule</dt>
   <dd>
-    The primary button is a Rose Deep fill with a white label: Inter 600, 16 px, sentence case, in a
-    pill at least 48 px tall. Hover and pressed turn it Plum. The secondary button is transparent,
-    with a Muted border and an Ink label. Both take the Ink focus ring. Labels wrap rather than
-    truncate, because Spanish runs longer.
+    On Cotton the primary button is Action with a white label. On the Field it is Marigold with an
+    Ink label ({{ inkMarigold }} : 1). The ghost button has a 1.5 px Ink border and an Ink label,
+    and fills with Ink on hover. Labels wrap rather than truncate, because Spanish runs longer.
   </dd>
   <dt>Rule</dt>
   <dd>
@@ -153,29 +181,27 @@
   </dd>
   <dt>Rule</dt>
   <dd>
-    Links in running text are Rose Deep and underlined. Underlines stay; colour alone never marks a
-    link.
-  </dd>
-  <dt class="proposed">Proposed</dt>
-  <dd>
-    The coloured glow under the live button is kept for the single hero action only, and follows
-    Rose Deep: <code>0 8px 24px #a73d6159</code>. Every other button sits flat.
+    Links in running text are Action Deep ({{ linkRatio }} : 1 on Cotton) with a 1.5 px underline;
+    Action Dark on hover. On the Field, links are white and turn Marigold on hover. Underlines stay;
+    colour alone never marks a link.
   </dd>
   <dt class="dont">Don't</dt>
   <dd>
-    Set a button label in capitals or in Rose, or a white label on Rose, a stage colour or Pink.
+    Round a button into a pill, set its label in capitals, put a white label on Marigold or a stage
+    colour, or put Action on the Field.
   </dd>
 </dl>
 
 <h3>Chips</h3>
 <figure class="figure">
   <div class="stage on-paper chip-row">
-    <span class="chip chip-pink">Intranasal Route</span>
-    <span class="chip chip-blue">Intravenous Route</span>
+    <span class="bm-chip">Intranasal route</span>
+    <span class="bm-chip" style="--thread: var(--cobalt)">Intravenous route</span>
+    <span class="bm-chip" style="--thread: var(--emerald)">Mérida</span>
   </div>
   <figcaption>
-    <span class="status live">Live</span> Tinted pills name the two administration routes. The tint
-    is 13–20 % of the accent; the label is Plum or Ink, so it passes on the tint.
+    <span class="status decided">Decided</span> A chip is a sewn label: white, 4 px corners, a small
+    cross in the thread colour, then the word in Ink.
   </figcaption>
 </figure>
 <dl class="rules">
@@ -186,13 +212,29 @@
   </dd>
 </dl>
 
+<h3>Navigation</h3>
+<figure class="figure">
+  <div class="stage nav-demo">
+    <span>Protocol</span>
+    <span class="nav-active" aria-current="page">Safety</span>
+    <span>Team</span>
+    <span>Locations</span>
+  </div>
+  <figcaption>
+    <span class="status decided">Decided</span> The active item is Ink, 700 weight, with a row of
+    bugambilia crosses under the word. The contents of this manual mark the current chapter the same
+    way.
+  </figcaption>
+</figure>
+
 <h3>The protocol stages</h3>
 <figure class="figure">
-  <div class="stage on-paper">
+  <div class="stage">
     <ol class="stage-list">
-      @for (s of stages; track s.name; let i = $index) {
+      @for (s of stages; track s.token; let i = $index) {
         <li>
-          <span class="stage-n" [style.color]="s.hex" aria-hidden="true">0{{ i + 1 }}</span>
+          <span class="motif" [style.background-image]="flowers[i]" aria-hidden="true"></span>
+          <span class="stage-n" aria-hidden="true">0{{ i + 1 }}</span>
           <span class="stage-name"
             ><span class="visually-hidden">Stage {{ i + 1 }}: </span>{{ s.stage }}</span
           >
@@ -201,14 +243,15 @@
     </ol>
   </div>
   <figcaption>
-    <span class="status decided">Decided</span> The numeral takes the stage colour at 28 px, large
-    enough for 3 : 1. The name is always Ink. Here the numbers carry information, so they stay.
+    <span class="status decided">Decided</span> A cross-stitch flower in the stage's thread, beside
+    an Ink numeral and an Ink name. Never four equal colour blocks side by side: the four threads in
+    a row read as another company's brand.
   </figcaption>
 </figure>
 
 <h3>The chain-of-custody stepper</h3>
 <figure class="figure">
-  <div class="stage on-paper">
+  <div class="stage">
     <ol class="stepper">
       @for (s of custody; track s.name; let i = $index) {
         <li>
@@ -220,14 +263,15 @@
     </ol>
   </div>
   <figcaption>
-    <span class="status live">Live</span> Rose line, numbered circles, the step name in Bricolage
-    and its gloss in Newsreader Italic. The five names never change.
+    <span class="status decided">Decided</span> Square añil markers with white numerals, joined by a
+    dashed running stitch in Action. The step name in Bricolage and its gloss in Newsreader Italic.
+    The five names never change, and the steps never take stage colours.
   </figcaption>
 </figure>
 
 <h3>The outcome disclaimer</h3>
 <figure class="figure">
-  <div class="stage on-paper">
+  <div class="stage">
     <p class="disclaimer">
       Every child's course is different. These are individual family experiences and are not a
       promise of any particular outcome; candidacy and all treatment decisions are made by qualified
@@ -235,8 +279,9 @@
     </p>
   </div>
   <figcaption>
-    <span class="status decided">Decided</span> Word for word, on Rose Wash, directly under any
-    family story or quote, at body size or larger.
+    <span class="status decided">Decided</span> Word for word, on Marigold Wash with a Marigold Dark
+    border and Ink text ({{ disclaimerRatio }} : 1), directly under any family story or quote, at
+    body size or larger.
   </figcaption>
 </figure>
 <dl class="rules">
@@ -256,13 +301,13 @@
 <div class="grid-2">
   <figure class="figure">
     <div class="stage form">
-      <div class="field">
+      <div class="bm-field">
         <label for="bm-web-name"
           >Parent or guardian's full name <span class="req">Required</span></label
         >
         <input id="bm-web-name" type="text" autocomplete="name" value="Ana Morales" />
       </div>
-      <div class="field">
+      <div class="bm-field">
         <label for="bm-web-email">Email <span class="req">Required</span></label>
         <input
           id="bm-web-email"
@@ -280,7 +325,7 @@
           >
         </p>
       </div>
-      <div class="field">
+      <div class="bm-field">
         <label for="bm-web-files">Medical records <span class="opt">Optional</span></label>
         <p class="help" id="bm-web-files-help">
           Neurological assessments, imaging (MRI, CT, EEG), therapy summaries, relevant genetic
@@ -292,7 +337,8 @@
     </div>
     <figcaption>
       Booking, with the voluntary upload. The label sits above the field, the helper text under the
-      label, the error under the field: a Plum sentence with an icon, and a Plum border.
+      label, the error under the field: an Action Dark sentence with an icon, and an Action Dark
+      border.
     </figcaption>
   </figure>
 
@@ -300,18 +346,18 @@
     <div class="stage form">
       <fieldset class="consent">
         <legend>Before you send your story</legend>
-        <label class="check">
+        <label class="bm-check">
           <input type="checkbox" checked />
           <span>
             I understand nothing is published automatically. Neorgana will ask for my written
             permission before anything is published.
           </span>
         </label>
-        <label class="check">
+        <label class="bm-check">
           <input type="checkbox" checked />
           <span>I understand my child's name will never be published.</span>
         </label>
-        <label class="check">
+        <label class="bm-check">
           <input type="checkbox" />
           <span>You may contact me about my story. <span class="opt">Optional</span></span>
         </label>
@@ -336,8 +382,8 @@
   </dd>
   <dt>Rule</dt>
   <dd>
-    An error is a Plum sentence plus an icon, and the field's border turns Plum. It is never told by
-    colour alone, and there is no bright red anywhere on the site.
+    An error is an Action Dark sentence plus an icon, and the field's border turns Action Dark. It
+    is never told by colour alone.
   </dd>
   <dt>Rule</dt>
   <dd>
@@ -486,9 +532,9 @@
   </dd>
   <dt>Rule</dt>
   <dd>
-    Focus is always visible: a 2 px Ink outline with a 2 px offset, on every interactive element. It
-    is drawn with <code>outline</code>, never <code>box-shadow</code>, so it survives forced-colours
-    mode. It is never removed for looks.
+    Focus is always visible: a 2 px Ink outline with a 2 px offset, on every interactive element,
+    and Marigold on the Field. It is drawn with <code>outline</code>, never <code>box-shadow</code>,
+    so it survives forced-colours mode. It is never removed for looks.
   </dd>
   <dt>Rule</dt>
   <dd>
@@ -508,7 +554,7 @@
   <dt>Rule</dt>
   <dd>
     Information never rests on colour alone: a stage has its number and name, a route chip its word,
-    an error its sentence.
+    an error its sentence. Thread colours never carry small text.
   </dd>
 </dl>
 
@@ -544,14 +590,14 @@
   <dd>
     Under <code>forced-colors: active</code>, every edge that means something is a real border or
     outline: fields, buttons, chips, callouts and the focus ring. A background colour or a
-    <code>box-shadow</code> alone disappears. A callout on Rose Wash carries a transparent border so
-    its box still draws.
+    <code>box-shadow</code> alone disappears. The disclaimer keeps its border, and the sewn patches
+    take a real border, so their boxes still draw.
   </dd>
   <dt>Rule</dt>
   <dd>
     Icons draw in <code>currentColor</code>, so they take the reader's text colour. Never switch
-    forced colours off with <code>forced-color-adjust: none</code>, except for the logo and the
-    flags, which are artwork.
+    forced colours off with <code>forced-color-adjust: none</code>, except for the logo, the flags
+    and the stitch motifs, which are artwork.
   </dd>
   <dt>Check</dt>
   <dd>
@@ -565,62 +611,14 @@
   <dt>Rule</dt>
   <dd>
     No dark theme at launch (D16, decided 6 December 2026). Dark text on a light ground reads better
-    for younger and older readers alike, the warm paper is part of the brand, and every colour that
+    for younger and older readers alike, white cotton is the brand's ground, and every colour that
     carries meaning would need a second approved, tested value. The site and the portal ship light
     only. The question is revisited only if support requests or user research ask for it.
   </dd>
+  <dt>Note</dt>
+  <dd>
+    The reserved dark palette that D16 mentions was drawn for the retired research colours, so it no
+    longer matches the site. If D16 reopens, a dark theme starts again from Field Deep, with every
+    thread colour measured again.
+  </dd>
 </dl>
-
-<h4>The reserved dark palette</h4>
-<p>
-  <span class="status reserved">Reserved, not approved</span> The research drafted and measured a
-  dark palette so the work is ready if D16 reopens. No page uses it. It is not an inversion of the
-  light tokens: on a dark ground WCAG overstates contrast, so Text 2 and Muted Text carry size
-  floors.
-</p>
-<figure class="figure">
-  <div class="stage dark" [style.background]="dark[0].hex" [style.border-color]="dark[0].hex">
-    <div class="dark-card" [style.background]="dark[1].hex" [style.color]="dark[2].hex">
-      <p class="dark-h">Your child's cells, tracked at every step</p>
-      <p [style.color]="dark[3].hex">Each child is re-evaluated on arrival.</p>
-      <p class="dark-cap" [style.color]="dark[4].hex">We reply within 2 business days.</p>
-      <span class="btn dark-btn" [style.background]="dark[6].hex" [style.color]="dark[0].hex"
-        >Book a consultation</span
-      >
-      <p class="dark-n">
-        @for (s of darkStages; track s.token; let i = $index) {
-          <span [style.color]="s.hex">0{{ i + 1 }}</span>
-        }
-      </p>
-    </div>
-  </div>
-  <figcaption>A specimen of the reserved palette. Not for use.</figcaption>
-</figure>
-<div class="tbl-wrap">
-  <table class="tbl stack">
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col">Replaces</th>
-        <th scope="col">Hex</th>
-        <th scope="col">On Ground</th>
-        <th scope="col">Use</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (t of dark; track t.name) {
-        <tr>
-          <td><span class="dark-dot" [style.background]="t.hex"></span>{{ t.name }}</td>
-          <td data-label="Replaces"><code>{{ t.token }}</code></td>
-          <td data-label="Hex"><code>{{ t.hex }}</code></td>
-          <td data-label="On Ground">{{ t.ratio === null ? '—' : t.ratio.toFixed(2) + ' : 1' }}</td>
-          <td data-label="Use">{{ t.note }}</td>
-        </tr>
-      }
-    </tbody>
-  </table>
-</div>
-<p class="small">
-  Under simulated colour-vision deficiency the dark stage colours stay at least ΔE₀₀ 11.7 apart
-  (tritanopia), 13.8 (deuteranopia) and 15.9 (protanopia). Source: research section 10.3.
-</p>

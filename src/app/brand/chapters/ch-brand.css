@@ -15,7 +15,7 @@
 }
 
 .stations {
-  --track: var(--rose);
+  --track: var(--action);
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -25,15 +25,15 @@
   list-style: none;
 }
 
-/* The line that ties the five steps together. */
+/* The running stitch that ties the five steps together. */
 .stations::before {
   content: '';
   position: absolute;
   top: 1rem;
   left: 1rem;
   right: 1rem;
-  height: 1.5px;
-  background: var(--track);
+  height: 0;
+  border-top: 2px dashed var(--track);
 }
 
 .stations li {
@@ -49,19 +49,13 @@
   width: 2rem;
   height: 2rem;
   margin-bottom: 0.6rem;
-  border: 1.5px solid var(--track);
-  border-radius: 50%;
-  background: var(--paper);
-  font-size: 0.75rem;
+  border: 1.5px solid var(--field);
+  border-radius: 2px;
+  background: var(--field);
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--rose-deep);
+  color: var(--on-field);
   font-variant-numeric: tabular-nums;
-}
-
-.stations li:last-child .dot {
-  background: var(--rose-deep);
-  border-color: var(--rose-deep);
-  color: #fff;
 }
 
 .st-name {
@@ -88,8 +82,9 @@
     bottom: 1rem;
     left: 1rem;
     right: auto;
-    width: 1.5px;
     height: auto;
+    border-top: 0;
+    border-left: 2px dashed var(--track);
   }
 
   .stations li {

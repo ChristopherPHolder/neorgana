@@ -181,3 +181,36 @@
   top: 8%;
   width: 16%;
 }
+
+/* ---------- Real photographs, framed ---------- */
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 1.5rem 1rem;
+  align-items: start;
+  margin: 1.25rem 0 2rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-radius: var(--radius);
+  background: var(--wash);
+}
+
+.photos > .figure {
+  margin: 0;
+}
+
+.ph img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.ph-cotton img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+}

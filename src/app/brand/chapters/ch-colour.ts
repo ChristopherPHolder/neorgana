@@ -1,19 +1,25 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { pairDistances, PAIRS, simulate, type Vision } from '../cvd';
 import {
   ACCENTS,
-  CARD,
+  COTTON,
   contrast,
+  FIELD,
+  FIELDS,
   grade,
-  LOGO_COLOURS,
-  NEUTRALS,
   INK,
-  PAPER,
-  RESEARCH_PATH,
-  RESEARCH_URL,
+  ISSUE_URL,
+  LOGO_COLOURS,
+  MARIGOLD,
+  NEUTRALS,
+  RETIRED,
   STAGE_COLOURS,
   STATUS_LABEL,
   type Swatch,
+  THREADS,
+  WASH,
 } from '../manual.data';
+import { stitch } from '../stitch';
 
 interface Cell {
   readonly ratio: number;
@@ -22,30 +28,34 @@ interface Cell {
 
 interface MatrixRow {
   readonly swatch: Swatch;
-  readonly onPaper: Cell;
-  readonly onCard: Cell;
+  readonly onCotton: Cell;
+  readonly onWash: Cell;
+  readonly onField: Cell;
   readonly white: Cell;
 }
 
-/** One simulated stage colour (research §6.3, Machado et al. 2009, severity 1.0). */
-interface Simulated {
-  readonly stage: number;
-  readonly protan: string;
-  readonly deutan: string;
-  readonly tritan: string;
-}
-
-/** Pairwise CIEDE2000 between the four stages, per vision type (research §6.3). */
 interface PairRow {
   readonly vision: string;
-  /** 1/2, 1/3, 1/4, 2/3, 2/4, 3/4. */
+  /** ΔE₀₀ for 1/2, 1/3, 1/4, 2/3, 2/4, 3/4. */
   readonly pairs: readonly number[];
-  readonly closest: string;
-  /** The same closest pair for the retired live accents, for comparison. */
-  readonly before: string;
+  readonly closest: number;
+  readonly closestPair: string;
+  /** The closest pair of the retired research stage colours, for comparison. */
+  readonly before: number;
 }
 
-const hexOf = (token: string) => [...NEUTRALS, ...ACCENTS].find((s) => s.token === token)!.hex;
+const VISIONS: readonly Vision[] = ['protanopia', 'deuteranopia', 'tritanopia'];
+const VISION_LABEL: Readonly<Record<Vision, string>> = {
+  protanopia: 'Protanopia',
+  deuteranopia: 'Deuteranopia',
+  tritanopia: 'Tritanopia',
+};
+
+/** The research palette's stage colours, retired with it (Coral, Origin Blue, Teal, Amber). */
+const RETIRED_STAGES = ['#b63c22', '#386eb0', '#24936f', '#bb7800'];
+
+const ALL = [...NEUTRALS, ...FIELDS, ...ACCENTS, ...THREADS];
+const hexOf = (token: string) => ALL.find((s) => s.token === token)!.hex;
 
 function cell(a: string, b: string): Cell {
   const ratio = contrast(a, b);
@@ -60,81 +70,97 @@ function cell(a: string, b: string): Cell {
   styleUrl: './ch-colour.css',
 })
 export class ChColour {
-  protected readonly neutrals = NEUTRALS;
-  protected readonly accents = ACCENTS;
+  protected readonly groups = [
+    { title: 'Cotton and ink', swatches: NEUTRALS },
+    { title: 'The field', swatches: FIELDS },
+    { title: 'Action', swatches: ACCENTS },
+    { title: 'Thread colours', swatches: THREADS },
+  ];
   protected readonly stages = STAGE_COLOURS;
   protected readonly logo = LOGO_COLOURS;
+  protected readonly retired = RETIRED;
   protected readonly label = STATUS_LABEL;
-  protected readonly researchUrl = RESEARCH_URL;
-  protected readonly researchPath = RESEARCH_PATH;
+  protected readonly issueUrl = ISSUE_URL;
 
-  /** Ratios quoted in the findings, measured from the data. */
+  /** The site's motifs, drawn by the manual. */
+  protected readonly band = stitch('band');
+  protected readonly hem = stitch('hem');
+  protected readonly flowers = STAGE_COLOURS.map((s, i) =>
+    stitch('flower', s.hex, i === 3 ? INK : MARIGOLD),
+  );
+
+  /** Ratios quoted in the text, measured from the data. */
   protected readonly m = {
-    mutedPaper: contrast(hexOf('--muted'), PAPER),
-    mutedCard: contrast(hexOf('--muted'), CARD),
-    mutedTextPaper: contrast(hexOf('--muted-text'), PAPER),
-    whiteRose: contrast('#ffffff', hexOf('--rose')),
-    whiteRoseDeep: contrast('#ffffff', hexOf('--rose-deep')),
-    roseDeepPaper: contrast(hexOf('--rose-deep'), PAPER),
-    inkWash: contrast(INK, hexOf('--rose-wash')),
-    roseDeepWash: contrast(hexOf('--rose-deep'), hexOf('--rose-wash')),
+    ink: contrast(INK, COTTON),
+    mutedText: contrast(hexOf('--muted-text'), COTTON),
+    muted: contrast(hexOf('--muted'), COTTON),
+    mutedWash: contrast(hexOf('--muted'), WASH),
+    whiteAction: contrast('#ffffff', hexOf('--action')),
+    actionWash: contrast(hexOf('--action'), WASH),
+    actionDeep: contrast(hexOf('--action-deep'), COTTON),
+    actionDark: contrast(hexOf('--action-dark'), COTTON),
+    actionField: contrast(hexOf('--action'), FIELD),
+    whiteField: contrast('#ffffff', FIELD),
+    onField2: contrast(hexOf('--on-field-2'), FIELD),
+    marigoldField: contrast(MARIGOLD, FIELD),
+    inkMarigold: contrast(INK, MARIGOLD),
+    marigoldCotton: contrast(MARIGOLD, COTTON),
+    inkWash: contrast(INK, hexOf('--marigold-wash')),
+    stage4: contrast(STAGE_COLOURS[3].hex, COTTON),
+    emerald: contrast(hexOf('--emerald'), COTTON),
   };
 
-  protected readonly simulated: readonly Simulated[] = [
-    { stage: 1, protan: '#5f551e', deutan: '#7e701c', tritan: '#c91537' },
-    { stage: 2, protan: '#5073b3', deutan: '#3f67af', tritan: '#007d86' },
-    { stage: 3, protan: '#90886d', deutan: '#817e71', tritan: '#009389' },
-    { stage: 4, protan: '#8f7d00', deutan: '#9e8d07', tritan: '#cd6766' },
-  ];
-
-  protected readonly pairHeads = ['1 / 2', '1 / 3', '1 / 4', '2 / 3', '2 / 4', '3 / 4'];
-
-  protected readonly pairs: readonly PairRow[] = [
-    {
-      vision: 'Normal',
-      pairs: [43.6, 57.8, 25.7, 36.8, 49.6, 40.7],
-      closest: '25.7',
-      before: '31.0',
-    },
-    {
-      vision: 'Protanopia',
-      pairs: [45.0, 21.6, 17.4, 35.8, 51.0, 16.4],
-      closest: '16.4',
-      before: '10.6',
-    },
-    {
-      vision: 'Deuteranopia',
-      pairs: [50.2, 18.3, 12.0, 31.9, 56.2, 21.8],
-      closest: '12.0',
-      before: '7.3',
-    },
-    {
-      vision: 'Tritanopia',
-      pairs: [64.8, 62.3, 14.8, 11.0, 57.2, 53.0],
-      closest: '11.0',
-      before: '10.4',
-    },
-  ];
-
-  /** Every colour a page might set as text or a fill, measured, not typed in. */
+  /** Every colour a page might set as text, a mark or a fill, measured, not typed in. */
   protected readonly matrix: readonly MatrixRow[] = [
-    ...NEUTRALS.filter((s) => s.hex !== PAPER && s.hex !== CARD),
-    ...ACCENTS.filter((s) => s.token !== '--rose-wash'),
-    ...STAGE_COLOURS,
+    ...NEUTRALS.filter((s) => !['--paper', '--wash', '--line'].includes(s.token)),
+    ...FIELDS.filter((s) => s.token !== '--on-field'),
+    ...ACCENTS,
+    ...THREADS.filter((s) => s.token !== '--marigold-wash'),
+    STAGE_COLOURS[3],
   ].map((swatch) => ({
     swatch,
-    onPaper: cell(swatch.hex, PAPER),
-    onCard: cell(swatch.hex, CARD),
+    onCotton: cell(swatch.hex, COTTON),
+    onWash: cell(swatch.hex, WASH),
+    onField: cell(swatch.hex, FIELD),
     white: cell('#ffffff', swatch.hex),
   }));
 
-  protected onPaper(hex: string): number {
-    return contrast(hex, PAPER);
-  }
+  /** Each stage colour as people with each kind of colour blindness see it. */
+  protected readonly simulated = STAGE_COLOURS.map((s, i) => ({
+    stage: i + 1,
+    name: s.name,
+    hex: s.hex,
+    seen: VISIONS.map((v) => simulate(s.hex, v)),
+  }));
+  protected readonly visionHeads = VISIONS.map((v) => VISION_LABEL[v]);
 
-  /** The smallest pairwise difference in a row is the one to watch. */
-  protected isMin(row: PairRow, v: number): boolean {
-    return v === Math.min(...row.pairs);
+  protected readonly pairHeads = PAIRS.map(([i, j]) => `${i + 1} / ${j + 1}`);
+
+  protected readonly pairs: readonly PairRow[] = [undefined, ...VISIONS].map((v) => {
+    const hexes = STAGE_COLOURS.map((s) => s.hex);
+    const pairs = pairDistances(hexes, v);
+    const closest = Math.min(...pairs);
+    return {
+      vision: v ? VISION_LABEL[v] : 'Normal',
+      pairs,
+      closest,
+      closestPair: this.pairHeads[pairs.indexOf(closest)],
+      before: Math.min(...pairDistances(RETIRED_STAGES, v)),
+    };
+  });
+
+  /** The pairs the colour-blindness notes name, measured. */
+  protected readonly d = {
+    normal12: this.pairs[0].pairs[0],
+    protan12: this.pairs[1].pairs[0],
+    protan: this.pairs[1],
+    deutan13: this.pairs[2].pairs[1],
+    deutan: this.pairs[2],
+    tritan: this.pairs[3],
+  };
+
+  protected onCotton(hex: string): number {
+    return contrast(hex, COTTON);
   }
 
   protected gradeClass(g: Cell['grade']): string {

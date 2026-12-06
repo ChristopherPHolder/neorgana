@@ -17,8 +17,8 @@
   width: min(100%, 34rem);
   aspect-ratio: 210 / 297;
   overflow: hidden;
-  background: #fbfaf7;
-  box-shadow: 0 10px 30px #23201d24;
+  background: #ffffff;
+  box-shadow: 0 10px 30px #16163a24;
 }
 
 .sheet > * {
@@ -95,10 +95,10 @@
 
 .ph {
   padding: 0 0.6em;
-  border: 0.2cqw dashed var(--rose-deep);
+  border: 0.2cqw dashed var(--action-deep);
   border-radius: 0.6cqw;
   font-size: 1.9cqw;
-  color: var(--rose-deep);
+  color: var(--action-deep);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }

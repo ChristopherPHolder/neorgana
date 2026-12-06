@@ -2,85 +2,34 @@
   display: block;
 }
 
-/* ---------- Buttons ---------- */
+/* Buttons and chips are shared: see .bm-btn and .bm-chip in manual.css. */
 
 .btn-row,
-.chip-row {
+.chip-row,
+.nav-demo {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  min-height: 48px;
-  padding: 0 1.75rem;
-  border: 0;
-  border-radius: 100px;
-  font: 600 1rem/1.3 var(--body);
-  letter-spacing: 0;
-  text-align: center;
-  text-transform: none;
-  text-decoration: none;
-  box-shadow: none;
-  cursor: pointer;
-  transition:
-    background 0.25s var(--ease),
-    color 0.25s var(--ease),
-    transform 0.25s var(--ease);
-}
-
-.btn-live {
-  background: var(--rose);
-  color: #fff;
-  box-shadow: 0 8px 24px #c2567859;
-}
-
-.btn-live,
-.btn-caps {
-  font: 700 0.75rem/1.3 var(--body);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.btn-primary {
-  background: var(--rose-deep);
-  color: #fff;
-}
-
-.btn-primary:hover,
-.btn-primary:active,
-.btn-primary.is-hover {
-  background: var(--plum);
-}
-
-.btn-primary.is-focus {
+.is-focus {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-.btn-primary:disabled {
-  background: #23201d1f;
+.bm-btn:disabled {
+  background: #16163a14;
   color: var(--muted-text);
   cursor: not-allowed;
 }
 
-.btn-primary[aria-busy='true'] {
+.bm-btn:disabled::after {
+  border-color: #16163a26;
+}
+
+.bm-btn[aria-busy='true'] {
   cursor: progress;
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--ink);
-  border: 1.5px solid var(--line-strong);
-}
-
-.btn-ghost:hover {
-  border-color: var(--ink);
 }
 
 .spin {
@@ -115,32 +64,73 @@
   min-height: 1.4em;
 }
 
-/* ---------- Chips ---------- */
+/* ---------- The yoke ---------- */
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid transparent;
-  border-radius: 100px;
+.bm-yoke {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--field);
+  color: var(--on-field);
+}
+
+.bm-yoke :focus-visible {
+  outline-color: var(--marigold);
+}
+
+.bm-yoke p {
+  margin: 0 0 1rem;
+}
+
+.y-h {
+  max-width: 18ch;
+  font: 800 clamp(1.75rem, 5vw, 3rem)/1 var(--disp);
+  letter-spacing: -0.04em;
+}
+
+.y-lede {
+  color: var(--on-field-2);
+}
+
+.bm-yoke .btn-row {
+  margin-top: 1.5rem;
+}
+
+.foot-demo {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--field-deep);
+  color: var(--on-field-2);
   font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.4;
 }
 
-.chip-pink {
-  background: #e499ae33;
-  color: var(--plum);
+.foot-demo p {
+  margin: 0;
+  padding: 1rem 1.5rem 1.5rem;
 }
 
-.chip-blue {
-  background: #386eb021;
+/* ---------- Navigation ---------- */
+
+.nav-demo {
+  gap: 0.25rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.nav-demo span {
+  padding: 0.5rem 0 0.6rem;
+}
+
+.nav-active {
+  background: var(--x-action) repeat-x left bottom / 7px 7px;
   color: var(--ink);
+  font-weight: 700;
 }
 
 /* ---------- Stage list ---------- */
 
-.stage-list {
+.stage-list,
+.stepper {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -148,9 +138,10 @@
 
 .stage-list li {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  align-items: baseline;
-  padding: 0.9rem 0;
+  grid-template-columns: 2.25rem 3rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 0;
   border-top: 1px solid var(--line);
 }
 
@@ -158,28 +149,24 @@
   border-bottom: 1px solid var(--line);
 }
 
+.stage-list .motif {
+  width: 2.25rem;
+}
+
 .stage-n {
-  font-family: var(--disp);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1;
+  font: 800 1.75rem/1 var(--disp);
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
 .stage-name {
-  font-family: var(--disp);
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font: 700 1.125rem/1.3 var(--disp);
 }
 
-/* ---------- Stepper ---------- */
+/* ---------- Stepper: añil squares on an Action running stitch ---------- */
 
 .stepper {
   position: relative;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .stepper::before {
@@ -187,9 +174,8 @@
   position: absolute;
   top: 1rem;
   bottom: 1rem;
-  left: 1.125rem;
-  width: 1.5px;
-  background: var(--rose);
+  left: calc(1.125rem - 1px);
+  border-left: 2px dashed var(--action);
 }
 
 .stepper li {
@@ -206,17 +192,16 @@
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1.5px solid var(--rose);
-  border-radius: 50%;
-  background: var(--paper);
-  font-size: 0.75rem;
+  border-radius: 2px;
+  background: var(--field);
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--rose-deep);
+  color: var(--on-field);
 }
 
 .step-name {
   font-family: var(--disp);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -235,13 +220,13 @@
   gap: 1.25rem;
 }
 
-.field {
+.bm-field {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-.field label,
+.bm-field label,
 .consent legend {
   font-size: 0.875rem;
   font-weight: 600;
@@ -256,40 +241,40 @@
   color: var(--muted-text);
 }
 
-.field input[type='text'],
-.field input[type='email'] {
+.bm-field input[type='text'],
+.bm-field input[type='email'] {
   min-height: 48px;
   padding: 0 0.9rem;
   border: 1.5px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   background: var(--card);
   color: var(--ink);
   font: 400 1rem/1.4 var(--body);
 }
 
-.field input:hover {
+.bm-field input:hover {
   border-color: var(--ink-2);
 }
 
-.field input[aria-invalid='true'] {
-  border-color: var(--plum);
+.bm-field input[aria-invalid='true'] {
+  border-color: var(--action-dark);
 }
 
-.field input[type='file'] {
+.bm-field input[type='file'] {
   min-height: 48px;
   padding: 0.6rem;
   border: 1.5px dashed var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   font: 400 0.875rem var(--body);
   color: var(--ink-2);
   max-width: 100%;
 }
 
-.field input[type='file']::file-selector-button {
+.bm-field input[type='file']::file-selector-button {
   margin-right: 0.75rem;
   padding: 0.55rem 1rem;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 100px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-s);
   background: var(--paper);
   color: var(--ink);
   font: 600 0.9375rem var(--body);
@@ -311,7 +296,7 @@
   display: flex;
   gap: 0.4rem;
   align-items: flex-start;
-  color: var(--plum);
+  color: var(--action-dark);
   font-weight: 500;
 }
 
@@ -333,7 +318,7 @@
   padding: 0;
 }
 
-.check {
+.bm-check {
   display: grid;
   grid-template-columns: 1.25rem minmax(0, 1fr);
   gap: 0.75rem;
@@ -345,48 +330,9 @@
   cursor: pointer;
 }
 
-.check input {
+.bm-check input {
   width: 1.25rem;
   height: 1.25rem;
   margin: 0.1rem 0 0;
-  accent-color: var(--rose-deep);
-}
-
-/* ---------- Reserved dark palette ---------- */
-
-.dark-card {
-  padding: 1.25rem;
-  border-radius: var(--radius);
-}
-
-.dark-card p {
-  margin: 0 0 0.5rem;
-  font-size: 1.125rem;
-}
-
-.dark-h {
-  font: 600 1.25rem/1.25 var(--disp);
-}
-
-.dark-card .dark-cap {
-  font-size: 1rem;
-}
-
-.dark-btn {
-  margin: 0.5rem 0 0.75rem;
-}
-
-.dark-n {
-  display: flex;
-  gap: 1rem;
-  font: 600 1.75rem/1 var(--disp);
-}
-
-.dark-dot {
-  display: inline-block;
-  width: 0.85rem;
-  height: 0.85rem;
-  margin-right: 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  accent-color: var(--action-deep);
 }

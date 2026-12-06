@@ -21,6 +21,7 @@ import { ChTypography } from './chapters/ch-typography';
 import { ChVoice } from './chapters/ch-voice';
 import { ChWeb } from './chapters/ch-web';
 import { CHAPTERS, PARTS } from './manual.data';
+import { stitch } from './stitch';
 
 /**
  * The Neorgana® brand design manual, served at `/brand`.
@@ -52,6 +53,8 @@ import { CHAPTERS, PARTS } from './manual.data';
 })
 export class BrandPage {
   protected readonly chapters = CHAPTERS;
+  /** The stitched seam that closes the cover, as it closes every yoke. */
+  protected readonly band = stitch('band');
   protected readonly parts = PARTS.map((name) => ({
     name,
     chapters: CHAPTERS.filter((c) => c.part === name),

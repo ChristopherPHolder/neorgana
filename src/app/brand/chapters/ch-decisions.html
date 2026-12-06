@@ -43,7 +43,7 @@
                 <span class="d-text">{{ d.decided }}</span>
                 <span class="d-meta"
                   ><time [attr.datetime]="d.decidedOn">{{ d.decidedOn | date: 'd MMMM y' }}</time>,
-                  <a [href]="researchUrl">{{ d.basis }}</a>.</span
+                  <a [href]="d.basisUrl ?? researchUrl">{{ d.basis }}</a>.</span
                 >
               } @else if (d.partly) {
                 <span class="status decide">Partly decided</span>
