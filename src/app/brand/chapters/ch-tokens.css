@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.chip-swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  vertical-align: -0.1rem;
+}
+
+pre.code code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}

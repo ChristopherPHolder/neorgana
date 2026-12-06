@@ -1,0 +1,492 @@
+/*
+ * Brand design manual (`/brand`): shared primitives.
+ *
+ * Global on purpose so every chapter component can use them without blowing
+ * the per-component style budget. Everything is scoped under `.bm`, the
+ * manual's root, so the rest of the site is untouched.
+ */
+
+.bm {
+  /* Live palette, read from pediatrics.neorgana.com (see manual.data.ts). */
+  --paper: #f2efe9;
+  --card: #ffffff;
+  --ink: #23201d;
+  --ink-2: #4a463f;
+  --muted: #7a756b;
+  --line: #23201d21;
+  --line-strong: #23201d40;
+  --rose: #c25678;
+  --plum: #8c2841;
+  --pink: #e499ae;
+  --coral: #d9503f;
+  --cornflower: #4e7fc2;
+  --leaf: #5d8e4e;
+  --mustard: #e8a33d;
+  /* Proposed text-grade shades: each passes 4.5 : 1 on Paper. */
+  --muted-text: #6b665d;
+  --rose-deep: #ad4768;
+  --coral-text: #b8402f;
+  --cornflower-text: #3d6aa8;
+  --leaf-text: #4a7740;
+  --mustard-text: #8a5a12;
+
+  --disp: 'Bricolage Grotesque', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+  --radius: 14px;
+  --measure: 68ch;
+
+  color-scheme: light;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-feature-settings: 'cv11', 'ss03';
+  font-variant-numeric: lining-nums;
+}
+
+.bm ::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.bm :focus-visible {
+  outline: 2px solid var(--rose-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.bm a {
+  color: var(--rose-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.bm a:hover {
+  color: var(--plum);
+}
+
+/* ---------- Type ---------- */
+
+.bm h2,
+.bm h3,
+.bm h4 {
+  font-family: var(--disp);
+  font-weight: 600;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.bm h3 {
+  margin: 3.5rem 0 1rem;
+  font-size: clamp(1.375rem, 2.6vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.bm h4 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.bm p {
+  margin: 0 0 1rem;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.bm .lede {
+  font-size: clamp(1.0625rem, 1.8vw, 1.1875rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.bm .small {
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.bm .label {
+  font-family: var(--body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.bm .tm {
+  font-size: 0.7em;
+  vertical-align: 0.35em;
+  line-height: 0;
+}
+
+.bm code,
+.bm .code {
+  font-family: var(--mono);
+  font-size: 0.8125em;
+}
+
+.bm code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: #23201d0d;
+}
+
+.bm pre.code {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.bm blockquote.quote {
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  max-width: 40ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.bm blockquote.quote footer {
+  margin-top: 0.75rem;
+  font-family: var(--body);
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.bm ul.plain,
+.bm ol.plain {
+  margin: 0 0 1rem;
+  padding: 0 0 0 1.25rem;
+  max-width: var(--measure);
+}
+
+.bm ul.plain li,
+.bm ol.plain li {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Rule rows: RULE / DO / DON'T / PROPOSED / DECIDE ---------- */
+
+.bm .rules {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0;
+  margin: 1.25rem 0 1.75rem;
+  max-width: calc(var(--measure) + 7.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.bm .rules > dt,
+.bm .rules > dd {
+  margin: 0;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bm .rules > dt {
+  padding-top: 1.05rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.bm .rules > dt.do {
+  color: var(--leaf-text);
+}
+
+.bm .rules > dt.dont {
+  color: var(--coral-text);
+}
+
+.bm .rules > dt.proposed {
+  color: var(--cornflower-text);
+}
+
+.bm .rules > dt.decide {
+  color: var(--mustard-text);
+}
+
+.bm .rules > dd {
+  max-width: var(--measure);
+}
+
+.bm .rules > dd > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 40rem) {
+  .bm .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bm .rules > dt {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .bm .rules > dd {
+    padding-top: 0.35rem;
+  }
+}
+
+/* ---------- Status pills ---------- */
+
+.bm .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.2em 0.65em;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: 0.15em;
+}
+
+.bm .status.live {
+  color: var(--leaf-text);
+}
+
+.bm .status.proposed {
+  color: var(--cornflower-text);
+}
+
+.bm .status.decide {
+  color: var(--mustard-text);
+}
+
+/* ---------- Tables ---------- */
+
+.bm .tbl-wrap {
+  margin: 1.25rem 0 2rem;
+  overflow-x: auto;
+}
+
+.bm table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.bm table.tbl th {
+  padding: 0 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  vertical-align: bottom;
+}
+
+.bm table.tbl td {
+  padding: 0.8rem 1rem 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.bm table.tbl td:first-child {
+  font-weight: 600;
+}
+
+/*
+ * `.stack` turns a table into labelled blocks on a phone. Every `td` carries
+ * `data-label` with its column name.
+ */
+@media (max-width: 40rem) {
+  .bm table.tbl.stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .bm table.tbl.stack tr {
+    display: block;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bm table.tbl.stack td {
+    display: block;
+    padding: 0.15rem 0;
+    border: 0;
+  }
+
+  .bm table.tbl.stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-text);
+  }
+
+  .bm table.tbl.stack td:first-child::before {
+    display: none;
+  }
+}
+
+/* ---------- Say / Never, Fixed / Flexible / Approval ---------- */
+
+.bm .columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0 2rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.bm .columns > div > .label {
+  display: block;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.bm .columns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bm .columns li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.bm .columns .say .label {
+  color: var(--leaf-text);
+}
+
+.bm .columns .never .label {
+  color: var(--coral-text);
+}
+
+/* ---------- Figures and specimens ---------- */
+
+.bm .figure {
+  margin: 1.5rem 0 2rem;
+}
+
+.bm .figure > .stage {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.bm .figure > .stage.on-paper {
+  background: var(--paper);
+}
+
+.bm .figure > .stage.on-ink {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bm .figure > figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-text);
+  max-width: var(--measure);
+}
+
+.bm .grid-2,
+.bm .grid-3,
+.bm .grid-4 {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.bm .grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.bm .grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.bm .grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+
+.bm .grid-2 > .figure,
+.bm .grid-3 > .figure,
+.bm .grid-4 > .figure {
+  margin: 0;
+}
+
+/* A do / don't pair: the caption names the verdict. */
+.bm .verdict {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bm .verdict.do {
+  color: var(--leaf-text);
+}
+
+.bm .verdict.dont {
+  color: var(--coral-text);
+}
+
+/* The outcome disclaimer, as the brand sets it. */
+.bm .disclaimer {
+  max-width: 62ch;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm *,
+  .bm *::before,
+  .bm *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

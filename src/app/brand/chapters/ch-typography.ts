@@ -1,0 +1,48 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+interface Face {
+  readonly name: string;
+  readonly family: 'disp' | 'body' | 'serif';
+  readonly role: string;
+  readonly weights: string;
+  readonly sample: string;
+  readonly italic?: boolean;
+}
+
+/** Chapter 2 of the brand design manual: the three faces and how they are set. */
+@Component({
+  selector: 'bm-ch-typography',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './ch-typography.html',
+  styleUrl: './ch-typography.css',
+})
+export class ChTypography {
+  protected readonly faces: readonly Face[] = [
+    {
+      name: 'Bricolage Grotesque',
+      family: 'disp',
+      role: 'Display: headings, chapter titles, large stage numerals.',
+      weights: 'Variable 300–800. The brand sets 300 for numerals and 600 for headings.',
+      sample: 'Tracked at every step',
+    },
+    {
+      name: 'Inter',
+      family: 'body',
+      role: 'Text and interface: running text, forms, buttons, labels, tables.',
+      weights: 'Variable 400–700, italic 400–600. The brand sets 400, 600 and 700.',
+      sample: 'A real person will read it.',
+    },
+    {
+      name: 'Newsreader Italic',
+      family: 'serif',
+      role: 'Voice: quotations, family stories, the occasional set line.',
+      weights: 'Italic 300–500 only. There is no roman cut on the site.',
+      sample: 'We had researched every option for two years.',
+      italic: true,
+    },
+  ];
+
+  protected readonly alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz';
+  protected readonly figures = '0123456789 % & ? ! ( ) · – — ® “ ”';
+  protected readonly accents = 'ÁÉÍÓÚ Ñ Ü áéíóú ñ ü ¿¡ Mérida · Cancún · Clínica';
+}
