@@ -12,6 +12,10 @@ import { PRIMARY_NAV } from '../content/site';
   selector: 'app-site-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, RouterLinkActive],
+  host: {
+    '(document:keydown.escape)': 'open.set(false)',
+    '[class.menu-open]': 'open()',
+  },
   template: `
     <header class="hdr">
       <div class="hdr-in wrap">
@@ -60,8 +64,20 @@ import { PRIMARY_NAV } from '../content/site';
       z-index: 20;
       display: block;
     }
+    /*
+     * The blur lives on a pseudo-element: backdrop-filter on .hdr itself
+     * would become the containing block for the fixed mobile sheet and clip
+     * it to the header's height.
+     */
     .hdr {
+      position: relative;
       border-bottom: 1px solid var(--line);
+    }
+    .hdr::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
       background: color-mix(in srgb, var(--paper) 94%, transparent);
       backdrop-filter: blur(12px);
     }
