@@ -1,0 +1,91 @@
+<app-page-header
+  title="Glossary"
+  lede="The words you will meet in the programme, explained plainly. If a word is missing, or an explanation is not clear, ask us. Questions are always welcome."
+/>
+
+<div class="wrap tools">
+  <div class="field search">
+    <label for="gl-q">Search the glossary</label>
+    <input
+      id="gl-q"
+      class="input"
+      type="search"
+      autocomplete="off"
+      placeholder="For example: MRI, intranasal, custody"
+      [value]="query()"
+      (input)="onSearch($event)"
+    />
+  </div>
+
+  <nav class="az" aria-label="Jump to a letter">
+    <ul>
+      @for (l of alphabet; track l) {
+        <li>
+          @if (present().has(l)) {
+            <a routerLink="/glossary" [fragment]="'letter-' + l">{{ l }}</a>
+          } @else {
+            <span aria-hidden="true">{{ l }}</span>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <p class="status" role="status">
+    @if (query()) {
+      {{ count() }} of {{ total }} terms match.
+    } @else {
+      {{ total }} terms.
+    }
+  </p>
+</div>
+
+<div class="wrap body">
+  @for (g of groups(); track g.letter) {
+    <section class="group" [attr.aria-labelledby]="'letter-' + g.letter">
+      <h2 class="letter" [id]="'letter-' + g.letter">{{ g.letter }}</h2>
+      <div class="entries">
+        @for (t of g.terms; track t.slug) {
+          <article class="entry" [id]="t.slug" [attr.aria-labelledby]="t.slug + '-h'">
+            <h3 class="h3 term" [id]="t.slug + '-h'">
+              {{ t.term }}
+              @if (t.aka) {
+                <span class="aka">{{ t.aka }}</span>
+              }
+            </h3>
+            @for (p of t.def; track $index) {
+              <p>{{ p }}</p>
+            }
+            @if (t.pending) {
+              <!-- PLACEHOLDER: the programme has not published what this therapy involves. -->
+              <p class="placeholder-note">Fuller definition to come from the clinical team</p>
+            }
+            @if (t.see?.length) {
+              <p class="links">
+                <span class="see">See also</span>
+                @for (s of t.see; track s) {
+                  @if (term(s); as r) {
+                    <a routerLink="/glossary" [fragment]="r.slug" (click)="clear()">{{ r.term }}</a>
+                  }
+                }
+              </p>
+            }
+            @if (t.page; as pg) {
+              <p class="links">
+                <a class="more" [routerLink]="pg.path" [fragment]="pg.fragment">{{ pg.label }}</a>
+              </p>
+            }
+          </article>
+        }
+      </div>
+    </section>
+  } @empty {
+    <div class="empty">
+      <p>
+        No term matches “{{ query() }}”. Try a shorter word, or <a routerLink="/contact">ask us</a>:
+        a real person will read it.
+      </p>
+      <button type="button" class="btn btn-ghost" (click)="clear()">Show all terms</button>
+    </div>
+  }
+</div>

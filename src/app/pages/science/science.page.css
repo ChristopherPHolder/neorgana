@@ -1,0 +1,205 @@
+:host {
+  display: block;
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* The page header already closes with space; don't double it. */
+#different {
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+
+.split {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.facts {
+  align-self: start;
+}
+
+.facts dl {
+  margin: 0;
+}
+
+.facts dl > div {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
+}
+
+.credit .h2 {
+  max-width: 16ch;
+}
+
+.points {
+  padding-left: 1.1rem;
+}
+
+.points li {
+  margin-bottom: 0.9rem;
+  padding-left: 0.25rem;
+}
+
+.points li::marker {
+  color: var(--rose-deep);
+}
+
+.table-wrap {
+  margin-top: 2.5rem;
+}
+
+.trials {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.trials caption {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.trials th,
+.trials td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.trials thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  border-top: 0;
+}
+
+.trials tbody th {
+  font-family: var(--disp);
+  font-weight: 600;
+}
+
+.trials a {
+  white-space: nowrap;
+}
+
+.note {
+  max-width: var(--measure);
+  margin: 2rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rose);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.soon {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.soon li {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.series {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--muted-text);
+}
+
+.soon-title {
+  font: 600 1.1875rem/1.3 var(--disp);
+  letter-spacing: -0.01em;
+}
+
+/* Below 40rem the table becomes labelled blocks (manual, "Web" → responsive). */
+@media (max-width: 39.99rem) {
+  .trials thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .trials tr {
+    display: grid;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .trials th,
+  .trials td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.3rem 0;
+    border: 0;
+  }
+
+  .trials tbody th {
+    display: block;
+    font-size: 1.0625rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .trials td::before {
+    content: attr(data-label);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted-text);
+  }
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 4rem;
+  }
+
+  .credit {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .soon li {
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 2rem;
+  }
+}
