@@ -1,0 +1,115 @@
+<app-page-header
+  title="Your Child's Cells: Tracked at Every Step"
+  lede="When it is your child receiving treatment, every handoff matters. Neorgana documents and verifies each patient's Dezawa MuseCells® at every stage of the journey, from the originating lab to the moment of administration."
+>
+  <p class="assume">Nothing is left to assumption.</p>
+</app-page-header>
+
+<nav class="wrap overview" aria-label="The five custody steps">
+  <ol>
+    @for (s of steps; track s.n) {
+      <li>
+        <a routerLink="." [fragment]="'step-' + s.n">
+          <span class="dot" aria-hidden="true">0{{ s.n }}</span>
+          <span class="ov-name"
+            ><span class="visually-hidden">Step {{ s.n }}: </span>{{ s.name }}</span
+          >
+        </a>
+      </li>
+    }
+  </ol>
+</nav>
+
+<section class="section steps" aria-labelledby="steps-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 class="h2" id="steps-h">Five Documented Steps, Lab to Clinic</h2>
+      <ul class="principles">
+        @for (p of principles; track p) {
+          <li><bm-icon name="check" [size]="22" /><span>{{ p }}</span></li>
+        }
+      </ul>
+    </div>
+
+    <!-- PLACEHOLDER: step detail awaits clinical review. -->
+    <p class="placeholder-note">
+      Placeholder: the detail for each step is drafted from the live site and awaits review by the
+      clinical team.
+    </p>
+
+    <ol class="timeline">
+      @for (s of steps; track s.n) {
+        @let d = detail(s);
+        <li [id]="'step-' + s.n">
+          <span class="dot" aria-hidden="true">0{{ s.n }}</span>
+          <div class="step">
+            <div class="step-head">
+              <h3 class="h3"><span class="visually-hidden">Step {{ s.n }}: </span>{{ s.name }}</h3>
+              <p class="gloss">{{ s.gloss }}</p>
+              <bm-icon [name]="d.icon" [size]="36" />
+            </div>
+            <dl class="step-detail">
+              <div>
+                <dt>What happens</dt>
+                <dd>{{ d.happens }}</dd>
+              </div>
+              <div>
+                <dt>What you can ask to see</dt>
+                <dd>{{ d.ask }}</dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+      }
+    </ol>
+
+    <figure class="record">
+      <!-- PLACEHOLDER: no sample custody record is published yet. -->
+      <div class="record-frame" role="img" aria-label="Placeholder for an example custody record">
+        <bm-icon name="receipt" [size]="40" />
+      </div>
+      <figcaption>
+        <span class="placeholder-note">Placeholder</span>
+        An example of the custody documentation a family receives will be shown here. No sample
+        record is published yet.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section ink" aria-labelledby="challenge-h">
+  <div class="wrap challenge">
+    <h2 class="display" id="challenge-h">
+      Ask them to show you where the cells came from, and to prove it for your child.
+    </h2>
+    <p class="lede">
+      There is a better question to ask any clinic than whether they use Muse cells. A clinic that
+      documents every step can show you every step.
+    </p>
+    <div class="actions">
+      <a class="btn btn-ghost" routerLink="/authenticity" fragment="questions"
+        >Questions to ask any clinic</a
+      >
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="next-h">
+  <div class="wrap next">
+    <div>
+      <h2 class="h2" id="next-h">Talk It Through With Us</h2>
+      <p class="lede">
+        In a complimentary consultation, a programme consultant explains every step and answers your
+        questions. There is no obligation.
+      </p>
+      <p class="links">
+        <a routerLink="/safety">Safety &amp; oversight</a>
+        <a routerLink="/authenticity">Authenticity</a>
+        <a routerLink="/protocol">The protocol</a>
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+    </div>
+  </div>
+</section>

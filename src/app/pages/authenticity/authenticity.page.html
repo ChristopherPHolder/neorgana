@@ -1,0 +1,149 @@
+<app-page-header
+  title="Why Authentic Dezawa MuseCells® Matter"
+  lede="Everything in this programme rests on one thing: the cell it begins with. The protocol, the oversight and the documentation are only ever as good as that."
+>
+  <div class="actions">
+    <a class="btn btn-ghost" routerLink="." fragment="questions">Questions to ask any clinic</a>
+  </div>
+</app-page-header>
+
+<section class="section origin" aria-labelledby="origin-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="origin-h">One Organisation Stands Behind the Cell</h2>
+      <div class="prose">
+        <p>
+          Authentic Dezawa MuseCells® are a naturally occurring cell type. They are identified by a
+          specific surface marker and isolated through a defined selection process developed in Dr.
+          Mari Dezawa’s laboratory at Tohoku University. Their pluripotency is intrinsic to the
+          cell, and the genome stays intact.
+        </p>
+        <p>
+          MuseCell Innovations® (MCI) is the global IP owner. It holds the intellectual property
+          covering the methods used to isolate and enrich authentic Muse cells, developed in
+          collaboration with Tohoku University, and it authorises distribution only through approved
+          partners. Neorgana is one of them.
+        </p>
+        <p>
+          <a class="more" [href]="mci.home" target="_blank" rel="noopener"
+            >MuseCell Innovations®<span class="visually-hidden"> (opens in a new tab)</span></a
+          >
+        </p>
+      </div>
+    </div>
+
+    <figure class="cert">
+      <!-- PLACEHOLDER: the MCI authorisation certificate (PDF, adult site) is not in this repo yet. -->
+      <div class="cert-frame">
+        <bm-icon name="check" [size]="36" />
+        <p class="cert-title">{{ authorised }}</p>
+        <p class="cert-sub">Authorisation certificate</p>
+      </div>
+      <figcaption>
+        <span class="placeholder-note">Placeholder</span>
+        The MCI authorisation certificate will be shown here. The document is published on the adult
+        Neorgana site and has not yet been added to this one.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section ink" aria-labelledby="muse-h">
+  <div class="wrap muse">
+    <h2 class="display" id="muse-h">The word “Muse” on its own carries no guarantee.</h2>
+    <div class="prose">
+      <p>
+        Products have entered the market under that name without demonstrated provenance from the
+        platform, and a family reading a clinic’s website has no way to sort one from the other.
+      </p>
+      <p>
+        The studies parents are handed, and the safety record they are shown, describe the authentic
+        cell type, and only that.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="differ-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="differ-h">How Authentic Cells Differ</h2>
+      <p class="lede">Four things a family can check, and that a name alone cannot give.</p>
+    </div>
+    <ul class="differ">
+      <li>
+        Traceable to the platform developed in Dr. Mari Dezawa’s laboratory at Tohoku University,
+        first published in PNAS in 2010.
+      </li>
+      <li>Selected by a natural surface marker, with the genome left intact.</li>
+      <li>
+        Studied in more than 120 papers gathered in the public MuseCell Innovations® research hub.
+      </li>
+      <li>
+        Supplied to Neorgana under MCI authorisation, with every dose documented from lab to clinic.
+        <a routerLink="/chain-of-custody">The chain of custody</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section tint" id="questions" aria-labelledby="questions-h">
+  <div class="wrap">
+    <div class="q-head">
+      <div>
+        <h2 class="h2" id="questions-h">Questions to Ask Any Clinic</h2>
+        <p class="lede">
+          Take these to every clinic you are considering, including ours. Tick each one when you
+          have an answer you can check, not only an answer you are told.
+        </p>
+      </div>
+      <button type="button" class="btn btn-ghost" (click)="print()">Print this list</button>
+    </div>
+
+    <ol class="checklist">
+      @for (item of questions; track item.q; let i = $index) {
+        <li>
+          <input type="checkbox" [id]="'q' + i" [attr.aria-describedby]="'q' + i + '-why'" />
+          <label [for]="'q' + i">{{ item.q }}</label>
+          <p class="why" [id]="'q' + i + '-why'">{{ item.why }}</p>
+        </li>
+      }
+    </ol>
+    <p class="small q-foot">
+      Your ticks stay on this page only. Nothing is saved or sent anywhere.
+    </p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="refs-h">
+  <div class="wrap">
+    <h2 class="h2" id="refs-h">Read It for Yourself</h2>
+    <div class="refs">
+      <article class="paper">
+        <h3 class="h3 paper-t">
+          Authentic Dezawa MuseCells®: Why Source, Protocol, and Science All Matter
+        </h3>
+        <p class="paper-meta">A MuseCell Innovations® white paper · Joseph Purita, MD</p>
+        <p class="paper-q">
+          It is public, and it is worth your time before you choose any clinic, including ours.
+        </p>
+        <a class="btn btn-primary" [href]="mci.whitePaper" target="_blank" rel="noopener"
+          >Read the white paper<span class="visually-hidden"> (PDF, opens in a new tab)</span></a
+        >
+      </article>
+      <div class="hub">
+        <h3 class="h3">The MCI research hub</h3>
+        <p>
+          More than 120 studies on Muse cells, gathered in one public library by MuseCell
+          Innovations®.
+        </p>
+        <a class="more" [href]="mci.researchHub" target="_blank" rel="noopener"
+          >Browse the research hub<span class="visually-hidden"> (opens in a new tab)</span></a
+        >
+        <h3 class="h3 hub-2">The science, in plain language</h3>
+        <p>How the cells work, and what the published research does and does not show.</p>
+        <a class="more" routerLink="/science">The science</a>
+      </div>
+    </div>
+  </div>
+</section>
