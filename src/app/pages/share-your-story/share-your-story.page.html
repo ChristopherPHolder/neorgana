@@ -1,11 +1,11 @@
 <app-page-header
-  title="Share Your Story"
+  title="Share your story"
   lede="If your family has been through the programme, your experience can help another parent decide. A real person will read it, and nothing is published without your written permission."
 />
 
 <div class="wrap layout">
   <aside class="aside" aria-labelledby="st-rules-h">
-    <h2 class="h3" id="st-rules-h">Before You Begin</h2>
+    <h2 class="h3" id="st-rules-h">Before you begin</h2>
     <ol class="rules">
       <li>
         <strong>Nothing is published automatically.</strong>
@@ -28,7 +28,7 @@
   <div class="panel main">
     @if (sent()) {
       <div class="done">
-        <h2 class="h2" #doneHeading tabindex="-1">Thank You for Sharing</h2>
+        <h2 class="h2" #doneHeading tabindex="-1">Thank you for sharing</h2>
         <p class="lede">
           Thank you for sharing. Nothing is published automatically: we will ask for your written
           permission first, and your child's name is never published.
@@ -46,7 +46,7 @@
         permission.</noscript
       >
       <form novalidate (submit)="onSubmit($event)" aria-labelledby="st-h">
-        <h2 class="h2" id="st-h">Your Story</h2>
+        <h2 class="h2" id="st-h">Your story</h2>
 
         @if (errors().length) {
           <div class="summary" #summary tabindex="-1" aria-labelledby="st-sum-h">
@@ -173,7 +173,7 @@
         </fieldset>
 
         <fieldset class="consent" aria-describedby="st-consent-help">
-          <legend class="h3">Before You Send Your Story</legend>
+          <legend class="h3">Before you send your story</legend>
           <p class="help" id="st-consent-help">
             Each box is separate. Your story is held by {{ contact.entity }}, {{ contact.city }}, to
             read it and ask for your permission. You can withdraw it, or any consent, at any time by

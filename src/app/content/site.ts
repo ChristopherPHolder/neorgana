@@ -95,28 +95,28 @@ export interface Stage {
 export const STAGES: readonly Stage[] = [
   {
     n: 1,
-    name: 'Neurological Assessment',
+    name: 'Neurological assessment',
     summary:
-      "Paediatric intake and a thorough functional review, mapping each child's neurological profile to guide the treatment plan.",
+      "Paediatric intake and a functional review, mapping each child's neurological profile to guide the treatment plan.",
     colour: 'coral',
   },
   {
     n: 2,
-    name: 'Preparation & Cellular Integration Therapies',
+    name: 'Preparation & cellular integration therapies',
     summary:
-      "Supportive therapies chosen for that profile and the child's readiness, creating an optimal environment for cellular integration.",
+      "Supportive therapies chosen for that profile and the child's readiness, as part of preparing for administration.",
     colour: 'cornflower',
   },
   {
     n: 3,
-    name: 'Regenerative Readiness',
+    name: 'Regenerative readiness',
     summary:
-      'Preparation continues until the child is ready, so administration begins under the best possible conditions.',
+      'Preparation continues until the clinical team judges the child ready. Administration is not scheduled to a fixed date.',
     colour: 'leaf',
   },
   {
     n: 4,
-    name: 'Dezawa MuseCells® Administration',
+    name: 'Dezawa MuseCells® administration',
     summary:
       'Administered intranasally, intravenously, or both. The route is a clinical decision made for each child from their profile and treatment plan.',
     colour: 'mustard',
@@ -149,10 +149,14 @@ export const CUSTODY_STEPS: readonly CustodyStep[] = [
 export const INTEGRATION_THERAPIES: readonly string[] = [
   'NeuroPhysiotherapy',
   'Neurofeedback',
-  'Laser Therapy',
-  'Electric Stimulation',
-  'Neuroadaptive Strategies',
+  'Laser therapy',
+  'Electric stimulation',
+  'Neuroadaptive strategies',
 ];
+
+/** A therapy name as it reads mid-sentence: generic terms in lower case, NeuroPhysiotherapy kept as a name. */
+export const therapyInText = (name: string): string =>
+  name === 'NeuroPhysiotherapy' ? name : name.toLowerCase();
 
 export interface Location {
   readonly slug: string;
@@ -216,12 +220,12 @@ export interface Clinician {
 export const TEAM: readonly Clinician[] = [
   {
     name: 'Dr. J. Omar Novelo-Baeza, MD',
-    role: 'Medical Director · Neorgana Regenerative',
+    role: 'Medical director · Neorgana Regenerative',
     focus: 'Paediatric neuroregeneration, regenerative medicine, family medicine.',
   },
   {
     name: 'Dr. Gabriel Jesús Salazar Estrella',
-    role: 'Emergency Response & Regenerative Medicine',
+    role: 'Emergency response & regenerative medicine',
     focus: 'Emergency medicine, regenerative medicine.',
     credentials: ['AHA Advanced CPR'],
   },
@@ -259,7 +263,7 @@ export const ACCEPTED_RECORDS: readonly string[] = [
 
 /** Proof points shown on the live site. Marked site claims until verified (D10, D12). */
 export const SITE_CLAIMS = {
-  authorised: 'Officially authorized by MuseCell Innovations®',
+  authorised: 'Officially authorised by MuseCell Innovations®',
   patients: { text: '400+ patients treated', pending: 'D12' },
   locations: { text: 'Protocol available in 5 locations', pending: 'D10' },
 } as const;

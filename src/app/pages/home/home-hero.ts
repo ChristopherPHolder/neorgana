@@ -29,7 +29,7 @@ const ARCS: readonly { d: string; colour: StageColour }[] = STAGES.map((s, i) =>
   template: `
     <div class="wrap hero">
       <div class="copy">
-        <h1 class="display" id="home-title">Paediatric NeuroRegeneration at a Higher Standard</h1>
+        <h1 class="display" id="home-title">Paediatric NeuroRegeneration at a higher standard</h1>
         <p class="lede">
           A safety-first protocol designed for children, built around authentic Dezawa
           MuseCells<span class="tm">®</span> and carried out with participating clinics. We explain

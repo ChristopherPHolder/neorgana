@@ -1,7 +1,7 @@
 import type { LegalDocument } from '../privacy-policy/legal-document';
 
 /**
- * Medical Document Upload & Appointment Booking Notice, reproduced word for
+ * Medical document upload & appointment booking notice, reproduced word for
  * word from the live page https://pediatrics.neorgana.com/medical-document-notice
  * (fetched 6 December 2026, document version 25 June 2026). Section numbers
  * are the live document's own. Do not edit the terms here: changes come from
@@ -9,7 +9,7 @@ import type { LegalDocument } from '../privacy-policy/legal-document';
  */
 export const MEDICAL_DOCUMENT_NOTICE: LegalDocument = {
   path: '/medical-document-notice',
-  title: 'Medical Document Upload & Appointment Booking Notice',
+  title: 'Medical document upload & appointment booking notice',
   summary:
     'Please read this notice carefully before uploading any medical documents or completing an appointment booking through the Neorgana website.',
   contactLabel: 'Legal contact',
@@ -17,7 +17,7 @@ export const MEDICAL_DOCUMENT_NOTICE: LegalDocument = {
   sections: [
     {
       n: '3.1',
-      title: 'Purpose of Medical Document Upload',
+      title: 'Purpose of medical document upload',
       blocks: [
         {
           p: 'The Neorgana consultation booking process allows families to upload medical documents — such as diagnoses, imaging reports, therapy summaries, neurological assessments, or other clinical records — to support the candidacy review process. Submitting documents in advance enables our medical team to conduct a more thorough pre-consultation review and make the best use of your consultation time.',
@@ -26,7 +26,7 @@ export const MEDICAL_DOCUMENT_NOTICE: LegalDocument = {
     },
     {
       n: '3.2',
-      title: 'Who Reviews Your Documents',
+      title: 'Who reviews your documents',
       blocks: [
         {
           p: 'Uploaded medical documents are reviewed exclusively by the Neorgana clinical team, including:',
@@ -44,7 +44,7 @@ export const MEDICAL_DOCUMENT_NOTICE: LegalDocument = {
     },
     {
       n: '3.3',
-      title: 'Confidentiality and Non-Disclosure',
+      title: 'Confidentiality and non-disclosure',
       callout: true,
       blocks: [
         {
@@ -54,7 +54,7 @@ export const MEDICAL_DOCUMENT_NOTICE: LegalDocument = {
     },
     {
       n: '3.4',
-      title: 'Data Security',
+      title: 'Data security',
       blocks: [
         {
           p: 'Uploaded documents are transmitted and stored using secure methods designed to protect sensitive health information from unauthorised access, disclosure, or loss. Access is restricted to authorised clinical personnel only. We apply industry-standard technical and organisational measures to protect your data.',
@@ -63,7 +63,7 @@ export const MEDICAL_DOCUMENT_NOTICE: LegalDocument = {
     },
     {
       n: '3.5',
-      title: 'What to Upload — and What Not To',
+      title: 'What to upload — and what not to',
       blocks: [
         {
           p: "You are encouraged to upload documents that are directly relevant to your child's neurological condition and clinical history, such as:",
@@ -84,7 +84,7 @@ export const MEDICAL_DOCUMENT_NOTICE: LegalDocument = {
     },
     {
       n: '3.6',
-      title: 'Voluntary Submission',
+      title: 'Voluntary submission',
       blocks: [
         {
           p: 'Document upload is voluntary. You are not required to submit medical documents to book an initial consultation. However, providing relevant documents in advance may improve the quality and depth of the clinical review during your consultation. Our team may request additional documents following your consultation if needed.',
@@ -93,7 +93,7 @@ export const MEDICAL_DOCUMENT_NOTICE: LegalDocument = {
     },
     {
       n: '3.7',
-      title: 'Retention of Uploaded Documents',
+      title: 'Retention of uploaded documents',
       blocks: [
         {
           p: 'Uploaded medical documents are retained in accordance with the data retention policy described in Section 2.10. If you would like your documents to be deleted prior to the standard retention period, please contact us at contacto@neorgana.com.',
@@ -102,7 +102,7 @@ export const MEDICAL_DOCUMENT_NOTICE: LegalDocument = {
     },
     {
       n: '3.8',
-      title: 'Consent at the Time of Booking',
+      title: 'Consent at the time of booking',
       blocks: [
         {
           p: 'By proceeding with your appointment booking and uploading medical documents, you confirm that:',

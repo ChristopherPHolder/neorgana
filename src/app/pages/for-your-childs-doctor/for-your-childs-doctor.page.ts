@@ -1,7 +1,14 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CONTACT, INTEGRATION_THERAPIES, LOCATIONS, STAGES, TEAM } from '../../content/site';
+import {
+  CONTACT,
+  INTEGRATION_THERAPIES,
+  LOCATIONS,
+  STAGES,
+  TEAM,
+  therapyInText,
+} from '../../content/site';
 import { PageHeader } from '../../ui/page-header';
 
 /** Primary sources a clinician will want. Links checked on 6 December 2026. */
@@ -29,7 +36,7 @@ export class ForYourChildsDoctorPage {
   protected readonly sources = SOURCES;
   protected readonly contact = CONTACT;
   protected readonly stages = STAGES;
-  protected readonly therapies = INTEGRATION_THERAPIES.join(', ');
+  protected readonly therapies = INTEGRATION_THERAPIES.map(therapyInText).join(', ');
   protected readonly director = TEAM[0];
   protected readonly active = LOCATIONS.filter((l) => l.status === 'active');
 

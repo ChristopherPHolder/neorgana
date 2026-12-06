@@ -20,7 +20,7 @@ const STATUS_LABEL: Record<Location['status'], string> = {
   template: `
     <div class="wrap">
       <div class="head">
-        <h2 class="h2" id="home-locations">Where the Protocol Is Carried Out</h2>
+        <h2 class="h2" id="home-locations">Where the protocol is carried out</h2>
         <p class="lede">Where your child would be treated, and what each clinic is equipped for.</p>
       </div>
       <ul class="active">

@@ -10,7 +10,7 @@ import { CONTACT } from '../../content/site';
   template: `
     <div class="wrap cta">
       <div class="copy">
-        <h2 class="h1" id="home-consultation">Book a Complimentary Consultation</h2>
+        <h2 class="h1" id="home-consultation">Book a complimentary consultation</h2>
         <p class="lede">
           One hour with a Neorgana programme consultant, to review whether the programme may suit
           your child. Bring every question you have. None of them is a burden.

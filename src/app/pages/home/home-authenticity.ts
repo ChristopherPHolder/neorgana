@@ -9,7 +9,7 @@ import { MoreLink } from './more-link';
   imports: [RouterLink, MoreLink],
   template: `
     <div class="wrap auth">
-      <h2 class="h1" id="home-authenticity">The Word “Muse” on Its Own Carries No Guarantee</h2>
+      <h2 class="h1" id="home-authenticity">The word “Muse” on its own carries no guarantee</h2>
       <div class="body">
         <p>
           Dezawa MuseCells<span class="tm">®</span> come from the work of Dr. Mari Dezawa and her

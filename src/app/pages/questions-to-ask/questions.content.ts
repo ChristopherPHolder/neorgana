@@ -10,7 +10,7 @@
  * `.placeholder-note`. Never fill a gap by guessing.
  */
 
-import { INTEGRATION_THERAPIES, LOCATIONS, STAGES, TEAM } from '../../content/site';
+import { INTEGRATION_THERAPIES, LOCATIONS, STAGES, TEAM, therapyInText } from '../../content/site';
 
 const list = (items: readonly string[]): string =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
@@ -52,7 +52,7 @@ export const ISSCR = {
 export const ISSCR_GROUPS: readonly IsscrGroup[] = [
   {
     id: 'treatment',
-    title: 'The Treatment',
+    title: 'The treatment',
     items: [
       {
         id: 'routine',
@@ -87,7 +87,7 @@ export const ISSCR_GROUPS: readonly IsscrGroup[] = [
         id: 'other-care',
         q: 'What other care is needed, and how does it fit my child’s long-term plan?',
         answer: [
-          `Cellular integration therapies sit before, during and after administration: ${list(INTEGRATION_THERAPIES)}. Each child is re-evaluated on arrival to decide which ones they qualify for.`,
+          `Cellular integration therapies sit before, during and after administration: ${list(INTEGRATION_THERAPIES.map(therapyInText))}. Each child is re-evaluated on arrival to decide which ones they qualify for.`,
         ],
         ask: true,
       },
@@ -135,7 +135,7 @@ export const ISSCR_GROUPS: readonly IsscrGroup[] = [
   },
   {
     id: 'evidence',
-    title: 'Evidence and Oversight',
+    title: 'Evidence and oversight',
     items: [
       {
         id: 'evidence',
@@ -181,7 +181,7 @@ export const ISSCR_GROUPS: readonly IsscrGroup[] = [
   },
   {
     id: 'safety',
-    title: 'Safety and Emergencies',
+    title: 'Safety and emergencies',
     items: [
       {
         id: 'risks',

@@ -1,4 +1,4 @@
-import { CUSTODY_STEPS, INTEGRATION_THERAPIES, STAGES } from '../../content/site';
+import { CUSTODY_STEPS, INTEGRATION_THERAPIES, STAGES, therapyInText } from '../../content/site';
 
 /**
  * Glossary terms for /glossary.
@@ -151,7 +151,7 @@ export const TERMS: readonly Term[] = [
   },
   {
     slug: 'electric-stimulation',
-    term: therapy('Electric Stimulation'),
+    term: therapy('Electric stimulation'),
     def: [
       'A therapy that uses mild electrical currents, usually through pads on the skin, to activate nerves or muscles.',
       ON_ARRIVAL,
@@ -208,7 +208,7 @@ export const TERMS: readonly Term[] = [
     aka: 'cellular integration therapies',
     def: [
       'Supportive therapies given before, during and after administration. Regeneration is more than cell administration.',
-      `There are ${INTEGRATION_THERAPIES.length}: ${INTEGRATION_THERAPIES.join(', ')}. Each child is re-evaluated on arrival to decide which ones they qualify for.`,
+      `There are ${INTEGRATION_THERAPIES.length}: ${INTEGRATION_THERAPIES.map(therapyInText).join(', ')}. Each child is re-evaluated on arrival to decide which ones they qualify for.`,
     ],
     see: [
       'neurophysiotherapy',
@@ -238,7 +238,7 @@ export const TERMS: readonly Term[] = [
   },
   {
     slug: 'laser-therapy',
-    term: therapy('Laser Therapy'),
+    term: therapy('Laser therapy'),
     def: ['A light-based therapy.', ON_ARRIVAL],
     see: ['integration-therapies'],
     pending: true,
@@ -284,7 +284,7 @@ export const TERMS: readonly Term[] = [
   },
   {
     slug: 'neuroadaptive-strategies',
-    term: therapy('Neuroadaptive Strategies'),
+    term: therapy('Neuroadaptive strategies'),
     def: [ON_ARRIVAL],
     see: ['integration-therapies'],
     pending: true,
@@ -339,7 +339,7 @@ export const TERMS: readonly Term[] = [
   },
   {
     slug: 'regenerative-readiness',
-    term: 'Regenerative Readiness',
+    term: 'Regenerative readiness',
     def: ['The third stage of the protocol.', stage(3).summary],
     page: { label: 'The protocol', path: '/protocol' },
   },

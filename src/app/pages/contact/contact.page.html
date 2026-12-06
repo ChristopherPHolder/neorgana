@@ -7,7 +7,7 @@
   <div class="panel main">
     @if (sent()) {
       <div class="done">
-        <h2 class="h2" #doneHeading tabindex="-1">Message Received</h2>
+        <h2 class="h2" #doneHeading tabindex="-1">Message received</h2>
         <p class="lede">
           We have your message. A real person will read it and reply within 2 business days.
         </p>
@@ -30,7 +30,7 @@
         {{ contact.email }} instead; a real person will reply within 2 business days.</noscript
       >
       <form novalidate (submit)="onSubmit($event)" aria-labelledby="ct-h">
-        <h2 class="h2" id="ct-h">Write to Us</h2>
+        <h2 class="h2" id="ct-h">Write to us</h2>
 
         @if (errors().length) {
           <div class="summary" #summary tabindex="-1" aria-labelledby="ct-sum-h">
@@ -152,7 +152,7 @@
 
   <aside class="aside">
     <section aria-labelledby="ct-direct">
-      <h2 class="h3" id="ct-direct">Write Directly</h2>
+      <h2 class="h3" id="ct-direct">Write directly</h2>
       <p>
         <a class="email" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
       </p>
@@ -160,7 +160,7 @@
     </section>
 
     <section aria-labelledby="ct-book">
-      <h2 class="h3" id="ct-book">Ready to Talk?</h2>
+      <h2 class="h3" id="ct-book">Ready to talk?</h2>
       <p class="small">
         A complimentary one-hour consultation, by video or telephone. There is no obligation.
       </p>
@@ -168,7 +168,7 @@
     </section>
 
     <section aria-labelledby="ct-where">
-      <h2 class="h3" id="ct-where">Where the Programme Runs</h2>
+      <h2 class="h3" id="ct-where">Where the programme runs</h2>
       <ul class="places">
         @for (l of locations; track l.slug) {
           <li>
@@ -180,7 +180,7 @@
     </section>
 
     <section aria-labelledby="ct-who">
-      <h2 class="h3" id="ct-who">Who We Are</h2>
+      <h2 class="h3" id="ct-who">Who we are</h2>
       <p class="small">{{ contact.entity }}, {{ contact.city }}.</p>
     </section>
   </aside>

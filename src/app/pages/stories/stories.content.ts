@@ -1,12 +1,18 @@
 /**
  * Family stories and quotes for /stories.
  *
- * PLACEHOLDER (open decision D13). Every entry below is reproduced word for
- * word from the live home page (https://pediatrics.neorgana.com, fetched
- * 6 December 2026). The owner says some are real but not which ones, and no
- * written consent has been confirmed for any of them. Each one is therefore
- * shown with the "unverified" marker and the outcome disclaimer, and none of
- * them may be quoted elsewhere until D13 is settled.
+ * PLACEHOLDER (open decision D13). Entries marked `unverified` are
+ * reproduced word for word from the live home page
+ * (https://pediatrics.neorgana.com, fetched 6 December 2026). The owner says
+ * some are real but not which ones, and no written consent has been confirmed
+ * for any of them. None of them may be quoted elsewhere until D13 is settled.
+ *
+ * Entries marked `placeholder` were written for this mock. They replace live
+ * entries this site does not publish because they describe clinical change
+ * ("making progress", "a totally different kid", "the clinic works") or
+ * compare clinics or clinicians (compliance pass, issue #21; see
+ * docs/wiki/claims-register.md). Stories describe the experience of care,
+ * never clinical change. Replace a placeholder only with a consented story.
  *
  * Rules (PRODUCT.md, brand manual "Voice" and "Imagery"): no child's name,
  * no photographs, and the disclaimer beside every entry.
@@ -18,21 +24,28 @@ export interface FamilyStory {
   readonly quote: string;
   /** The live site's attribution: relation, condition, place and year. */
   readonly attribution: string;
-  /** Every live entry is unverified until D13 is settled. */
-  readonly status: 'unverified';
+  /** Live entries are unverified until D13 is settled; placeholders are invented for the mock. */
+  readonly status: 'unverified' | 'placeholder';
 }
 
 /** Shown in the UI and the source beside every unverified entry. */
 export const UNVERIFIED_LABEL = 'Unverified: consent and authenticity to confirm (D13)';
 
-/** The four attributed stories from the live site. */
+/** The marker shown beside each entry, by status. */
+export const STATUS_LABEL: Record<FamilyStory['status'], string> = {
+  unverified: UNVERIFIED_LABEL,
+  placeholder: 'Placeholder quote, not from a real family',
+};
+
+/** Four stories: two from the live site, two placeholders (see above). */
 export const STORIES: readonly FamilyStory[] = [
   {
-    id: 'hypoxic-paris-2025',
+    // PLACEHOLDER: replaces a live story that described clinical change.
+    id: 'placeholder-consultation',
     quote:
-      'We had researched every option available for two years. The level of documentation, the chain-of-custody verification, and the way the team communicated with us throughout — nothing we had encountered matched it. Three months after treatment, our son began making progress we had not seen in years.',
-    attribution: 'Mother of a child with hypoxic brain injury · Paris, 2025',
-    status: 'unverified',
+      'We had been reading for a long time before we called. Nobody hurried us. The consultant went through the records we had sent one by one, and we ended the call knowing what would happen at each stage, and what would not happen until the team was sure.',
+    attribution: 'Placeholder attribution · Parent of a child in the paediatric programme',
+    status: 'placeholder',
   },
   {
     id: 'cp-dubai-2025',
@@ -49,29 +62,30 @@ export const STORIES: readonly FamilyStory[] = [
     status: 'unverified',
   },
   {
-    id: 'asd-france-2024',
+    // PLACEHOLDER: replaces a live story that compared the programme with others.
+    id: 'placeholder-home-doctor',
     quote:
-      "Our child's neurologist at home was sceptical. After seeing the protocol documentation we had brought back, she told us it was the most structured regenerative programme she had reviewed.",
-    attribution: 'Parent of a child with autism spectrum disorder · France, 2024',
-    status: 'unverified',
+      "Our son's doctor at home had questions, so we took the protocol documentation back with us. What was given, when and by whom was all written down, and we could go through it with her page by page.",
+    attribution: 'Placeholder attribution · Parent of a child in the paediatric programme',
+    status: 'placeholder',
   },
 ];
 
-/** The four short parent quotes from the live site. */
+/** Four short notes: one from the live site, three placeholders (see above). */
 export const SHORT_QUOTES: readonly FamilyStory[] = [
   {
-    id: 'glasses',
-    quote:
-      'We had no idea she needed glasses until this trip. The optometrists in America aren’t patient enough to find her needs. She’s actually looking at the camera now because she can see it! So so beyond thankful!',
-    attribution: 'Parent of a child in the paediatric programme',
-    status: 'unverified',
+    // PLACEHOLDER: replaces a live note that described clinical change and compared clinicians.
+    id: 'placeholder-explained',
+    quote: 'They explained each session to her as well as to us, in words she could follow.',
+    attribution: 'Placeholder attribution · Parent of a child in the paediatric programme',
+    status: 'placeholder',
   },
   {
-    id: 'neurofeedback',
-    quote:
-      'I am crying happy tears today after neurofeedback. This was Monday’s session. This is today’s!! She said she was a totally different kid today. How INCREDIBLE!',
-    attribution: 'Parent of a child in the paediatric programme',
-    status: 'unverified',
+    // PLACEHOLDER: replaces a live note that described clinical change.
+    id: 'placeholder-planning',
+    quote: 'Our coordinator helped us plan the trip one step at a time.',
+    attribution: 'Placeholder attribution · Parent of a child in the paediatric programme',
+    status: 'placeholder',
   },
   {
     id: 'gratitude',
@@ -80,9 +94,10 @@ export const SHORT_QUOTES: readonly FamilyStory[] = [
     status: 'unverified',
   },
   {
-    id: 'clinic-works',
-    quote: 'The clinic works!',
-    attribution: 'Parent of a child in the paediatric programme',
-    status: 'unverified',
+    // PLACEHOLDER: replaces a live note that claimed the treatment works.
+    id: 'placeholder-questions',
+    quote: 'We never felt we were asking too many questions.',
+    attribution: 'Placeholder attribution · Parent of a child in the paediatric programme',
+    status: 'placeholder',
   },
 ];

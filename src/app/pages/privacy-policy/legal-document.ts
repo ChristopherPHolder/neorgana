@@ -38,9 +38,9 @@ export interface LegalDocument {
 }
 
 export const LEGAL_LINKS: readonly { readonly label: string; readonly path: string }[] = [
-  { label: 'Terms & Conditions', path: '/terms-and-conditions' },
-  { label: 'Privacy & Data Policy', path: '/privacy-policy' },
-  { label: 'Medical Document Notice', path: '/medical-document-notice' },
+  { label: 'Terms & conditions', path: '/terms-and-conditions' },
+  { label: 'Privacy & data policy', path: '/privacy-policy' },
+  { label: 'Medical document notice', path: '/medical-document-notice' },
 ];
 
 /** Where each document's numbered sections live, by their first digit. */

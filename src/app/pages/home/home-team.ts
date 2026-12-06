@@ -11,7 +11,7 @@ import { MoreLink } from './more-link';
   template: `
     <div class="wrap">
       <div class="head">
-        <h2 class="h2" id="home-team">The Clinical Team</h2>
+        <h2 class="h2" id="home-team">The clinical team</h2>
         <p class="lede">
           Named clinicians, each with their own training and licence. You will know who is
           responsible for your child at every stage.
