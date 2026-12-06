@@ -1,0 +1,67 @@
+<app-page-header
+  title="Families Who Have Been Through the Programme"
+  lede="Experiences of the programme, in parents' own words. We publish a story only with the family's written permission, and we never publish a child's name."
+>
+  <!-- PLACEHOLDER (D13): see stories.content.ts. -->
+  <p class="placeholder-note page-note">
+    Placeholder content (D13). These stories are reproduced from the live site. Which of them are
+    real, and whether written consent is on file, is still to be confirmed.
+  </p>
+</app-page-header>
+
+<section class="wrap stories" aria-labelledby="stories-h">
+  <h2 id="stories-h" class="h2">Four Family Stories</h2>
+
+  @for (s of stories; track s.id) {
+    <article class="story" [attr.aria-label]="s.attribution">
+      <figure>
+        <blockquote>
+          <p>“{{ s.quote }}”</p>
+        </blockquote>
+        <figcaption>{{ s.attribution }}</figcaption>
+      </figure>
+      <div class="story-aside">
+        <p class="placeholder-note">{{ unverified }}</p>
+        <p class="disclaimer">{{ disclaimer }}</p>
+      </div>
+    </article>
+  }
+</section>
+
+<section class="section wrap" aria-labelledby="notes-h">
+  <h2 id="notes-h" class="h2">Short Notes From Parents</h2>
+
+  <ul class="notes" role="list">
+    @for (q of quotes; track q.id) {
+      <li class="note">
+        <figure>
+          <blockquote>
+            <p>“{{ q.quote }}”</p>
+          </blockquote>
+          <figcaption>{{ q.attribution }}</figcaption>
+        </figure>
+        <p class="placeholder-note">{{ unverified }}</p>
+        <p class="disclaimer">{{ disclaimer }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="section tint" aria-labelledby="share-h">
+  <div class="wrap share">
+    <div>
+      <h2 id="share-h" class="h2">Share Your Story</h2>
+      <p class="lede">
+        If your child has been through the programme, you can tell us about it in your own words. A
+        real person will read it.
+      </p>
+      <a class="btn btn-primary" routerLink="/share-your-story">Share your story</a>
+    </div>
+    <ul class="promises" role="list">
+      <li>Nothing you send is published automatically.</li>
+      <li>We ask for your written permission before any part of your story appears anywhere.</li>
+      <li>We never publish your child's name.</li>
+      <li>We do not edit a family's words without asking first.</li>
+    </ul>
+  </div>
+</section>

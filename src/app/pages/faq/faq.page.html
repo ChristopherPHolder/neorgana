@@ -1,0 +1,66 @@
+<app-page-header
+  title="Questions & Answers"
+  lede="Ask anything. Questions are welcome, never a burden. Where we have not published an answer yet, we say so, and the consultation is the place to ask."
+/>
+
+<div class="wrap layout">
+  <nav class="topics" aria-labelledby="topics-h">
+    <h2 id="topics-h" class="topics-h">Topics</h2>
+    <ul role="list">
+      @for (g of groups; track g.id) {
+        <li>
+          <a [routerLink]="[]" [fragment]="g.id">{{ g.title }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="groups">
+    @for (g of groups; track g.id) {
+      <section class="group" [id]="g.id" [attr.aria-labelledby]="g.id + '-h'">
+        <h2 class="h2" [id]="g.id + '-h'">{{ g.title }}</h2>
+
+        @for (item of g.items; track item.id) {
+          <details class="qa" [id]="g.id + '-' + item.id">
+            <summary>
+              <span class="q">{{ item.q }}</span>
+              <span class="mark" aria-hidden="true"></span>
+            </summary>
+            <div class="a prose">
+              @for (para of item.a; track $index; let first = $first) {
+                <p>{{ para }}</p>
+                @if (first && item.list) {
+                  <ul>
+                    @for (li of item.list; track li) {
+                      <li>{{ li }}</li>
+                    }
+                  </ul>
+                }
+              }
+              @if (item.more) {
+                <p class="more">
+                  @for (m of item.more; track m.path) {
+                    <a [routerLink]="m.path">{{ m.label }}</a>
+                  }
+                </p>
+              }
+            </div>
+          </details>
+        }
+      </section>
+    }
+  </div>
+</div>
+
+<section class="section tint" aria-labelledby="ask-h">
+  <div class="wrap ask">
+    <h2 id="ask-h" class="h2">Ask Us Directly</h2>
+    <p class="lede">
+      If your question is not here, ask it in a complimentary one-hour consultation, by video or
+      telephone, with no obligation. Or write to
+      <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>: a real person will read it and
+      reply {{ contact.responseTime }}.
+    </p>
+    <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+  </div>
+</section>

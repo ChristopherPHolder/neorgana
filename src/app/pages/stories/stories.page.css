@@ -1,0 +1,135 @@
+:host {
+  display: block;
+}
+
+.page-note {
+  max-width: 62ch;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+figure {
+  margin: 0;
+}
+
+blockquote {
+  margin: 0;
+}
+
+blockquote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+figcaption {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.placeholder-note {
+  margin: 0 0 0.75rem;
+  line-height: 1.45;
+}
+
+.disclaimer {
+  margin: 0;
+}
+
+/* ---------- The four attributed stories ---------- */
+
+.stories {
+  padding-bottom: clamp(3.5rem, 9vw, 6rem);
+}
+
+.story {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.story blockquote p {
+  max-width: 34ch;
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- Short notes ---------- */
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.note figure {
+  flex: 1;
+  margin-bottom: 1.5rem;
+}
+
+.note blockquote p {
+  font-size: clamp(1.1875rem, 2vw, 1.375rem);
+  line-height: 1.4;
+}
+
+/* ---------- Share your story ---------- */
+
+.share {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.promises {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promises li {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  line-height: 1.5;
+}
+
+@media (min-width: 64rem) {
+  .story {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .story-aside {
+    padding-top: 0.5rem;
+  }
+
+  .share {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+}

@@ -1,15 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { PageHeader } from '../../ui/page-header';
+import { LegalDocumentView } from '../privacy-policy/legal-document';
+import { TERMS_AND_CONDITIONS } from './terms-and-conditions.content';
 
-/** Placeholder for the "Terms & conditions" page. Replaced by its page build issue. */
+/** Legal page: the live document, reproduced as structured prose. */
 @Component({
   selector: 'app-terms-and-conditions-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeader],
-  template: `
-    <app-page-header title="Terms & conditions" lede="Effective 25 June 2026.">
-      <p class="placeholder-note">This page is being built.</p>
-    </app-page-header>
-  `,
+  imports: [LegalDocumentView],
+  template: `<app-legal-document [doc]="doc" />`,
 })
-export class TermsAndConditionsPage {}
+export class TermsAndConditionsPage {
+  protected readonly doc = TERMS_AND_CONDITIONS;
+}

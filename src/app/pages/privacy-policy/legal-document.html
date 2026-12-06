@@ -1,0 +1,118 @@
+<app-page-header [title]="doc().title" [lede]="doc().summary">
+  <dl class="meta">
+    <div>
+      <dt>Effective date</dt>
+      <dd>{{ contact.legalEffective }}</dd>
+    </div>
+    <div>
+      <dt>Data controller</dt>
+      <dd>{{ contact.entity }}</dd>
+    </div>
+    <div>
+      <dt>Location</dt>
+      <dd>{{ contact.city }}</dd>
+    </div>
+    <div>
+      <dt>{{ doc().contactLabel }}</dt>
+      <dd>
+        <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      </dd>
+    </div>
+  </dl>
+</app-page-header>
+
+<div class="wrap body">
+  <nav class="docs" aria-label="Legal documents">
+    <ul>
+      @for (l of links; track l.path) {
+        <li>
+          <a
+            [routerLink]="l.path"
+            [attr.aria-current]="l.path === doc().path ? 'page' : null"
+            [class.current]="l.path === doc().path"
+            >{{ l.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="layout">
+    <ng-template #tocList>
+      <ol class="toc-list">
+        @for (s of view().sections; track s.id) {
+          <li>
+            <a [routerLink]="[]" [fragment]="s.id">
+              <span class="toc-n">{{ s.n }}</span> {{ s.title }}
+            </a>
+          </li>
+        }
+      </ol>
+    </ng-template>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title" class="toc-title">On this page</h2>
+      <ng-container [ngTemplateOutlet]="tocList" />
+    </nav>
+
+    <details class="toc-m">
+      <summary>On this page</summary>
+      <ng-container [ngTemplateOutlet]="tocList" />
+    </details>
+
+    <article class="prose doc" id="legal-content">
+      @for (b of view().intro; track $index) {
+        <ng-container [ngTemplateOutlet]="block" [ngTemplateOutletContext]="{ $implicit: b }" />
+      }
+
+      @for (s of view().sections; track s.id) {
+        <section [id]="s.id" [class.callout]="s.callout" [attr.aria-labelledby]="s.id + '-h'">
+          <h2 [id]="s.id + '-h'"><span class="n">{{ s.n }}</span> {{ s.title }}</h2>
+          @for (b of s.blocks; track $index) {
+            <ng-container [ngTemplateOutlet]="block" [ngTemplateOutletContext]="{ $implicit: b }" />
+          }
+          @if (s.reviewNote) {
+            <p class="placeholder-note review">{{ s.reviewNote }}</p>
+          }
+        </section>
+      }
+
+      <footer class="doc-end">
+        <p class="small">Document version: {{ contact.legalEffective }}</p>
+        <a class="next" [routerLink]="doc().next.path">{{ doc().next.label }}</a>
+      </footer>
+    </article>
+  </div>
+</div>
+
+<ng-template #block let-b>
+  @if (b.kind === 'p') {
+    <p>
+      <ng-container [ngTemplateOutlet]="segs" [ngTemplateOutletContext]="{ $implicit: b.segs }" />
+    </p>
+  } @else {
+    <ul>
+      @for (item of b.items; track $index) {
+        <li>
+          <ng-container [ngTemplateOutlet]="segs" [ngTemplateOutletContext]="{ $implicit: item }" />
+        </li>
+      }
+    </ul>
+  }
+</ng-template>
+
+<ng-template #segs let-list>
+  @for (s of list; track $index) {
+    @switch (s.kind) {
+      @case ('mail') {
+        <a [href]="'mailto:' + s.text">{{ s.text }}</a>
+      }
+      @case ('route') {
+        <a [routerLink]="s.path" [fragment]="s.fragment">{{ s.text }}</a>
+      }
+      @default {
+        <ng-container>{{ s.text }}</ng-container>
+      }
+    }
+  }
+</ng-template>

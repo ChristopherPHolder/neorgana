@@ -1,18 +1,24 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { OUTCOME_DISCLAIMER } from '../../content/site';
 import { PageHeader } from '../../ui/page-header';
+import { SHORT_QUOTES, STORIES, UNVERIFIED_LABEL } from './stories.content';
 
-/** Placeholder for the "Family stories" page. Replaced by its page build issue. */
+/**
+ * Family stories. Every entry is a placeholder until open decision D13 is
+ * settled (see stories.content.ts), and every entry carries the outcome
+ * disclaimer in the same view, never collapsed.
+ */
 @Component({
   selector: 'app-stories-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeader],
-  template: `
-    <app-page-header
-      title="Family stories"
-      lede="Individual experiences, shared with written permission."
-    >
-      <p class="placeholder-note">This page is being built.</p>
-    </app-page-header>
-  `,
+  imports: [PageHeader, RouterLink],
+  templateUrl: './stories.page.html',
+  styleUrl: './stories.page.css',
 })
-export class StoriesPage {}
+export class StoriesPage {
+  protected readonly stories = STORIES;
+  protected readonly quotes = SHORT_QUOTES;
+  protected readonly disclaimer = OUTCOME_DISCLAIMER;
+  protected readonly unverified = UNVERIFIED_LABEL;
+}
