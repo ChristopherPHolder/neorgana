@@ -7,6 +7,8 @@ interface Face {
   readonly weights: string;
   readonly sample: string;
   readonly italic?: boolean;
+  /** What still has to happen before the face is complete on the site. */
+  readonly pending?: string;
 }
 
 /** Chapter 2 of the brand design manual: the three faces and how they are set. */
@@ -33,12 +35,13 @@ export class ChTypography {
       sample: 'A real person will read it.',
     },
     {
-      name: 'Newsreader Italic',
+      name: 'Newsreader',
       family: 'serif',
-      role: 'Voice: quotations, family stories, the occasional set line.',
-      weights: 'Italic 300–500 only. There is no roman cut on the site.',
+      role: 'Voice: italic for short pull quotes; roman for family stories and long quotations.',
+      weights: 'Italic 300–500 is self-hosted. The roman (upright) cut is not yet on the site.',
       sample: 'We had researched every option for two years.',
       italic: true,
+      pending: 'Roman: needs the roman cut self-hosted',
     },
   ];
 

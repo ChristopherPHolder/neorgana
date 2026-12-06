@@ -1,5 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ACCENTS, LOGO_COLOURS, NEUTRALS, STAGE_COLOURS, type Swatch } from '../manual.data';
+import {
+  ACCENTS,
+  LOGO_COLOURS,
+  NEUTRALS,
+  STAGE_COLOURS,
+  STATUS_LABEL,
+  type Swatch,
+} from '../manual.data';
 
 interface Row extends Pick<Swatch, 'name' | 'token' | 'hex' | 'status'> {
   readonly group: string;
@@ -24,19 +31,11 @@ export class ChTokens {
   protected readonly rows: readonly Row[] = [
     ...NEUTRALS.map((s) => ({ ...s, group: 'Neutral' })),
     ...ACCENTS.map((s) => ({ ...s, group: 'Accent' })),
-    ...STAGE_COLOURS.flatMap((s) => [
-      { ...s, group: s.job },
-      {
-        name: `${s.name} Text`,
-        token: `${s.token}-text`,
-        hex: s.text,
-        status: 'proposed' as const,
-        group: s.job,
-      },
-    ]),
+    ...STAGE_COLOURS.map((s) => ({ ...s, group: s.job })),
     ...LOGO_COLOURS.map((s) => ({ ...s, group: 'Logo artwork' })),
   ];
 
+  protected readonly label = STATUS_LABEL;
   protected readonly css = buildCss();
   protected readonly fonts = buildFonts();
 
@@ -66,21 +65,19 @@ export class ChTokens {
 
 function buildCss(): string {
   const line = (s: Pick<Swatch, 'token' | 'hex' | 'name' | 'status'>) =>
-    `  ${s.token}: ${s.hex};${s.status === 'proposed' ? ' /* proposed */' : ''}`;
+    `  ${s.token}: ${s.hex};${s.status === 'live' ? '' : ` /* ${s.status} */`}`;
   return [
     ':root {',
     '  /* Neutrals */',
     ...NEUTRALS.map(line),
-    '  --line: #23201d21; /* Ink at 13 % */',
+    '  --line: #23201d21; /* Ink at 13 %: decorative dividers only */',
+    '  --line-strong: var(--muted); /* borders of fields and controls */',
     '',
     '  /* Accents */',
     ...ACCENTS.map(line),
     '',
-    '  /* Protocol stages: fill for large numerals, -text for anything smaller */',
-    ...STAGE_COLOURS.flatMap((s) => [
-      line(s),
-      line({ token: `${s.token}-text`, hex: s.text, name: s.name, status: 'proposed' }),
-    ]),
+    '  /* Protocol stages: numerals (24px or more) and markers only; names in Ink */',
+    ...STAGE_COLOURS.map(line),
     '',
     '  /* Type */',
     "  --disp: 'Bricolage Grotesque', system-ui, sans-serif;",

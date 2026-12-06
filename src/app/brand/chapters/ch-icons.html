@@ -108,7 +108,7 @@
       <tr>
         <td>Step</td>
         <td data-label="Size">24 or 32 px</td>
-        <td data-label="Colour">The stage's text-grade colour (Coral Text, Cornflower Text…)</td>
+        <td data-label="Colour">The stage colour, as a mark of 3 : 1 or more; the name in Ink</td>
         <td data-label="Example">The four protocol stages; the five chain-of-custody steps</td>
       </tr>
       <tr>
@@ -132,8 +132,8 @@
   <div class="stage on-paper">
     <ol class="steps">
       @for (s of steps; track s.icon; let n = $index) {
-        <li [style.color]="s.colour">
-          <bm-icon [name]="s.icon" [size]="32" />
+        <li>
+          <bm-icon [name]="s.icon" [size]="32" [style.color]="s.colour" />
           <span class="step-n">Stage {{ n + 1 }}</span>
           <span class="step-name">{{ s.name }}</span>
         </li>
@@ -141,8 +141,8 @@
     </ol>
   </div>
   <figcaption>
-    Step icons take the stage colour in its text-grade shade, and the stage is always named. The
-    colour helps; the word carries the meaning.
+    Step icons take the stage colour, which passes 3 : 1 as a mark; the stage number and name stay
+    in Ink. The colour helps; the word carries the meaning.
   </figcaption>
 </figure>
 

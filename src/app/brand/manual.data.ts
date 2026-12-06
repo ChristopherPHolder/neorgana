@@ -2,11 +2,28 @@
  * Shared data for the brand design manual at `/brand`.
  *
  * Every colour below is either read from the live programme site's CSS
- * (pediatrics.neorgana.com, crawled 2026-12-06) or is a proposal this manual
- * makes. `status` keeps the two apart, and the manual shows it on every swatch.
+ * (pediatrics.neorgana.com, crawled 2026-12-06), or was decided for the rebuild
+ * on the audience and brand research (docs/wiki/research/audience-and-brand.md),
+ * or is still a proposal. `status` keeps them apart, and the manual shows it on
+ * every swatch.
  */
 
-export type Status = 'live' | 'proposed';
+/**
+ * `live`: on the live site today. `decided`: chosen for the rebuild, pending the
+ * team's sign-off. `proposed`: a proposal this manual makes, not yet decided.
+ */
+export type Status = 'live' | 'decided' | 'proposed';
+
+export const STATUS_LABEL: Readonly<Record<Status, string>> = {
+  live: 'Live',
+  decided: 'Decided',
+  proposed: 'Proposed',
+};
+
+/** Where the colour, type and imagery decisions come from. */
+export const RESEARCH_URL =
+  'https://github.com/ChristopherPHolder/neorgana/blob/main/docs/wiki/research/audience-and-brand.md';
+export const RESEARCH_PATH = 'docs/wiki/research/audience-and-brand.md';
 
 export interface Swatch {
   /** Canonical name, as written in copy and in tokens. */
@@ -49,15 +66,15 @@ export const NEUTRALS: readonly Swatch[] = [
     name: 'Muted',
     token: '--muted',
     hex: '#7a756b',
-    job: 'Large captions and decoration only. Fails 4.5 : 1 for small text on Paper.',
+    job: 'Borders of controls; decoration; never text under 24px.',
     status: 'live',
   },
   {
     name: 'Muted Text',
     token: '--muted-text',
-    hex: '#6b665d',
-    job: 'Replaces Muted for small captions, credits and metadata.',
-    status: 'proposed',
+    hex: '#645f56',
+    job: 'Captions, credits and metadata, 14px or more: 5.52 : 1 on Paper.',
+    status: 'decided',
   },
 ];
 
@@ -66,21 +83,21 @@ export const ACCENTS: readonly Swatch[] = [
     name: 'Rose',
     token: '--rose',
     hex: '#c25678',
-    job: 'The action colour on the live site: primary buttons.',
+    job: 'Display type of 24px or more, illustration. Never a fill with text on it.',
     status: 'live',
   },
   {
     name: 'Rose Deep',
     token: '--rose-deep',
-    hex: '#ad4768',
-    job: 'Primary button fill and link text: passes with white and on Paper.',
-    status: 'proposed',
+    hex: '#a73d61',
+    job: 'Primary button fill and link text: 6.03 : 1 with white, 5.25 : 1 on Paper.',
+    status: 'decided',
   },
   {
     name: 'Plum',
     token: '--plum',
     hex: '#8c2841',
-    job: 'Emphasis on Paper, hover of Rose Deep.',
+    job: 'Hover and pressed state of Rose Deep, emphasis, error text.',
     status: 'live',
   },
   {
@@ -90,44 +107,52 @@ export const ACCENTS: readonly Swatch[] = [
     job: 'Tint and decoration. Never text.',
     status: 'live',
   },
+  {
+    name: 'Rose Wash',
+    token: '--rose-wash',
+    hex: '#faeef1',
+    job: 'Ground for callouts: the outcome disclaimer, consent notes.',
+    status: 'decided',
+  },
 ];
 
-export const STAGE_COLOURS: readonly (Swatch & { stage: string; text: string })[] = [
+/**
+ * The four protocol stages. A stage colour marks the numeral (24px or more) and
+ * the marker only; the stage name is set in Ink. Chosen to stay apart under
+ * simulated colour-vision deficiency (research §6.3).
+ */
+export const STAGE_COLOURS: readonly (Swatch & { stage: string })[] = [
   {
     name: 'Coral',
-    token: '--coral',
-    hex: '#d9503f',
-    text: '#b8402f',
+    token: '--stage-1',
+    hex: '#b63c22',
     stage: 'Neurological Assessment',
     job: 'Stage 1',
-    status: 'live',
+    status: 'decided',
   },
   {
-    name: 'Cornflower',
-    token: '--cornflower',
-    hex: '#4e7fc2',
-    text: '#3d6aa8',
+    name: 'Origin Blue',
+    token: '--stage-2',
+    hex: '#386eb0',
     stage: 'Preparation & Cellular Integration Therapies',
     job: 'Stage 2',
-    status: 'live',
+    status: 'decided',
   },
   {
-    name: 'Leaf',
-    token: '--leaf',
-    hex: '#5d8e4e',
-    text: '#4a7740',
+    name: 'Teal',
+    token: '--stage-3',
+    hex: '#24936f',
     stage: 'Regenerative Readiness',
     job: 'Stage 3',
-    status: 'live',
+    status: 'decided',
   },
   {
-    name: 'Mustard',
-    token: '--mustard',
-    hex: '#e8a33d',
-    text: '#8a5a12',
+    name: 'Amber',
+    token: '--stage-4',
+    hex: '#bb7800',
     stage: 'Dezawa MuseCells® Administration',
     job: 'Stage 4',
-    status: 'live',
+    status: 'decided',
   },
 ];
 
@@ -157,7 +182,7 @@ export const LOGO_COLOURS: readonly Swatch[] = [
     name: 'Origin Blue',
     token: '—',
     hex: '#386eb0',
-    job: 'End of the “o” gradient. Artwork only.',
+    job: 'End of the “o” gradient. Also the stage 2 colour, --stage-2.',
     status: 'live',
   },
 ];

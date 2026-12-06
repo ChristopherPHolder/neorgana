@@ -1,5 +1,6 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CHAPTERS } from '../manual.data';
+import { CHAPTERS, RESEARCH_URL } from '../manual.data';
 
 interface Decision {
   readonly title: string;
@@ -8,7 +9,21 @@ interface Decision {
   readonly fallback: string;
   /** Chapter ids where the question comes up. */
   readonly raised: readonly string[];
+  /** The decision, once made. The row stays, so the running numbers never shift. */
+  readonly decided?: string;
+  /** When it was decided, as an ISO date. */
+  readonly decidedOn?: string;
+  /** On what grounds, and with what sign-off still to come. */
+  readonly basis?: string;
+  /** A decision made in part: what is settled and what still waits. */
+  readonly partly?: string;
 }
+
+/** D4, D5, D6, D15 and D16 were decided on the audience and brand research. */
+const ON_RESEARCH = {
+  decidedOn: '2026-12-06',
+  basis: 'on the research’s recommendation, pending team sign-off',
+} as const;
 
 interface Area {
   readonly name: string;
@@ -45,9 +60,12 @@ const AREAS: readonly Area[] = [
       {
         title: 'Text-grade colours',
         question:
-          'Approve Muted Text, Rose Deep and the four stage -text shades, so small text passes 4.5 : 1?',
+          'Approve Muted Text, Rose Deep and the four stage text shades, so small text passes 4.5 : 1?',
         fallback: 'The rebuild uses them, marked as proposed; the live site is unchanged.',
         raised: ['colour'],
+        decided:
+          'Muted Text #645f56 and Rose Deep #a73d61, darker than proposed for a margin in sunlight. The stage text shades are not approved: they collapse under colour blindness. Stage names are set in Ink, and the stage colours become Coral #b63c22, Origin Blue #386eb0, Teal #24936f and Amber #bb7800. Rose Wash #faeef1 is added.',
+        ...ON_RESEARCH,
       },
       {
         title: 'Kicker labels',
@@ -55,6 +73,9 @@ const AREAS: readonly Area[] = [
           'Keep the small caps label with an accent rule above section headings, or drop it and let the heading speak?',
         fallback: 'Dropped in the rebuild (the manual recommends this); documented as live.',
         raised: ['typography'],
+        decided:
+          'Dropped. The heading names the section on its own; a kicker repeats it and grows the most in translation.',
+        ...ON_RESEARCH,
       },
       {
         title: 'Heading case',
@@ -62,6 +83,9 @@ const AREAS: readonly Area[] = [
           'The live site sets headings in Title Case. Keep it, or move to sentence case, which reads more calmly and translates better?',
         fallback: 'Title Case for headings, as live.',
         raised: ['typography'],
+        decided:
+          'Sentence case everywhere: site, documents and posts. Proper nouns and registered marks keep their capitals.',
+        ...ON_RESEARCH,
       },
       {
         title: 'Icon set',
@@ -137,6 +161,9 @@ const AREAS: readonly Area[] = [
           'White on Rose measures 4.29 : 1 and fails for a 12 px label. Move the fill to Rose Deep, or enlarge the label?',
         fallback: 'Rose Deep in the rebuild.',
         raised: ['web'],
+        decided:
+          'Both. Rose Deep #a73d61 fill, white label at 6.03 : 1, Inter 600 16 px in sentence case, 48 px tall. Hover and pressed in Plum, Ink focus ring; the secondary button has a Muted border.',
+        ...ON_RESEARCH,
       },
       {
         title: 'Dark theme',
@@ -144,6 +171,9 @@ const AREAS: readonly Area[] = [
           'Does the site need a dark theme? Every text-grade colour would need a dark value.',
         fallback: 'Light only; color-scheme: light.',
         raised: ['web'],
+        decided:
+          'No dark theme at launch; revisit with evidence. Light only, color-scheme: light, forced colours supported. The drafted dark palette is reserved, not approved.',
+        ...ON_RESEARCH,
       },
       {
         title: 'Translations',
@@ -151,7 +181,9 @@ const AREAS: readonly Area[] = [
           'Does the rebuild ship Spanish, and Arabic (right to left) for Dubai? Who translates and reviews medical wording?',
         fallback:
           'English only (en-GB); layouts built with logical properties so RTL stays possible.',
-        raised: ['voice'],
+        raised: ['voice', 'typography'],
+        partly:
+          'Spanish: decided; Arabic: waiting on D9. Spanish ships first. Arabic follows once the Dubai offer is confirmed, set in IBM Plex Sans Arabic. A native-speaking clinician reviews each translation before it is published.',
       },
       {
         title: 'Social media language',
@@ -240,6 +272,13 @@ const AREAS: readonly Area[] = [
           'Kept on the English site and flagged for counsel; no other superlatives are added.',
         raised: ['brand', 'voice'],
       },
+      {
+        title: 'CL2020 relationship',
+        question:
+          'All five published Muse-cell trials tested CL2020, which its developer stopped developing in February 2023. Does the site explain how the programme’s cells relate to it?',
+        fallback: '/science reports only what the trials tested.',
+        raised: ['voice'],
+      },
     ],
   },
 ];
@@ -250,10 +289,16 @@ const AREAS: readonly Area[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ch-decisions.html',
   styleUrl: './ch-decisions.css',
+  imports: [DatePipe],
 })
 export class ChDecisions {
   protected readonly areas = AREAS;
+  protected readonly researchUrl = RESEARCH_URL;
   protected readonly total = AREAS.reduce((n, a) => n + a.decisions.length, 0);
+  protected readonly closed = AREAS.reduce(
+    (n, a) => n + a.decisions.filter((d) => d.decided).length,
+    0,
+  );
 
   protected chapterTitle(id: string): string {
     return CHAPTERS.find((c) => c.id === id)?.title ?? id;

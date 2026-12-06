@@ -23,6 +23,12 @@
   justify-content: space-between;
 }
 
+.face-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
 .face-name {
   margin: 0;
   font-size: 1rem;
@@ -112,9 +118,9 @@
 
 .lv-label {
   margin: 0;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
@@ -130,44 +136,23 @@
   font-size: clamp(1.5rem, 3.4vw, 2rem);
 }
 
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 0.75rem;
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-
-.kicker span {
-  width: 1.5rem;
-  height: 1.5px;
-  background: var(--cornflower);
-}
-
-.verdict {
-  color: var(--ink-2);
-}
-
 /* Tracking examples */
 .tr-label,
-.tr-btn,
 .tr-wide {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .tr-label {
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
 }
 
 .tr-btn {
-  letter-spacing: 0.1em;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .tr-wide {

@@ -52,7 +52,7 @@
   width: 18%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--cornflower);
+  background: var(--stage-2);
 }
 
 /* Don't: needle close up, cold light. */
@@ -140,7 +140,7 @@
   width: 52%;
   height: 16%;
   border-radius: 6px;
-  background: var(--leaf);
+  background: var(--stage-3);
   opacity: 0.75;
 }
 

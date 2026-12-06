@@ -7,28 +7,28 @@
  */
 
 .bm {
-  /* Live palette, read from pediatrics.neorgana.com (see manual.data.ts). */
+  /*
+   * Palette: live values, plus the values decided on the audience and brand
+   * research (docs/wiki/research/audience-and-brand.md, §10.2). See manual.data.ts.
+   */
   --paper: #f2efe9;
   --card: #ffffff;
   --ink: #23201d;
   --ink-2: #4a463f;
+  --muted-text: #645f56;
   --muted: #7a756b;
   --line: #23201d21;
-  --line-strong: #23201d40;
-  --rose: #c25678;
+  --line-strong: var(--muted);
+  --rose-deep: #a73d61;
   --plum: #8c2841;
+  --rose: #c25678;
   --pink: #e499ae;
-  --coral: #d9503f;
-  --cornflower: #4e7fc2;
-  --leaf: #5d8e4e;
-  --mustard: #e8a33d;
-  /* Proposed text-grade shades: each passes 4.5 : 1 on Paper. */
-  --muted-text: #6b665d;
-  --rose-deep: #ad4768;
-  --coral-text: #b8402f;
-  --cornflower-text: #3d6aa8;
-  --leaf-text: #4a7740;
-  --mustard-text: #8a5a12;
+  --rose-wash: #faeef1;
+  /* Protocol stages: numerals (24px or more) and markers only. Names are Ink. */
+  --stage-1: #b63c22;
+  --stage-2: #386eb0;
+  --stage-3: #24936f;
+  --stage-4: #bb7800;
 
   --disp: 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Inter', system-ui, sans-serif;
@@ -55,9 +55,8 @@
 }
 
 .bm :focus-visible {
-  outline: 2px solid var(--rose-deep);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .bm a {
@@ -114,9 +113,9 @@
 
 .bm .label {
   font-family: var(--body);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
@@ -202,29 +201,24 @@
 }
 
 .bm .rules > dt {
-  padding-top: 1.05rem;
-  font-size: 0.6875rem;
+  padding-top: 1rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
   color: var(--ink);
 }
 
-.bm .rules > dt.do {
-  color: var(--leaf-text);
-}
-
-.bm .rules > dt.dont {
-  color: var(--coral-text);
+/* Text under 24px: Ink, Ink 2, Rose Deep or Plum only. The word carries the
+   meaning; the colour only supports it. */
+.bm .rules > dt.dont,
+.bm .rules > dt.decide {
+  color: var(--plum);
 }
 
 .bm .rules > dt.proposed {
-  color: var(--cornflower-text);
-}
-
-.bm .rules > dt.decide {
-  color: var(--mustard-text);
+  color: var(--rose-deep);
 }
 
 .bm .rules > dd {
@@ -259,25 +253,45 @@
   padding: 0.2em 0.65em;
   border: 1px solid currentColor;
   border-radius: 100px;
-  font-size: 0.625rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.5;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
   text-transform: uppercase;
   white-space: nowrap;
-  vertical-align: 0.15em;
+  vertical-align: 0.05em;
 }
 
 .bm .status.live {
-  color: var(--leaf-text);
+  color: var(--ink-2);
 }
 
 .bm .status.proposed {
-  color: var(--cornflower-text);
+  color: var(--rose-deep);
 }
 
 .bm .status.decide {
-  color: var(--mustard-text);
+  color: var(--plum);
+}
+
+.bm .status.reserved {
+  border-style: dashed;
+  color: var(--ink-2);
+}
+
+.bm .status.decided {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bm .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- Tables ---------- */
@@ -298,9 +312,9 @@
 .bm table.tbl th {
   padding: 0 1rem 0.6rem 0;
   border-bottom: 1px solid var(--line-strong);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-align: left;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -346,9 +360,9 @@
     content: attr(data-label);
     display: block;
     margin-top: 0.4rem;
-    font-size: 0.625rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted-text);
   }
@@ -386,12 +400,8 @@
   line-height: 1.5;
 }
 
-.bm .columns .say .label {
-  color: var(--leaf-text);
-}
-
 .bm .columns .never .label {
-  color: var(--coral-text);
+  color: var(--plum);
 }
 
 /* ---------- Figures and specimens ---------- */
@@ -456,27 +466,29 @@
 .bm .verdict {
   display: block;
   margin-bottom: 0.35rem;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .bm .verdict.do {
-  color: var(--leaf-text);
+  color: var(--ink);
 }
 
 .bm .verdict.dont {
-  color: var(--coral-text);
+  color: var(--plum);
 }
 
-/* The outcome disclaimer, as the brand sets it. */
+/* The outcome disclaimer, as the brand sets it: a Rose Wash callout. */
 .bm .disclaimer {
   max-width: 62ch;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--line-strong);
+  /* Transparent, so forced-colours mode still draws the box. */
+  border: 1px solid transparent;
   border-radius: var(--radius);
-  font-size: 0.8125rem;
+  background: var(--rose-wash);
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--ink-2);
 }
