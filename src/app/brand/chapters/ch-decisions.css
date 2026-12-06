@@ -9,11 +9,22 @@
 .d-n {
   display: block;
   margin-bottom: 0.15rem;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--mustard-text);
+  letter-spacing: 0.08em;
+  color: var(--plum);
   font-variant-numeric: tabular-nums;
+}
+
+.d-text,
+.d-meta {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.d-meta {
+  font-size: 0.875rem;
+  color: var(--muted-text);
 }
 
 .decisions td:first-child {
@@ -22,7 +33,7 @@
 }
 
 .decisions td:nth-child(2) {
-  width: 40%;
+  width: 32%;
 }
 
 .decisions td:last-child {

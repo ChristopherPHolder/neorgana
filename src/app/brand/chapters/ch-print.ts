@@ -9,10 +9,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class ChPrint {
   protected readonly stages = [
-    { n: 1, name: 'Neurological Assessment', colour: 'var(--coral)' },
-    { n: 2, name: 'Preparation & Cellular Integration Therapies', colour: 'var(--cornflower)' },
-    { n: 3, name: 'Regenerative Readiness', colour: 'var(--leaf)' },
-    { n: 4, name: 'Dezawa MuseCells® Administration', colour: 'var(--mustard)' },
+    { n: 1, name: 'Neurological Assessment', colour: 'var(--stage-1)' },
+    { n: 2, name: 'Preparation & Cellular Integration Therapies', colour: 'var(--stage-2)' },
+    { n: 3, name: 'Regenerative Readiness', colour: 'var(--stage-3)' },
+    { n: 4, name: 'Dezawa MuseCells® Administration', colour: 'var(--stage-4)' },
   ];
 
   protected readonly custody = [

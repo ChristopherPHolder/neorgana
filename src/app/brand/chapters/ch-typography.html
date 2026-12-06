@@ -1,8 +1,8 @@
 <p class="lede">
   The site sets three faces, and each has one job. Bricolage Grotesque carries the headings, Inter
-  carries everything a parent reads or acts on, and Newsreader Italic carries other people's words.
-  All three are self-hosted from the live site under the SIL Open Font Licence 1.1, so they cost
-  nothing and set no cookies.
+  carries everything a parent reads or acts on, and Newsreader carries other people's words: italic
+  for a short pull quote, roman for anything longer. The faces are self-hosted from the live site
+  under the SIL Open Font Licence 1.1, so they cost nothing and set no cookies.
 </p>
 <dl class="rules">
   <dt>Rule</dt>
@@ -23,7 +23,12 @@
     <div class="stage">
       <div class="face-head">
         <p class="face-name" [class]="'f-' + f.family">{{ f.name }}</p>
-        <span class="status live">Live</span>
+        <span class="face-pills">
+          <span class="status live">Live</span>
+          @if (f.pending) {
+            <span class="status proposed">{{ f.pending }}</span>
+          }
+        </span>
       </div>
       <p class="face-sample" [class]="'f-' + f.family">{{ f.sample }}</p>
       <dl class="face-meta">
@@ -54,11 +59,38 @@
     Every face holds every letter of Spanish, accented capitals and ¿ ¡ included. Place and people
     names keep their accents: Mérida, Cancún, Clínica Serum, Dra. Carla Cecilia Abud Eljure.
   </dd>
-  <dt class="decide">To decide</dt>
+</dl>
+
+<h3>Arabic</h3>
+<p>
+  None of the three faces has Arabic glyphs, so Arabic needs a fourth face. Spanish ships first and
+  needs no new font; Arabic ships when the Dubai offer is confirmed (D9, D17). When it does, these
+  rules apply.
+</p>
+<dl class="rules">
+  <dt>Rule</dt>
   <dd>
-    Arabic. The Dubai launch implies Arabic readers, and none of the three faces has Arabic glyphs.
-    If the rebuild ships Arabic, it needs a fourth face chosen for it. See
-    <a href="/brand#decisions">Open decisions</a>.
+    Body and headings in <strong>IBM Plex Sans Arabic</strong>: 400 for body, 600 for headings. It
+    was drawn with an Arabic team as part of a family built around a Latin grotesque, so its low
+    contrast and open forms sit well beside Inter and Bricolage. SIL OFL 1.1, self-hosted.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Scope it with <code>:lang(ar)</code>. Plex brings its own Latin, so Latin brand names inside
+    Arabic text (Neorgana®, Dezawa MuseCells®) stay in Inter or Bricolage.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Match size by eye, not by number. Start at the Latin size with a line height of about 1.8 for
+    body, and adjust with real copy.
+  </dd>
+  <dt>Rule</dt>
+  <dd>No italic Arabic. A quotation is set larger, never in a synthesised oblique.</dd>
+  <dt>Rule</dt>
+  <dd>
+    Mirror the layout and the direction-dependent icons, never the logo. Medical wording is reviewed
+    by a native-speaking clinician before it is published (chapter
+    <a href="/brand#voice">Voice</a>).
   </dd>
 </dl>
 
@@ -99,16 +131,38 @@
         <td data-label="Status"><span class="status live">Live</span></td>
       </tr>
       <tr>
-        <td>Button and label</td>
-        <td data-label="Face and style">Inter 700, capitals, tracked</td>
-        <td data-label="Where">Buttons, caps labels, table heads.</td>
+        <td>Button</td>
+        <td data-label="Face and style">Inter 600, 16px, sentence case, in a 48px target</td>
+        <td data-label="Where">Every button and button-like link.</td>
+        <td data-label="Status"><span class="status decided">Decided</span></td>
+      </tr>
+      <tr>
+        <td>Caps label</td>
+        <td data-label="Face and style">Inter 700, 13px or more, tracked 0.08–0.1 em</td>
+        <td data-label="Where">Labels and table heads, at most four words.</td>
+        <td data-label="Status"><span class="status decided">Decided</span></td>
+      </tr>
+      <tr>
+        <td>Pull quote</td>
+        <td data-label="Face and style">Newsreader Italic 400, 20px or more</td>
+        <td data-label="Where">A short quotation under 25 words, the manifesto line.</td>
         <td data-label="Status"><span class="status live">Live</span></td>
       </tr>
       <tr>
-        <td>Voice</td>
-        <td data-label="Face and style">Newsreader Italic 400</td>
-        <td data-label="Where">Family quotations, stories, the manifesto line.</td>
-        <td data-label="Status"><span class="status live">Live</span></td>
+        <td>Long quotation</td>
+        <td data-label="Face and style">
+          Newsreader roman 400, 18–20px. Needs the roman cut self-hosted.
+        </td>
+        <td data-label="Where">Family stories and any quotation over about 25 words.</td>
+        <td data-label="Status"><span class="status decided">Decided</span></td>
+      </tr>
+      <tr>
+        <td>Arabic</td>
+        <td data-label="Face and style">
+          IBM Plex Sans Arabic 400 and 600, <code>:lang(ar)</code>
+        </td>
+        <td data-label="Where">Every Arabic page, once Arabic ships (D17).</td>
+        <td data-label="Status"><span class="status decided">Decided</span></td>
       </tr>
     </tbody>
   </table>
@@ -128,44 +182,31 @@
     <p class="lv-cap">We reply within 2 business days.</p>
   </div>
   <figcaption id="levels-cap">
-    Three heading levels, body, a caps label and a caption, at the proposed web sizes. Headings in
+    Three heading levels, body, a caps label and a caption, at the rebuild's web sizes. Headings in
     sentence case.
   </figcaption>
 </figure>
 
-<div class="grid-2">
-  <figure class="figure">
-    <div class="stage on-paper kicker-demo">
-      <p class="kicker"><span aria-hidden="true"></span>Lab to clinic</p>
-      <p class="lv1">Your Child's Cells: Tracked at Every Step</p>
-    </div>
-    <figcaption>
-      <span class="verdict">As live</span>A caps kicker with a short accent rule above a Title Case
-      heading. The live site does this on most sections.
-    </figcaption>
-  </figure>
-  <figure class="figure">
-    <div class="stage on-paper kicker-demo">
-      <p class="lv1">Your child's cells, tracked at every step</p>
-    </div>
-    <figcaption>
-      <span class="verdict">Proposed</span>No kicker; the heading names the section on its own, in
-      sentence case.
-    </figcaption>
-  </figure>
-</div>
+<figure class="figure">
+  <div class="stage on-paper kicker-demo">
+    <p class="lv1">Your child's cells, tracked at every step</p>
+  </div>
+  <figcaption>
+    A section heading as the rebuild sets it: no kicker above it, sentence case. The live site puts
+    a caps kicker with an accent rule above a Title Case heading; both are retired (D5, D6).
+  </figcaption>
+</figure>
 <dl class="rules">
-  <dt class="decide">To decide</dt>
+  <dt>Rule</dt>
   <dd>
-    The kicker. It repeats what the heading already says, and on a phone it pushes the heading down
-    by a line. This manual recommends dropping it. Until the team decides, a page keeps it or drops
-    it throughout, never a mix.
+    No kicker; the heading names the section. A kicker repeats the heading, pushes it down a line on
+    a phone, is set in the smallest type on the page and grows the most in translation.
   </dd>
-  <dt class="decide">To decide</dt>
+  <dt>Rule</dt>
   <dd>
-    Heading case. The live site sets Title Case (“Why Cellular Integration Therapies Are Included”).
-    Sentence case reads calmer and suits the voice. Default until decided: Title Case on the site,
-    as live; sentence case in documents and posts.
+    Sentence case everywhere: on the site, in documents and in posts. It reads calmer, it is what
+    Spanish uses, and it carries into translation. Proper nouns and registered marks keep their
+    capitals: Dezawa MuseCells®, MuseCell Innovations®, Mérida.
   </dd>
 </dl>
 
@@ -176,7 +217,7 @@
       <tr>
         <th scope="col">Level</th>
         <th scope="col">Live</th>
-        <th scope="col">Proposed</th>
+        <th scope="col">Rebuild</th>
         <th scope="col">Face</th>
       </tr>
     </thead>
@@ -184,57 +225,64 @@
       <tr>
         <td>Hero heading</td>
         <td data-label="Live">clamp(26px, 8.8vw, 42px)</td>
-        <td data-label="Proposed">clamp(34px, 7vw, 56px), line height 1.05</td>
+        <td data-label="Rebuild">clamp(34px, 7vw, 56px), line height 1.05</td>
         <td data-label="Face">Bricolage 600, −0.03 em</td>
       </tr>
       <tr>
         <td>Section heading</td>
         <td data-label="Live">about 36–40px</td>
-        <td data-label="Proposed">clamp(28px, 4.5vw, 40px), line height 1.1</td>
+        <td data-label="Rebuild">clamp(28px, 4.5vw, 40px), line height 1.1</td>
         <td data-label="Face">Bricolage 600, −0.02 em</td>
       </tr>
       <tr>
         <td>Sub-heading</td>
         <td data-label="Live">19px</td>
-        <td data-label="Proposed">20px, line height 1.3</td>
+        <td data-label="Rebuild">20px, line height 1.3</td>
         <td data-label="Face">Bricolage 600</td>
       </tr>
       <tr>
         <td>Lede</td>
         <td data-label="Live">about 16px</td>
-        <td data-label="Proposed">18px, line height 1.55</td>
+        <td data-label="Rebuild">18px, line height 1.55</td>
         <td data-label="Face">Inter 400, Ink 2</td>
       </tr>
       <tr>
         <td>Body</td>
         <td data-label="Live">14.5–15.5px</td>
-        <td data-label="Proposed">16px minimum, line height 1.6</td>
+        <td data-label="Rebuild">16px minimum, line height 1.6</td>
         <td data-label="Face">Inter 400</td>
       </tr>
       <tr>
         <td>Caption</td>
         <td data-label="Live">12–13px</td>
-        <td data-label="Proposed">13–14px, Muted Text</td>
+        <td data-label="Rebuild">14px or more, Muted Text</td>
         <td data-label="Face">Inter 400</td>
       </tr>
       <tr>
         <td>Button</td>
         <td data-label="Live">10–12px</td>
-        <td data-label="Proposed">13px, 48px tall target</td>
+        <td data-label="Rebuild">16px, 48px tall target</td>
+        <td data-label="Face">Inter 600, sentence case</td>
+      </tr>
+      <tr>
+        <td>Caps label</td>
+        <td data-label="Live">10–11px</td>
+        <td data-label="Rebuild">13px floor</td>
         <td data-label="Face">Inter 700, caps</td>
       </tr>
       <tr>
-        <td>Label</td>
-        <td data-label="Live">10–11px</td>
-        <td data-label="Proposed">11px floor</td>
-        <td data-label="Face">Inter 700, caps</td>
+        <td>Long quotation</td>
+        <td data-label="Live">Newsreader Italic</td>
+        <td data-label="Rebuild">18–20px, line height 1.5</td>
+        <td data-label="Face">Newsreader roman 400</td>
       </tr>
     </tbody>
   </table>
 </div>
 <p class="small">
-  Every size in the Proposed column is <span class="status proposed">Proposed</span> and holds once
-  the team approves it.
+  The button, caps label and long-quotation settings are
+  <span class="status decided">Decided</span> (D5, D15). The other sizes in the Rebuild column are
+  <span class="status proposed">Proposed</span> and hold once the team approves them.
 </p>
 <dl class="rules">
   <dt class="proposed">Proposed</dt>
@@ -267,7 +315,7 @@
       <tr>
         <th scope="col">Role</th>
         <th scope="col">Live</th>
-        <th scope="col">Proposed</th>
+        <th scope="col">Rebuild</th>
         <th scope="col">Example</th>
       </tr>
     </thead>
@@ -275,31 +323,31 @@
       <tr>
         <td>Caps label</td>
         <td data-label="Live">0.14 em, also 0.12, 0.16, 0.18 em</td>
-        <td data-label="Proposed">0.14 em only</td>
+        <td data-label="Rebuild">0.08–0.1 em, at 13px or more</td>
         <td data-label="Example"><span class="tr-label">Integration</span></td>
       </tr>
       <tr>
         <td>Button</td>
-        <td data-label="Live">0.1 em, also 0.12 em</td>
-        <td data-label="Proposed">0.1 em only</td>
+        <td data-label="Live">0.1 em, also 0.12 em, in capitals</td>
+        <td data-label="Rebuild">0: sentence case is never tracked</td>
         <td data-label="Example"><span class="tr-btn">Book a consultation</span></td>
       </tr>
       <tr>
         <td>Wide label</td>
         <td data-label="Live">0.2 em, 0.26 em</td>
-        <td data-label="Proposed">Retire</td>
+        <td data-label="Rebuild">Retire</td>
         <td data-label="Example"><span class="tr-wide">The protocol</span></td>
       </tr>
       <tr>
         <td>Display</td>
         <td data-label="Live">default</td>
-        <td data-label="Proposed">−0.02 to −0.03 em</td>
+        <td data-label="Rebuild">−0.02 to −0.03 em</td>
         <td data-label="Example"><span class="tr-disp">The standard</span></td>
       </tr>
       <tr>
         <td>Body</td>
         <td data-label="Live">0</td>
-        <td data-label="Proposed">0. Lower case is never tracked open.</td>
+        <td data-label="Rebuild">0. Lower case is never tracked open.</td>
         <td data-label="Example">A real person will read it.</td>
       </tr>
     </tbody>
@@ -311,6 +359,12 @@
     A caps label names; it never instructs. At most four words: CANDIDACY, RESPONSE TIME, ACCEPTED
     RECORDS. An instruction is a sentence in sentence case: “Upload only medical records, never
     financial or insurance documents.”
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Newsreader Italic is for a pull quote of 20px or more, under 25 words. Anything longer is set in
+    Newsreader roman, because italic slows readers with dyslexia. The roman cut is not on the site
+    yet: until it is self-hosted, a long quotation is set in Inter, never in a synthesised roman.
   </dd>
   <dt class="dont">Don't</dt>
   <dd>

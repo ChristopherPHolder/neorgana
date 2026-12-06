@@ -65,7 +65,7 @@
   margin: 0 0 1.5cqw;
   font-size: 1.6cqw;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
@@ -81,7 +81,7 @@
 .sh-fields dt {
   font-size: 1.6cqw;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
@@ -95,10 +95,10 @@
 
 .ph {
   padding: 0 0.6em;
-  border: 0.2cqw dashed var(--cornflower-text);
+  border: 0.2cqw dashed var(--rose-deep);
   border-radius: 0.6cqw;
   font-size: 1.9cqw;
-  color: var(--cornflower-text);
+  color: var(--rose-deep);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }

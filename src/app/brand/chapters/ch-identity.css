@@ -127,10 +127,10 @@ svg.clear {
 
 .d-busy {
   background:
-    radial-gradient(circle at 20% 30%, #e8a33d 0 14%, transparent 15%),
-    radial-gradient(circle at 75% 65%, #4e7fc2 0 18%, transparent 19%),
-    radial-gradient(circle at 55% 20%, #5d8e4e 0 10%, transparent 11%),
-    repeating-linear-gradient(45deg, #d9503f 0 6px, #f2efe9 6px 14px);
+    radial-gradient(circle at 20% 30%, #bb7800 0 14%, transparent 15%),
+    radial-gradient(circle at 75% 65%, #386eb0 0 18%, transparent 19%),
+    radial-gradient(circle at 55% 20%, #24936f 0 10%, transparent 11%),
+    repeating-linear-gradient(45deg, #b63c22 0 6px, #f2efe9 6px 14px);
 }
 
 .d-gradient {

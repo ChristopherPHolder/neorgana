@@ -13,8 +13,10 @@
   </dd>
   <dt>Rule</dt>
   <dd>
-    A token marked <code>/* proposed */</code> is used in the rebuild only. It becomes a plain token
-    once its decision closes in <a href="/brand#decisions">Open decisions</a>.
+    A token marked <code>/* decided */</code> or <code>/* proposed */</code> is used in the rebuild
+    only. It becomes a plain token once the team signs it off in
+    <a href="/brand#decisions">Open decisions</a>. The four stage text shades are retired: stage
+    names are set in Ink.
   </dd>
 </dl>
 
@@ -31,7 +33,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (r of rows; track r.name) {
+      @for (r of rows; track r.group + r.name) {
         <tr>
           <td>
             <span class="chip-swatch" [style.background]="r.hex" aria-hidden="true"></span>
@@ -47,13 +49,7 @@
           </td>
           <td data-label="Hex"><code>{{ r.hex }}</code></td>
           <td data-label="Status">
-            <span
-              class="status"
-              [class.live]="r.status === 'live'"
-              [class.proposed]="r.status === 'proposed'"
-            >
-              {{ r.status === 'live' ? 'Live' : 'Proposed' }}
-            </span>
+            <span class="status" [class]="r.status">{{ label[r.status] }}</span>
           </td>
         </tr>
       }

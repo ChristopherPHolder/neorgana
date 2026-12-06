@@ -57,19 +57,20 @@
 <h3>Buttons and links</h3>
 <p>
   The live primary button is a Rose pill with a white caps label. At 12 px that label measures
-  {{ liveRatio }} : 1, under the 4.5 : 1 small text needs. Rose Deep keeps the same character and
-  reaches {{ proposedRatio }} : 1.
+  {{ liveRatio }} : 1, under the 4.5 : 1 small text needs, and tracked capitals at that size are
+  among the hardest text on the site to read. The rebuild keeps the pill and its character, moves
+  the fill to Rose Deep ({{ proposedRatio }} : 1) and sets the label larger, in sentence case (D15).
 </p>
 
 <div class="grid-2">
   <figure class="figure">
     <div class="stage on-paper btn-row">
       <button type="button" class="btn btn-live">Book a consultation</button>
-      <button type="button" class="btn btn-ghost">Our protocol</button>
+      <button type="button" class="btn btn-ghost btn-caps">Our protocol</button>
     </div>
     <figcaption>
-      <span class="status live">Live</span> Rose fill, white label: {{ liveRatio }} : 1. Fails for
-      text this size.
+      <span class="status live">Live</span> Rose fill, white 12 px caps label: {{ liveRatio }} : 1.
+      Fails for text this size.
     </figcaption>
   </figure>
   <figure class="figure">
@@ -78,8 +79,9 @@
       <button type="button" class="btn btn-ghost">Our protocol</button>
     </div>
     <figcaption>
-      <span class="status proposed">Proposed</span> Rose Deep fill: {{ proposedRatio }} : 1. Hover
-      goes to Plum.
+      <span class="status decided">Decided</span> Rose Deep fill, white 16 px label:
+      {{ proposedRatio }} : 1. Hover and pressed go to Plum ({{ hoverRatio }} : 1). The secondary
+      button has a Muted border ({{ borderRatio }} : 1 on Card) and an Ink label.
     </figcaption>
   </figure>
 </div>
@@ -91,7 +93,7 @@
       <button type="button" class="btn btn-primary">Request this date</button>
     </div>
     <div>
-      <span class="label">Hover</span>
+      <span class="label">Hover, pressed</span>
       <span class="btn btn-primary is-hover" aria-hidden="true">Request this date</span>
     </div>
     <div>
@@ -131,12 +133,19 @@
     </div>
   </div>
   <figcaption>
-    The five states of the primary action. Loading keeps the button's width and says what is
-    happening; it never shows a bare spinner.
+    The five states of the primary action. Focus is a 2 px Ink outline with a 2 px offset. Loading
+    keeps the button's width and says what is happening; it never shows a bare spinner.
   </figcaption>
 </figure>
 
 <dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    The primary button is a Rose Deep fill with a white label: Inter 600, 16 px, sentence case, in a
+    pill at least 48 px tall. Hover and pressed turn it Plum. The secondary button is transparent,
+    with a Muted border and an Ink label. Both take the Ink focus ring. Labels wrap rather than
+    truncate, because Spanish runs longer.
+  </dd>
   <dt>Rule</dt>
   <dd>
     One primary button per view. It names its action with a verb: “Book a consultation”, “Request
@@ -149,11 +158,13 @@
   </dd>
   <dt class="proposed">Proposed</dt>
   <dd>
-    The coloured glow under the live button (<code>0 8px 24px #c2567859</code>) is kept for the
-    single hero action only. Every other button sits flat.
+    The coloured glow under the live button is kept for the single hero action only, and follows
+    Rose Deep: <code>0 8px 24px #a73d6159</code>. Every other button sits flat.
   </dd>
   <dt class="dont">Don't</dt>
-  <dd>Set a button label in Rose on Paper, or a white label on Coral, Leaf, Mustard or Pink.</dd>
+  <dd>
+    Set a button label in capitals or in Rose, or a white label on Rose, a stage colour or Pink.
+  </dd>
 </dl>
 
 <h3>Chips</h3>
@@ -164,7 +175,7 @@
   </div>
   <figcaption>
     <span class="status live">Live</span> Tinted pills name the two administration routes. The tint
-    is 13–20 % of the accent; the label is the text-grade shade, so it passes on the tint.
+    is 13–20 % of the accent; the label is Plum or Ink, so it passes on the tint.
   </figcaption>
 </figure>
 <dl class="rules">
@@ -190,8 +201,8 @@
     </ol>
   </div>
   <figcaption>
-    <span class="status live">Live</span> The numeral takes the stage colour; it is large enough for
-    3 : 1. The name is always Ink. Here the numbers carry information, so they stay.
+    <span class="status decided">Decided</span> The numeral takes the stage colour at 28 px, large
+    enough for 3 : 1. The name is always Ink. Here the numbers carry information, so they stay.
   </figcaption>
 </figure>
 
@@ -224,8 +235,8 @@
     </p>
   </div>
   <figcaption>
-    <span class="status live">Live</span> Word for word, directly under any family story or quote,
-    at body size or larger.
+    <span class="status decided">Decided</span> Word for word, on Rose Wash, directly under any
+    family story or quote, at body size or larger.
   </figcaption>
 </figure>
 <dl class="rules">
@@ -262,7 +273,11 @@
           aria-describedby="bm-web-email-err"
         />
         <p class="err" id="bm-web-email-err">
-          This email address is missing its ending, such as “.com”. Check it and try again.
+          <bm-icon name="warning" [size]="20" />
+          <span
+            ><span class="visually-hidden">Error: </span>This email address is missing its ending,
+            such as “.com”. Check it and try again.</span
+          >
         </p>
       </div>
       <div class="field">
@@ -277,7 +292,7 @@
     </div>
     <figcaption>
       Booking, with the voluntary upload. The label sits above the field, the helper text under the
-      label, the error under the field.
+      label, the error under the field: a Plum sentence with an icon, and a Plum border.
     </figcaption>
   </figure>
 
@@ -318,6 +333,11 @@
   <dd>
     Every field has a visible label above it; placeholder text is never the label. Required and
     optional are written as words, not as an asterisk alone.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    An error is a Plum sentence plus an icon, and the field's border turns Plum. It is never told by
+    colour alone, and there is no bright red anywhere on the site.
   </dd>
   <dt>Rule</dt>
   <dd>
@@ -466,7 +486,9 @@
   </dd>
   <dt>Rule</dt>
   <dd>
-    Focus is always visible: a 2 px Rose Deep ring, 3 px offset. It is never removed for looks.
+    Focus is always visible: a 2 px Ink outline with a 2 px offset, on every interactive element. It
+    is drawn with <code>outline</code>, never <code>box-shadow</code>, so it survives forced-colours
+    mode. It is never removed for looks.
   </dd>
   <dt>Rule</dt>
   <dd>
@@ -505,12 +527,100 @@
   </dd>
 </dl>
 
-<h3>Dark theme</h3>
+<h3>Forced colours and forced dark</h3>
+<p>
+  Some families will never see the palette as designed. Windows contrast themes replace every colour
+  with the reader's own, and some phone browsers, Samsung Internet among them, can force a dark
+  rendering on a light site. The page has to survive both.
+</p>
 <dl class="rules">
-  <dt class="decide">To decide</dt>
+  <dt>Rule</dt>
   <dd>
-    The live site is light only, on Paper. A dark theme needs its own approved values for every
-    text-grade colour. Until the team decides, the site and the portal ship light only and declare
-    <code>color-scheme: light</code>. See <a href="/brand#decisions">Open decisions</a>.
+    Declare the scheme twice: <code>color-scheme: light</code> in CSS and
+    <code>&lt;meta name="color-scheme" content="light"&gt;</code> in the head, so browsers that
+    force dark do less damage.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Under <code>forced-colors: active</code>, every edge that means something is a real border or
+    outline: fields, buttons, chips, callouts and the focus ring. A background colour or a
+    <code>box-shadow</code> alone disappears. A callout on Rose Wash carries a transparent border so
+    its box still draws.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Icons draw in <code>currentColor</code>, so they take the reader's text colour. Never switch
+    forced colours off with <code>forced-color-adjust: none</code>, except for the logo and the
+    flags, which are artwork.
+  </dd>
+  <dt>Check</dt>
+  <dd>
+    Before release, every page is checked in a Windows contrast theme and in Samsung Internet with
+    its dark mode forced on, with screenshots kept.
   </dd>
 </dl>
+
+<h3>Dark theme</h3>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    No dark theme at launch (D16, decided 6 December 2026). Dark text on a light ground reads better
+    for younger and older readers alike, the warm paper is part of the brand, and every colour that
+    carries meaning would need a second approved, tested value. The site and the portal ship light
+    only. The question is revisited only if support requests or user research ask for it.
+  </dd>
+</dl>
+
+<h4>The reserved dark palette</h4>
+<p>
+  <span class="status reserved">Reserved, not approved</span> The research drafted and measured a
+  dark palette so the work is ready if D16 reopens. No page uses it. It is not an inversion of the
+  light tokens: on a dark ground WCAG overstates contrast, so Text 2 and Muted Text carry size
+  floors.
+</p>
+<figure class="figure">
+  <div class="stage dark" [style.background]="dark[0].hex" [style.border-color]="dark[0].hex">
+    <div class="dark-card" [style.background]="dark[1].hex" [style.color]="dark[2].hex">
+      <p class="dark-h">Your child's cells, tracked at every step</p>
+      <p [style.color]="dark[3].hex">Each child is re-evaluated on arrival.</p>
+      <p class="dark-cap" [style.color]="dark[4].hex">We reply within 2 business days.</p>
+      <span class="btn dark-btn" [style.background]="dark[6].hex" [style.color]="dark[0].hex"
+        >Book a consultation</span
+      >
+      <p class="dark-n">
+        @for (s of darkStages; track s.token; let i = $index) {
+          <span [style.color]="s.hex">0{{ i + 1 }}</span>
+        }
+      </p>
+    </div>
+  </div>
+  <figcaption>A specimen of the reserved palette. Not for use.</figcaption>
+</figure>
+<div class="tbl-wrap">
+  <table class="tbl stack">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Replaces</th>
+        <th scope="col">Hex</th>
+        <th scope="col">On Ground</th>
+        <th scope="col">Use</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (t of dark; track t.name) {
+        <tr>
+          <td><span class="dark-dot" [style.background]="t.hex"></span>{{ t.name }}</td>
+          <td data-label="Replaces"><code>{{ t.token }}</code></td>
+          <td data-label="Hex"><code>{{ t.hex }}</code></td>
+          <td data-label="On Ground">{{ t.ratio === null ? '—' : t.ratio.toFixed(2) + ' : 1' }}</td>
+          <td data-label="Use">{{ t.note }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+<p class="small">
+  Under simulated colour-vision deficiency the dark stage colours stay at least ΔE₀₀ 11.7 apart
+  (tritanopia), 13.8 (deuteranopia) and 15.9 (protanopia). Source: research section 10.3.
+</p>

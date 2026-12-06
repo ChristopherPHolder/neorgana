@@ -68,9 +68,9 @@
 
 .toc-part {
   margin: 1.5rem 0 0.4rem;
-  font-size: 0.625rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted-text);
 }
@@ -166,9 +166,7 @@
     border-radius: 100px;
     background: transparent;
     color: var(--ink);
-    font: 700 0.6875rem/1 var(--body);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font: 600 1rem/1 var(--body);
     cursor: pointer;
   }
 
@@ -321,9 +319,9 @@
   margin: 6rem 0 0;
   padding-top: 1rem;
   border-top: 2px solid var(--ink);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 

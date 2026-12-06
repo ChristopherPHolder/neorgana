@@ -15,13 +15,13 @@ export class ChIcons {
   protected readonly checkSet = ['assessment', 'confirmation', 'upload', 'warning', 'message'];
 
   protected readonly steps = [
-    { icon: 'assessment', name: 'Neurological Assessment', colour: 'var(--coral-text)' },
+    { icon: 'assessment', name: 'Neurological Assessment', colour: 'var(--stage-1)' },
     {
       icon: 'therapy',
       name: 'Preparation & Cellular Integration Therapies',
-      colour: 'var(--cornflower-text)',
+      colour: 'var(--stage-2)',
     },
-    { icon: 'readiness', name: 'Regenerative Readiness', colour: 'var(--leaf-text)' },
-    { icon: 'oversight', name: 'Dezawa MuseCells® Administration', colour: 'var(--mustard-text)' },
+    { icon: 'readiness', name: 'Regenerative Readiness', colour: 'var(--stage-3)' },
+    { icon: 'oversight', name: 'Dezawa MuseCells® Administration', colour: 'var(--stage-4)' },
   ];
 }

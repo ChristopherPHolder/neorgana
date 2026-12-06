@@ -30,13 +30,13 @@
   font-size: 30cqw;
   font-weight: 300;
   line-height: 0.85;
-  color: var(--cornflower);
+  color: var(--stage-2);
 }
 
 .p-label {
   font-size: 3.4cqw;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
