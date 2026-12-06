@@ -153,14 +153,12 @@ a:hover {
   justify-content: center;
   gap: 0.55rem;
   min-height: 48px;
-  padding: 0.9rem 1.6rem;
+  padding: 0.75rem 1.5rem;
   border: 0;
   border-radius: 100px;
-  font: 700 0.75rem/1.2 var(--body);
-  letter-spacing: 0.1em;
+  font: 600 1rem/1.25 var(--body);
   text-align: center;
   text-decoration: none;
-  text-transform: uppercase;
   cursor: pointer;
   transition:
     background 0.25s var(--ease),
@@ -178,7 +176,11 @@ a:hover {
 .btn-primary {
   background: var(--rose-deep);
   color: #fff;
-  box-shadow: 0 8px 24px #ad476840;
+}
+
+/* The soft glow belongs to the single hero action only (manual, "Web"). */
+.btn-primary.btn-hero {
+  box-shadow: 0 8px 24px #a73d6140;
 }
 
 .btn-primary:hover {
@@ -187,7 +189,7 @@ a:hover {
 }
 
 .btn-ghost {
-  border: 1.5px solid var(--line-strong);
+  border: 1.5px solid var(--muted);
   background: transparent;
   color: var(--ink);
 }
@@ -233,27 +235,27 @@ a:hover {
   font-weight: 600;
   line-height: 1.4;
   background: #c2567814;
-  color: var(--plum);
+  color: var(--ink);
 }
 
 .chip.cornflower {
-  background: #4e7fc221;
-  color: var(--cornflower-text);
+  background: #386eb021;
+  color: var(--ink);
 }
 
 .chip.leaf {
-  background: #5d8e4e21;
-  color: var(--leaf-text);
+  background: #24936f21;
+  color: var(--ink);
 }
 
 .chip.mustard {
-  background: #e8a33d29;
-  color: var(--mustard-text);
+  background: #bb780024;
+  color: var(--ink);
 }
 
 .chip.coral {
-  background: #d9503f1f;
-  color: var(--coral-text);
+  background: #b63c221c;
+  color: var(--ink);
 }
 
 /* ---------- Surfaces ---------- */
@@ -268,21 +270,22 @@ a:hover {
 .placeholder-note {
   display: inline-block;
   padding: 0.15em 0.6em;
-  border: 1px dashed var(--cornflower-text);
+  border: 1px dashed var(--stage-2);
   border-radius: var(--radius-s);
-  font-size: 0.75rem;
-  color: var(--cornflower-text);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
 }
 
 /* The outcome disclaimer: word for word, never collapsed (manual, "Voice"). */
 .disclaimer {
   max-width: 62ch;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--line-strong);
+  border: 1px solid #a73d6133;
   border-radius: var(--radius);
+  background: var(--rose-wash);
   font-size: 0.875rem;
   line-height: 1.55;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 /* ---------- Forms (manual, "Web" → "Form fields") ---------- */
@@ -314,9 +317,10 @@ a:hover {
 }
 
 .field .error {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.5;
-  color: var(--coral-text);
+  color: var(--plum);
 }
 
 .input,
@@ -325,7 +329,7 @@ a:hover {
   width: 100%;
   min-height: 48px;
   padding: 0.7rem 0.9rem;
-  border: 1.5px solid var(--line-strong);
+  border: 1.5px solid var(--muted);
   border-radius: 10px;
   background: var(--card);
   color: var(--ink);
@@ -347,14 +351,14 @@ a:hover {
 .input:focus-visible,
 .select:focus-visible,
 .textarea:focus-visible {
-  border-color: var(--rose-deep);
+  border-color: var(--ink);
   outline-offset: 1px;
 }
 
 .input[aria-invalid='true'],
 .select[aria-invalid='true'],
 .textarea[aria-invalid='true'] {
-  border-color: var(--coral-text);
+  border-color: var(--plum);
 }
 
 .check {
@@ -381,4 +385,15 @@ a:hover {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Forced colours (Windows High Contrast): keep controls and focus visible. */
+@media (forced-colors: active) {
+  .btn,
+  .chip,
+  .input,
+  .select,
+  .textarea {
+    border: 1px solid CanvasText;
+  }
 }

@@ -36,7 +36,7 @@ const ARCS: readonly { d: string; colour: StageColour }[] = STAGES.map((s, i) =>
           every step before we ask you to decide anything.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+          <a class="btn btn-primary btn-hero" routerLink="/consultation">Book a consultation</a>
           <a class="btn btn-ghost" routerLink="/protocol">Read the protocol</a>
         </div>
       </div>

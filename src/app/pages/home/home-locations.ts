@@ -40,6 +40,9 @@ const STATUS_LABEL: Record<Location['status'], string> = {
             <span class="name">{{ l.name }}</span>
             <span class="status">{{ label[l.status] }} · {{ l.country }}</span>
             <span class="summary">{{ l.summary }}</span>
+            @if (l.pending) {
+              <span class="placeholder-note">Availability being confirmed ({{ l.pending }})</span>
+            }
           </li>
         }
       </ul>

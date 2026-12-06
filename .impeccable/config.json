@@ -8,6 +8,13 @@
         "value": "inter",
         "createdAt": "2026-12-06T10:46:27.729Z",
         "reason": "Brand face: Inter is the live pediatrics.neorgana.com body face (CSS --body), documented by the brand manual, not a new choice"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["index.html"],
+        "createdAt": "2026-12-06T11:29:28.432Z",
+        "reason": "Research decision: docs/wiki/research/audience-and-brand.md §10.1 keeps warm Paper #f2efe9 as the brand ground (live brand, measured against dyslexia and benchmark evidence)"
       }
     ]
   }
