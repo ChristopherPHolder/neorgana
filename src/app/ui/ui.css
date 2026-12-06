@@ -1,0 +1,384 @@
+/*
+ * Shared site primitives. Global so every page can use them without its own
+ * copy; class names are prefixed with nothing because the brand manual's
+ * rules live under `.bm` and never collide with these.
+ *
+ * Built from the brand manual (/brand): chapters "Typography", "Colour" and
+ * "Web". Pages add only what is unique to them in their own component CSS.
+ */
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wrap-narrow {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+}
+
+.section + .section {
+  border-top: 1px solid var(--line);
+}
+
+.section.tint {
+  background: #fbf9f5;
+}
+
+.section.ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Type ---------- */
+
+.display,
+.h1,
+.h2,
+.h3 {
+  font-family: var(--disp);
+  font-weight: 600;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.display {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.5rem, 7vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+}
+
+.h3 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.1875rem, 2vw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 0 0 1.5rem;
+  max-width: 60ch;
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.section.ink .lede {
+  color: #d9d3c8;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+.prose h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-family: var(--disp);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.prose h3 {
+  margin: 2rem 0 0.5rem;
+  font-family: var(--disp);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+.small {
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.tm {
+  font-size: 0.7em;
+  vertical-align: 0.35em;
+  line-height: 0;
+}
+
+a {
+  color: var(--rose-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--plum);
+}
+
+/* ---------- Buttons (manual, chapter "Web") ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.9rem 1.6rem;
+  border: 0;
+  border-radius: 100px;
+  font: 700 0.75rem/1.2 var(--body);
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.btn-primary {
+  background: var(--rose-deep);
+  color: #fff;
+  box-shadow: 0 8px 24px #ad476840;
+}
+
+.btn-primary:hover {
+  background: var(--plum);
+  color: #fff;
+}
+
+.btn-ghost {
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.section.ink .btn-ghost {
+  border-color: #f2efe966;
+  color: var(--paper);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  background: #23201d14;
+  color: var(--muted-text);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* ---------- Chips ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.85em;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  background: #c2567814;
+  color: var(--plum);
+}
+
+.chip.cornflower {
+  background: #4e7fc221;
+  color: var(--cornflower-text);
+}
+
+.chip.leaf {
+  background: #5d8e4e21;
+  color: var(--leaf-text);
+}
+
+.chip.mustard {
+  background: #e8a33d29;
+  color: var(--mustard-text);
+}
+
+.chip.coral {
+  background: #d9503f1f;
+  color: var(--coral-text);
+}
+
+/* ---------- Surfaces ---------- */
+
+.panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.placeholder-note {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  border: 1px dashed var(--cornflower-text);
+  border-radius: var(--radius-s);
+  font-size: 0.75rem;
+  color: var(--cornflower-text);
+}
+
+/* The outcome disclaimer: word for word, never collapsed (manual, "Voice"). */
+.disclaimer {
+  max-width: 62ch;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* ---------- Forms (manual, "Web" → "Form fields") ---------- */
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.field > label,
+.field > legend {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.field .req,
+.field .opt {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-text);
+}
+
+.field .help {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-text);
+}
+
+.field .error {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--coral-text);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--ink-2);
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  border-color: var(--rose-deep);
+  outline-offset: 1px;
+}
+
+.input[aria-invalid='true'],
+.select[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--coral-text);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  margin-bottom: 0.9rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--rose-deep);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
