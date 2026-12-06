@@ -47,7 +47,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: #c2567814;
+  background: #d4105a14;
   color: var(--plum);
   font-weight: 700;
   font-size: 0.875rem;
@@ -148,11 +148,11 @@ fieldset {
   border: 1.5px solid var(--coral-text);
   border-left-width: 6px;
   border-radius: var(--radius-s);
-  background: #d9503f0d;
+  background: #d4105a0d;
   outline: none;
 }
 .summary:focus-visible {
-  box-shadow: 0 0 0 3px #ad476840;
+  box-shadow: 0 0 0 3px #b00c4c40;
 }
 .sum-h {
   margin: 0 0 0.5rem;

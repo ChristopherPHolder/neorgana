@@ -8,7 +8,7 @@
 }
 
 .block.tint {
-  background: #fbf9f5;
+  background: var(--wash);
 }
 
 .split {

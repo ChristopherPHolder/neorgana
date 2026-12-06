@@ -99,62 +99,81 @@
 }
 
 /*
- * Site tokens. Live values come from pediatrics.neorgana.com; adjusted and
- * new values follow docs/wiki/research/audience-and-brand.md §10.2 (open
- * decisions D4, D15, D16). Every value that carries meaning is measured:
- * text under 24px uses only Ink, Ink 2, Muted Text, Rose Deep or Plum;
- * control borders pass SC 1.4.11; stage colours mark numerals and markers,
- * never small text. Light only at launch (D16).
+ * Site tokens: the "counted thread" world (DESIGN.md). White cotton ground,
+ * an añil (indigo-cobalt) field that carries the hero, the closing call and
+ * the footer, and four thread colours. Measured (WCAG 2.2 AA):
+ *   Ink 17.4, Ink 2 10.1, Muted Text 6.6 on Cotton; Action Deep 7.0 on Cotton;
+ *   white 5.2 on Action; white 10.7 and Marigold 6.5 on Field; Ink 10.5 on
+ *   Marigold; Muted 4.3 on Cotton for control borders (SC 1.4.11).
+ * Thread colours mark numerals, markers and stitches, never small text.
+ * Light only at launch (D16).
  */
 :root {
   color-scheme: light;
 
-  --paper: #f2efe9;
+  --paper: #ffffff;
   --card: #ffffff;
-  --ink: #23201d;
-  --ink-2: #4a463f;
-  --muted: #7a756b;
-  --muted-text: #645f56;
-  --line: #23201d21;
-  /* Control borders: Muted passes 3 : 1 on Paper and Card (SC 1.4.11). */
+  --wash: #f2f3fb;
+  --ink: #16163a;
+  --ink-2: #3c3e66;
+  --muted: #7577a0;
+  --muted-text: #585a7e;
+  --line: #16163a1f;
   --line-strong: var(--muted);
 
-  --rose: #c25678;
-  --rose-deep: #a73d61;
-  --plum: #8c2841;
-  --pink: #e499ae;
-  --rose-wash: #faeef1;
+  /* The field: añil. White and Marigold read on it; Action does not. */
+  --field: #1f2f9e;
+  --field-deep: #172378;
+  --on-field: #ffffff;
+  --on-field-2: #c9d0ff;
+
+  /* Action: bugambilia. Buttons on Cotton; Action Deep for links and text. */
+  --action: #d4105a;
+  --action-deep: #b00c4c;
+  --action-dark: #8a0a3c;
+
+  /* Thread colours. */
+  --marigold: #ffbf1f;
+  --marigold-wash: #fff4d6;
+  --emerald: #0e8a5f;
+  --cobalt: #2f4fd8;
 
   /* Protocol stages: numerals (24px or more) and markers only. Names in Ink. */
-  --stage-1: #b63c22;
-  --stage-2: #386eb0;
-  --stage-3: #24936f;
-  --stage-4: #bb7800;
+  --stage-1: var(--action);
+  --stage-2: var(--cobalt);
+  --stage-3: var(--emerald);
+  --stage-4: #e8a200;
+
+  /* Earlier names, kept so every page follows the new world. */
+  --rose: var(--action);
+  --rose-deep: var(--action-deep);
+  --plum: var(--action-dark);
+  --pink: var(--marigold);
+  --rose-wash: var(--marigold-wash);
   --coral: var(--stage-1);
   --cornflower: var(--stage-2);
   --leaf: var(--stage-3);
   --mustard: var(--stage-4);
-  /*
-   * Retired: the old stage-text shades collapse under deuteranopia. Kept as
-   * aliases so existing pages stay readable; new code uses Ink.
-   */
   --coral-text: var(--ink);
   --cornflower-text: var(--ink);
   --leaf-text: var(--ink);
   --mustard-text: var(--ink);
 
+  --stitch-band: url('/img/stitch/band.svg');
+  --stitch-hem: url('/img/stitch/hem.svg');
+
   --disp: 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Inter', system-ui, sans-serif;
   --serif: 'Newsreader', Georgia, serif;
 
-  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
-  --radius-s: 6px;
-  --radius: 14px;
-  --radius-l: 26px;
-  --max: 75rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-s: 4px;
+  --radius: 8px;
+  --radius-l: 14px;
+  --max: 76rem;
   --gutter: clamp(1rem, 4vw, 3rem);
   --measure: 68ch;
-  --hdr: 4rem;
+  --hdr: 4.25rem;
 }
 
 *,
@@ -176,6 +195,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   font-feature-settings: 'cv11', 'ss03';
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -185,8 +205,14 @@ svg {
 }
 
 ::selection {
-  background: var(--pink);
+  background: var(--marigold);
   color: var(--ink);
+}
+
+html {
+  scrollbar-color: var(--muted) var(--wash);
+  accent-color: var(--action);
+  caret-color: var(--action);
 }
 
 :focus-visible {

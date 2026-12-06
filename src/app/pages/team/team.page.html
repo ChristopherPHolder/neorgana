@@ -6,10 +6,14 @@
 <section class="wrap roster" aria-label="Clinicians">
   @for (c of team; track c.name) {
     <article class="person" [attr.aria-labelledby]="'p-' + $index">
-      <!-- PLACEHOLDER: monogram frame until consented portraits are supplied. Do not hotlink the live photos. -->
       <figure class="portrait">
-        <div class="frame" aria-hidden="true">{{ c.monogram }}</div>
-        <figcaption class="placeholder-note">Portrait to come</figcaption>
+        @if (c.portrait) {
+          <!-- Portrait from the live programme site, self-hosted in public/img. -->
+          <img class="photo" [src]="c.portrait" alt="" width="640" height="800" loading="lazy" />
+        } @else {
+          <div class="frame" aria-hidden="true">{{ c.monogram }}</div>
+          <figcaption class="placeholder-note">Portrait to come</figcaption>
+        }
       </figure>
 
       <div class="who">

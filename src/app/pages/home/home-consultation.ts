@@ -68,7 +68,7 @@ import { CONTACT } from '../../content/site';
       max-width: 52ch;
       margin: 1.5rem 0 0;
       font-size: 0.9375rem;
-      color: #d9d3c8;
+      color: var(--on-field-2);
     }
     .aside a {
       color: var(--paper);
@@ -78,7 +78,7 @@ import { CONTACT } from '../../content/site';
     }
     .terms {
       margin: 0;
-      border-top: 1px solid #f2efe940;
+      border-top: 1px solid #ffffff40;
     }
     .terms div {
       display: grid;
@@ -86,14 +86,14 @@ import { CONTACT } from '../../content/site';
       gap: 1rem;
       align-items: baseline;
       padding-block: 1rem;
-      border-bottom: 1px solid #f2efe926;
+      border-bottom: 1px solid #ffffff26;
     }
     dt {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #d9d3c8;
+      color: var(--on-field-2);
     }
     dd {
       margin: 0;

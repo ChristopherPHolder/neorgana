@@ -18,6 +18,12 @@
     </div>
   }
 
+  @if (l.photo; as ph) {
+    <figure class="wrap place">
+      <img [src]="ph.src" [alt]="ph.alt" />
+    </figure>
+  }
+
   <section class="section" aria-labelledby="expect-h">
     <div class="wrap cols">
       <div>

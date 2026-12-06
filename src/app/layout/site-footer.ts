@@ -9,11 +9,12 @@ import { CONTACT, FOOTER_NAV, SITE_CLAIMS } from '../content/site';
   imports: [RouterLink],
   template: `
     <footer class="ftr">
+      <span class="seam hem" aria-hidden="true"></span>
       <div class="wrap">
         <div class="top">
           <div class="brand">
             <img
-              src="/brand/neorgana-pediatrics-logo.svg"
+              src="/brand/neorgana-pediatrics-logo-reversed.svg"
               alt="Neorgana Pediatric NeuroRegeneration"
               width="200"
               height="71"
@@ -48,9 +49,29 @@ import { CONTACT, FOOTER_NAV, SITE_CLAIMS } from '../content/site';
       display: block;
     }
     .ftr {
-      padding-block: clamp(3rem, 7vw, 5rem) 2rem;
-      border-top: 1px solid var(--line);
-      background: #ebe7df;
+      padding-bottom: 2rem;
+      background: var(--field-deep);
+      color: var(--on-field);
+    }
+    .seam {
+      margin-bottom: clamp(3rem, 7vw, 5rem);
+      border-top: 1px solid #ffffff1f;
+      opacity: 0.9;
+    }
+    .ftr :focus-visible {
+      outline-color: var(--marigold);
+    }
+    .ftr .btn-primary {
+      background: var(--marigold);
+      color: var(--ink);
+      box-shadow: none;
+    }
+    .ftr .btn-primary::after {
+      border-color: #16163a59;
+    }
+    .ftr .btn-primary:hover {
+      background: #ffd056;
+      color: var(--ink);
     }
     .top {
       display: grid;
@@ -65,14 +86,14 @@ import { CONTACT, FOOTER_NAV, SITE_CLAIMS } from '../content/site';
     .brand p {
       margin: 1rem 0 1.5rem;
       font-size: 0.875rem;
-      color: var(--ink-2);
+      color: var(--on-field-2);
     }
     h2 {
       margin: 0 0 0.75rem;
-      font: 700 0.6875rem/1.4 var(--body);
-      letter-spacing: 0.14em;
+      font: 700 0.8125rem/1.4 var(--body);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ink);
+      color: var(--marigold);
     }
     ul {
       margin: 0;
@@ -82,12 +103,12 @@ import { CONTACT, FOOTER_NAV, SITE_CLAIMS } from '../content/site';
     li a {
       display: inline-block;
       padding: 0.3rem 0;
-      color: var(--ink-2);
+      color: var(--on-field);
       font-size: 0.9375rem;
       text-decoration: none;
     }
     li a:hover {
-      color: var(--rose-deep);
+      color: var(--marigold);
       text-decoration: underline;
     }
     .base {
@@ -97,12 +118,18 @@ import { CONTACT, FOOTER_NAV, SITE_CLAIMS } from '../content/site';
       gap: 0.5rem 2rem;
       margin-top: 3rem;
       padding-top: 1.5rem;
-      border-top: 1px solid var(--line-strong);
+      border-top: 1px solid #ffffff33;
       font-size: 0.8125rem;
-      color: var(--muted-text);
+      color: var(--on-field-2);
     }
     .base p {
       margin: 0;
+    }
+    .base a {
+      color: var(--on-field);
+    }
+    .base a:hover {
+      color: var(--marigold);
     }
     @media (max-width: 64rem) {
       .top {

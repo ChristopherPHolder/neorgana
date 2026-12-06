@@ -109,7 +109,7 @@
 }
 
 .decide .prose {
-  color: #d9d3c8;
+  color: var(--on-field-2);
 }
 
 @media (min-width: 64rem) {

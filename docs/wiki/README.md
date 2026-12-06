@@ -24,6 +24,7 @@ Research, decisions and plans for the rebuild of the Neorgana® Paediatric Neuro
 | ------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | [Site plan](site-plan.md)             | Site map, which issue builds each page, shared building blocks, and conventions for page work       |
 | [Claims register](claims-register.md) | Every factual claim the site makes, its source and status, and what must happen before launch (#21) |
+| [Design system](../../DESIGN.md)      | The "counted thread" visual world: palette, type, stitch grammar and photography (#38)              |
 
 ## How to add a page
 

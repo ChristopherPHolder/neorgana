@@ -6,8 +6,8 @@ import { Tm } from './tm';
 
 /**
  * The four protocol stages, in order. Each stage keeps its number, name and
- * colour together; the colour is never the only marker (manual, "Colour").
- * The decorative shade draws the bar; the numeral takes the text shade.
+ * thread together: a cross-stitch flower in the stage colour beside an Ink
+ * numeral. The colour is never the only marker (manual, "Colour").
  */
 @Component({
   selector: 'section[appHomeStages]',
@@ -24,8 +24,8 @@ import { Tm } from './tm';
       </div>
       <ol class="stages">
         @for (s of stages; track s.n) {
-          <li [style.--c]="'var(--' + s.colour + ')'" [style.--ct]="'var(--' + s.colour + '-text)'">
-            <span class="n" aria-hidden="true">0{{ s.n }}</span>
+          <li [style.--c]="'var(--' + s.colour + ')'">
+            <span class="n" aria-hidden="true"><span class="flower"></span>{{ s.n }}</span>
             <h3 class="h3">
               <span class="visually-hidden">Stage {{ s.n }}: </span><app-tm [text]="s.name" />
             </h3>
@@ -52,19 +52,29 @@ import { Tm } from './tm';
       list-style: none;
     }
     .stages li {
-      padding-top: 1.25rem;
-      border-top: 6px solid var(--c);
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
     }
     .n {
-      display: block;
-      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
       font-family: var(--disp);
-      font-weight: 400;
+      font-weight: 800;
       font-size: clamp(2.75rem, 5vw, 3.5rem);
       line-height: 1;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
-      color: var(--ct);
+      color: var(--ink);
+    }
+    .flower {
+      width: 2.625rem;
+      height: 2.625rem;
+      background: var(--c);
+      mask: url('/img/stitch/flower.svg') center / contain no-repeat;
     }
     .h3 {
       margin-bottom: 0.6rem;
@@ -83,14 +93,7 @@ import { Tm } from './tm';
     @media (min-width: 64rem) {
       .stages {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        column-gap: 0;
-      }
-      .stages li {
-        padding-right: 1.75rem;
-      }
-      .stages li + li {
-        padding-left: 1.75rem;
-        border-left: 1px solid var(--line);
+        column-gap: 1rem;
       }
     }
   `,

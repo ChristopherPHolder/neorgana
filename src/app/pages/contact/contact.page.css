@@ -53,7 +53,7 @@ fieldset {
 }
 .topic:has(:checked) {
   border-color: var(--rose-deep);
-  background: #c2567810;
+  background: #d4105a14;
 }
 .topic input {
   width: 1.25rem;
@@ -87,11 +87,11 @@ fieldset {
   border: 1.5px solid var(--coral-text);
   border-left-width: 6px;
   border-radius: var(--radius-s);
-  background: #d9503f0d;
+  background: #d4105a0d;
   outline: none;
 }
 .summary:focus-visible {
-  box-shadow: 0 0 0 3px #ad476840;
+  box-shadow: 0 0 0 3px #b00c4c40;
 }
 .sum-h {
   margin: 0 0 0.5rem;

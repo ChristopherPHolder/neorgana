@@ -51,10 +51,23 @@ import { MoreLink } from './more-link';
       margin: 0 0 1rem;
       text-wrap: pretty;
     }
+    /* The challenge is a sewn patch: marigold cloth, a running stitch inside its edge. */
     .challenge {
+      position: relative;
       margin: 0;
-      padding: 0 0 0 clamp(1.25rem, 3vw, 2rem);
-      border-left: 3px solid var(--rose-deep);
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      border-radius: var(--radius);
+      background: var(--marigold);
+      color: var(--ink);
+      rotate: -1deg;
+    }
+    .challenge::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 2px dashed #16163a4d;
+      border-radius: 4px;
+      pointer-events: none;
     }
     .challenge p {
       margin: 0 0 0.75rem;
@@ -66,8 +79,9 @@ import { MoreLink } from './more-link';
       text-wrap: balance;
     }
     .challenge footer {
-      font-size: 0.875rem;
-      color: var(--muted-text);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
     }
     @media (min-width: 60rem) {
       .auth {
