@@ -1,0 +1,227 @@
+<app-page-header
+  title="The science"
+  lede="What makes Dezawa MuseCells® different, in plain language, with every study behind it one tap away. Where the evidence is early, we say so."
+>
+  <nav class="toc" aria-label="On this page">
+    <a routerLink="/science" fragment="different">What makes them different</a>
+    <a routerLink="/science" fragment="evidence">What the evidence shows</a>
+    <a routerLink="/science" fragment="library">Research library</a>
+  </nav>
+</app-page-header>
+
+<section class="section" id="different" aria-labelledby="different-h">
+  <div class="wrap">
+    <h2 class="h2" id="different-h">
+      What makes Dezawa MuseCells<span class="tm">®</span> different
+    </h2>
+  </div>
+  <div class="wrap split">
+    <div class="prose">
+      <p>
+        Dezawa MuseCells® are a naturally occurring type of cell. Small numbers of them live in the
+        adult human body, in places such as the bone marrow and the skin. Dr. Mari Dezawa’s team at
+        Tohoku University in Japan first described them in 2010.
+      </p>
+      <p>
+        “Muse” stands for <em>Multilineage-differentiating Stress Enduring</em>. In plain words: in
+        the laboratory, a single one of these cells can give rise to many different kinds of cell,
+        and the cells survive stress that harms other cells.
+      </p>
+      <p>
+        They are identified by a marker on their surface called SSEA-3 and separated from other
+        cells by a defined selection process developed in Dr. Dezawa’s laboratory. Nothing is added
+        to their genes. In the first study, they did not form the tumours that embryonic stem cells
+        form in the same test.
+      </p>
+
+      <h3>What the research describes</h3>
+      <p>The programme describes three ways these cells may help:</p>
+      <ul>
+        <li>
+          <strong>They travel to damaged tissue.</strong> In animal studies, cells given into a vein
+          were found in the damaged organ. Researchers call this “homing”.
+        </li>
+        <li>
+          <strong>They release signalling molecules</strong> that support the body’s own repair.
+        </li>
+        <li>
+          <strong>They may support neuroplasticity</strong>, the brain’s ability to form new
+          connections, by becoming cells that support the nervous system.
+        </li>
+      </ul>
+      <p>
+        These findings come mostly from cells in the laboratory and from animals. How far they apply
+        to one child is not known in advance. That is why the clinical team reviews every child’s
+        candidacy, and why we never promise an outcome.
+      </p>
+    </div>
+
+    <aside class="facts panel" aria-labelledby="facts-h">
+      <h3 class="h3" id="facts-h">In brief</h3>
+      <dl>
+        <div>
+          <dt>Full name</dt>
+          <dd>Multilineage-differentiating Stress Enduring cells</dd>
+        </div>
+        <div>
+          <dt>Developed by</dt>
+          <dd>Dr. Mari Dezawa’s laboratory, Tohoku University, Sendai, Japan</dd>
+        </div>
+        <div>
+          <dt>First published</dt>
+          <dd>
+            <a href="https://doi.org/10.1073/pnas.0911647107" rel="noopener">PNAS, 2010</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Identified by</dt>
+          <dd>The surface marker SSEA-3</dd>
+        </div>
+        <div>
+          <dt>Genes changed</dt>
+          <dd>None</dd>
+        </div>
+        <div>
+          <dt>IP owner</dt>
+          <dd>MuseCell Innovations® (MCI), which authorises approved partners only</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section tint" aria-labelledby="credit-h">
+  <div class="wrap split credit">
+    <h2 class="h2" id="credit-h">The science belongs to the people who made it</h2>
+    <div class="prose">
+      <p>
+        The platform was first published in <cite>PNAS</cite> in 2010 by Dr. Mari Dezawa’s team at
+        Tohoku University. Dr. Dezawa is Professor and Director of the Department of Stem Cell
+        Biology and Histology at Tohoku University School of Medicine.
+      </p>
+      <p>
+        <a href="https://musecellinnovations.com/" rel="noopener">MuseCell Innovations®</a> (MCI) is
+        the global IP owner for isolating and enriching authentic Muse cells, developed with Tohoku
+        University. MCI authorises distribution only through approved partners. Neorgana is one of
+        them. We did not invent this science; we are authorised to use it.
+      </p>
+      <p>
+        The word “Muse” on its own carries no guarantee. Some products use the name without showing
+        where their cells came from.
+        <a routerLink="/authenticity">How to check a clinic’s cells</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap">
+    <h2 class="h2" id="evidence-h">What the evidence shows, and what it does not</h2>
+    <div class="prose">
+      <p class="lede">
+        The research is published and peer-reviewed. It is also early. Here is what that means for
+        your family.
+      </p>
+      <ul class="points">
+        <li>
+          <strong>The trials in people are small.</strong> {{ trials.length }} clinical trials have
+          been published, with between {{ smallest }} and {{ largest }} people each. Small, early
+          trials are designed mainly to check safety.
+        </li>
+        <li>
+          <strong>Most had no comparison group.</strong> Only {{ controlled }} of
+          {{ trials.length }} compared the cells against a placebo. Without one, a trial cannot show
+          whether the cells caused an improvement.
+        </li>
+        <li>
+          <strong>One trial studied children.</strong> SHIELD studied newborns with
+          hypoxic-ischaemic encephalopathy (HIE) who were also receiving cooling treatment. Its
+          results cannot simply be applied to older children or to other conditions.
+        </li>
+        <li>
+          <strong>Some conditions have no trial yet.</strong> No published trial has studied
+          {{ unstudied }}.
+        </li>
+        <li>
+          <strong>The route differs.</strong> All {{ trials.length }} trials gave the cells into a
+          vein. Giving cells through the nose (intranasal) has so far been studied in animals.
+        </li>
+      </ul>
+    </div>
+
+    <div class="table-wrap">
+      <table class="trials">
+        <caption>
+          Published clinical trials of Muse cell-based products, newest first
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Condition</th>
+            <th scope="col">People</th>
+            <th scope="col">Design</th>
+            <th scope="col">Reported result</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of trials; track t.id) {
+            <tr>
+              <th scope="row" data-label="Condition">{{ t.trial.condition }}</th>
+              <td data-label="People">{{ t.trial.people }}</td>
+              <td data-label="Design">{{ t.trial.design }}</td>
+              <td data-label="Reported result">{{ t.trial.finding }}</td>
+              <td data-label="Source">
+                <a [href]="t.url" rel="noopener">{{ t.authors }} {{ t.year }}</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      The research is public, and it is worth your time before you choose any clinic, including
+      ours. Bring any of these papers to your consultation, or to your child’s own doctors.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="library" aria-labelledby="library-h">
+  <div class="wrap">
+    <h2 class="h2" id="library-h">Research library</h2>
+    <p class="lede">
+      Every entry links to the published source. Filter by kind of study, or search by condition,
+      author or word.
+    </p>
+    <app-research-library />
+  </div>
+</section>
+
+<section class="section tint" aria-labelledby="soon-h">
+  <div class="wrap">
+    <h2 class="h2" id="soon-h">Articles we are writing</h2>
+    <ul class="soon">
+      @for (a of comingSoon; track a.title) {
+        <li>
+          <span class="series">{{ a.series }}</span>
+          <span class="soon-title">{{ a.title }}</span>
+          <span class="chip">Coming soon</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="next-h">
+  <div class="wrap-narrow">
+    <h2 class="h2" id="next-h">Talk the research through with us</h2>
+    <p class="lede">
+      In the complimentary consultation, a programme consultant can go through these studies with
+      you. Candidacy and every treatment decision are made by qualified medical professionals.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+      <a class="btn btn-ghost" routerLink="/team">Meet the clinical team</a>
+    </div>
+  </div>
+</section>

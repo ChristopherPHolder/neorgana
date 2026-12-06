@@ -1,0 +1,67 @@
+<div class="tools">
+  <div class="field search">
+    <label for="lib-q">Search the library</label>
+    <input
+      id="lib-q"
+      class="input"
+      type="search"
+      autocomplete="off"
+      placeholder="For example: stroke, intranasal, Dezawa"
+      [value]="query()"
+      (input)="onSearch($event)"
+    />
+  </div>
+
+  <div class="filters" role="group" aria-label="Show by kind of study">
+    <button
+      type="button"
+      class="filter"
+      [attr.aria-pressed]="kind() === 'all'"
+      (click)="kind.set('all')"
+    >
+      All <span class="n">{{ total }}</span>
+    </button>
+    @for (k of kinds; track k.kind) {
+      <button
+        type="button"
+        class="filter"
+        [attr.aria-pressed]="kind() === k.kind"
+        (click)="kind.set(k.kind)"
+      >
+        {{ k.plural }} <span class="n">{{ counts().get(k.kind) ?? 0 }}</span>
+      </button>
+    }
+  </div>
+</div>
+
+<p class="status" role="status">Showing {{ results().length }} of {{ total }}, newest first.</p>
+<p class="reviewed">
+  Last reviewed {{ reviewed }}: every entry and link checked against its source.
+</p>
+
+@if (results().length) {
+  <ol class="list">
+    @for (p of results(); track p.id) {
+      <li class="item">
+        <p class="meta">
+          <span class="kind" [attr.data-kind]="p.kind">{{ label(p.kind) }}</span>
+          <span>{{ p.year ?? 'Undated' }}</span>
+          <span>{{ p.topic }}</span>
+        </p>
+        <h3 class="title">
+          <a [href]="p.url" rel="noopener">{{ p.title }}</a>
+        </h3>
+        <p class="cite">{{ p.authors }} · {{ p.source }}</p>
+        <p class="sum">{{ p.summary }}</p>
+      </li>
+    }
+  </ol>
+} @else {
+  <div class="empty">
+    <p>
+      Nothing in the library matches “{{ query() }}”. Try a shorter word, or show every kind of
+      study.
+    </p>
+    <button type="button" class="btn btn-ghost" (click)="reset()">Show everything</button>
+  </div>
+}

@@ -1,0 +1,172 @@
+:host {
+  display: block;
+}
+
+.tools {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.search {
+  max-width: 28rem;
+  margin: 0;
+}
+
+.az ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.az a,
+.az span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-s);
+  font: 600 1rem/1 var(--disp);
+}
+
+.az a {
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.az a:hover {
+  border-color: var(--ink);
+  color: var(--rose-deep);
+}
+
+.az span {
+  color: #23201d4d;
+}
+
+.status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.body {
+  padding-block: 1rem clamp(3.5rem, 9vw, 7rem);
+}
+
+.group {
+  display: grid;
+  gap: 0 2rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.letter {
+  margin: 0;
+  font: 600 clamp(2rem, 4vw, 3rem) / 1 var(--disp);
+  letter-spacing: -0.03em;
+  color: var(--rose-deep);
+}
+
+.entry {
+  max-width: var(--measure);
+  padding-block: 1.25rem;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--line);
+}
+
+.entry:target .term {
+  color: var(--rose-deep);
+}
+
+.term {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+}
+
+.aka {
+  font: 400 0.9375rem/1.4 var(--body);
+  letter-spacing: 0;
+  color: var(--muted-text);
+}
+
+.entry p {
+  margin: 0 0 0.6rem;
+  text-wrap: pretty;
+}
+
+.entry .links {
+  margin-bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  font-size: 0.9375rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.see {
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.more {
+  font-weight: 600;
+}
+
+.more::after {
+  content: '→';
+  margin-left: 0.35em;
+}
+
+.empty {
+  padding-block: 2rem;
+}
+
+.empty p {
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 64rem) {
+  /* Search and A–Z stay in reach on wide screens; on a phone they would hide the page. */
+  .tools {
+    position: sticky;
+    top: var(--hdr);
+    z-index: 2;
+    grid-template-columns: minmax(16rem, 24rem) 1fr;
+    align-items: end;
+    column-gap: 2.5rem;
+  }
+
+  .status {
+    grid-column: 1 / -1;
+  }
+
+  .group {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .letter {
+    padding-top: 1.1rem;
+  }
+
+  .letter,
+  .entry {
+    scroll-margin-top: 15rem;
+  }
+}

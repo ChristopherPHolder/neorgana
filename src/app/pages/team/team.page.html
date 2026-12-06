@@ -1,0 +1,97 @@
+<app-page-header
+  title="The clinical team"
+  lede="The doctors who assess, prepare and care for your child, with what each of them does and the training behind it."
+/>
+
+<section class="wrap roster" aria-label="Clinicians">
+  @for (c of team; track c.name) {
+    <article class="person" [attr.aria-labelledby]="'p-' + $index">
+      <!-- PLACEHOLDER: monogram frame until consented portraits are supplied. Do not hotlink the live photos. -->
+      <figure class="portrait">
+        <div class="frame" aria-hidden="true">{{ c.monogram }}</div>
+        <figcaption class="placeholder-note">Portrait to come</figcaption>
+      </figure>
+
+      <div class="who">
+        <h2 class="h2 name" [id]="'p-' + $index">{{ c.name }}</h2>
+        <p class="role">{{ c.role }}</p>
+        @if (c.pending) {
+          <p class="placeholder-note">
+            Name and title as on the paediatric site, pending confirmation ({{ c.pending }})
+          </p>
+        }
+      </div>
+
+      <dl class="detail">
+        <div>
+          <dt>Focus</dt>
+          <dd>{{ c.focus }}</dd>
+        </div>
+        @if (c.credentials?.length) {
+          <div>
+            <dt>Training and credentials</dt>
+            <dd>
+              <ul>
+                @for (cr of c.credentials; track cr) {
+                  <li>{{ cr }}</li>
+                }
+              </ul>
+            </dd>
+          </div>
+        }
+        @for (claim of c.claims; track claim) {
+          <div>
+            <dt>Experience</dt>
+            <dd>
+              {{ claim }}
+              <span class="placeholder-note">Site claim, not yet verified</span>
+            </dd>
+          </div>
+        }
+      </dl>
+    </article>
+  }
+</section>
+
+<section class="section tint" aria-labelledby="model-h">
+  <div class="wrap model">
+    <h2 class="h2" id="model-h">Why emergency medicine and anaesthesiology are on the team</h2>
+    <div class="prose">
+      <p>
+        A child with a complex neurological condition can have medical needs beyond the condition
+        itself. So this is not only a regenerative-medicine team. It includes an emergency physician
+        trained in advanced cardiopulmonary resuscitation, and a specialist in anaesthesiology, the
+        medicine of keeping a patient safe and comfortable during a procedure.
+      </p>
+      <p>
+        Every participating clinic keeps emergency readiness in place, and the handling of the cells
+        follows local rules.
+        @if (hospital) {
+          For medically complex cases, {{ hospital.name }} is a hospital campus with hospital-level
+          oversight.
+        }
+      </p>
+      <p>
+        Candidacy and all treatment decisions are made by qualified medical professionals. The route
+        of administration, intranasal, intravenous or both, is a clinical decision made for each
+        child.
+      </p>
+      <p><a routerLink="/safety">Read how safety and oversight work</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="first-h">
+  <div class="wrap-narrow">
+    <h2 class="h2" id="first-h">Who you speak to first</h2>
+    <p class="lede">
+      Your first conversation is a complimentary one-hour consultation with a Neorgana programme
+      consultant, by video or telephone. If you share your child’s records, only the clinical team
+      reviews them.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+      <a class="btn btn-ghost" routerLink="/protocol">See the four stages</a>
+    </div>
+  </div>
+</section>
