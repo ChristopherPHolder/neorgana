@@ -28,6 +28,31 @@ The first plan for the rebuild's public site, written on 2026-12-06 from [PRODUC
 └── /brand                 Brand design manual (outside the site frame)
 ```
 
+### Added from research (issue #20)
+
+```
+/questions-to-ask          A checklist for any clinic, including ours (ISSCR 2024 patient guide)
+/for-your-childs-doctor    Handover for the child's home clinicians
+/costs                     How cost is set and what is included; no figures (D26)
+/accessibility             Accessibility statement
+/stories-policy            How stories and photos are consented, used and withdrawn
+```
+
+## Build status
+
+| Work                                             | Issue | State             |
+| ------------------------------------------------ | ----- | ----------------- |
+| Foundation                                       | #5    | Merged (#6)       |
+| Home                                             | #7    | Merged (#14)      |
+| Protocol, Safety, Chain of custody, Authenticity | #8    | Merged (#17)      |
+| Science, Team, Glossary                          | #9    | In progress       |
+| Locations, Plan your visit, Dubai                | #10   | Merged (#15, #18) |
+| Consultation, Contact, Share your story          | #11   | In progress       |
+| Stories, FAQ, legal, Not found                   | #12   | Merged (#19)      |
+| Pages from research                              | #20   | Planned           |
+| Compliance copy pass and claims register         | #21   | Planned           |
+| Localisation (es-MX, Arabic-ready)               | #23   | Planned           |
+
 ## Building blocks
 
 - **Tokens:** `src/styles.css` (`:root`), taken from the brand manual. Text-grade shades are proposals (open decision D4).

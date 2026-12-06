@@ -10,7 +10,13 @@ Research, decisions and plans for the rebuild of the Neorgana® Paediatric Neuro
 | [Audience, colour and brand](research/audience-and-brand.md)                    | What appeals to and works for parents of children with neurological conditions; the recommended theme     | #3    |
 | [Journey, features and compliance](research/journey-features-and-compliance.md) | The family's journey, the pages and features it implies, and the advertising and privacy rules that apply | #4    |
 
-A link may be dead for a short while until its research PR merges.
+### Headlines
+
+- **Authorisation is not a differentiator on its own.** MCI also authorises a Dubai clinic, and its directory lists Neorgana in Franklin, Tennessee (decision D21). The protocol designed for children, the per-child chain of custody and the oversight have to carry the case.
+- **No outcome claims at all.** The UK ASA upheld complaints in 2026 where parent testimonials sat beside a "not a cure" disclaimer, so a disclaimer is required but not enough. Stories describe the experience of care, never clinical change.
+- **SHIELD is a safety study:** nine newborns, one intravenous dose, no control group. It says nothing about older children, cerebral palsy, autism or the intranasal route.
+- **Gaps families notice:** no costs explanation, no Spanish or Arabic, and no checklist of questions to ask a clinic. Each one is now a build issue (#20, #23).
+- **Legal review needed before publishing:** COFEPRIS advertising permit, the Spanish-language requirement and written consent for health data (decisions D23–D25).
 
 ## Plans
 
