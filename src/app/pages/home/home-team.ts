@@ -1,0 +1,88 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TEAM } from '../../content/site';
+import { MoreLink } from './more-link';
+
+/** Team preview: named clinicians and their roles. No portraits exist yet, so none are drawn. */
+@Component({
+  selector: 'section[appHomeTeam]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, MoreLink],
+  template: `
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="home-team">The Clinical Team</h2>
+        <p class="lede">
+          Named clinicians, each with their own training and licence. You will know who is
+          responsible for your child at every stage.
+        </p>
+      </div>
+      <ul class="people">
+        @for (p of team; track p.name) {
+          <li>
+            <h3 class="h3">{{ p.name }}</h3>
+            <p class="role">{{ p.role }}</p>
+            <p class="focus">{{ p.focus }}</p>
+          </li>
+        }
+      </ul>
+      <div class="foot">
+        <a appMore routerLink="/team">Meet the clinical team</a>
+        <!-- No clinician portraits are in the repo yet (manual, "Imagery"). -->
+        <span class="placeholder-note">Portraits to come</span>
+      </div>
+    </div>
+  `,
+  styles: `
+    :host {
+      display: block;
+    }
+    .head {
+      max-width: 44rem;
+      margin-bottom: clamp(2rem, 5vw, 3rem);
+    }
+    .people {
+      display: grid;
+      gap: 0;
+      margin: 0 0 1.5rem;
+      padding: 0;
+      list-style: none;
+    }
+    .people li {
+      padding-block: 1.5rem;
+      border-top: 1px solid var(--line-strong);
+    }
+    .h3 {
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    }
+    .role {
+      margin: 0 0 0.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .focus {
+      margin: 0;
+      color: var(--ink-2);
+    }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1.5rem;
+    }
+    @media (min-width: 60rem) {
+      .people {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: clamp(1.5rem, 3vw, 3rem);
+      }
+      .people li {
+        padding-top: 1.75rem;
+        border-top-width: 2px;
+        border-top-color: var(--ink);
+      }
+    }
+  `,
+})
+export class HomeTeam {
+  protected readonly team = TEAM;
+}
