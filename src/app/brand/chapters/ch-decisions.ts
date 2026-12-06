@@ -175,6 +175,73 @@ const AREAS: readonly Area[] = [
       },
     ],
   },
+  {
+    name: 'Regulatory and legal',
+    owner: 'Founder, with counsel in México, the UAE and the EU',
+    decisions: [
+      {
+        title: 'MCI directory listing',
+        question:
+          'MuseCell Innovations’ public directory lists Neorgana in Franklin, Tennessee, not Mérida or Cancún. A family checking it today would be confused. Who asks MCI to correct it, and to what?',
+        fallback:
+          'The site sends families to MCI’s own verification page and says where Neorgana treats; it never relies on the certificate PDF alone.',
+        raised: ['brand', 'voice'],
+      },
+      {
+        title: 'Authorisation is not exclusive',
+        question:
+          'MCI also lists Dynasty Clinic in Dubai, which markets Muse cells for cerebral palsy and HIE. How does Neorgana describe its authorisation there?',
+        fallback:
+          'Never imply exclusivity. Lead with the paediatric protocol, the per-child chain of custody and the oversight.',
+        raised: ['brand'],
+      },
+      {
+        title: 'COFEPRIS advertising permit',
+        question:
+          'Mexican rules need a COFEPRIS permit for clinic advertising and refuse claims of unproven efficacy. Does the site need a permit, and which copy must change?',
+        fallback:
+          'The rebuild stays a noindex mock; nothing is published as advertising before counsel reviews it.',
+        raised: ['voice', 'web'],
+      },
+      {
+        title: 'Spanish-language copy',
+        question:
+          'Article 7 of the Mexican advertising rules requires Spanish. Which pages ship in Spanish first, and who reviews medical and legal wording?',
+        fallback: 'English only in the mock; localisation is planned in issue #23.',
+        raised: ['voice', 'web'],
+      },
+      {
+        title: 'Written consent for health data',
+        question:
+          'Mexico’s 2025 data law needs written consent for health data, by signature or an authentication mechanism, so a ticked box is probably not enough. What does the booking provider support?',
+        fallback:
+          'Forms send nothing yet. The consent box is shown as interim and designed with the provider.',
+        raised: ['web'],
+      },
+      {
+        title: 'Costs',
+        question:
+          'Most competitors publish prices or ranges; Neorgana publishes nothing. Publish ranges, or explain how cost is set and give a written quote before any commitment?',
+        fallback: 'A costs page explains what drives cost and what is included, with no figures.',
+        raised: ['web', 'voice'],
+      },
+      {
+        title: 'WhatsApp as a channel',
+        question:
+          'Families and partner clinics use WhatsApp. Is it offered, and if so how is health information kept out of it?',
+        fallback: 'Not offered; email, telephone and the booking form only.',
+        raised: ['web'],
+      },
+      {
+        title: '“Higher Standard” taglines',
+        question:
+          'Dubai rules ban superlatives and comparisons such as “the only”, “safest”, “unique” and “pioneer”, and the ASA weighs overall impression. Do the taglines need evidence or new wording?',
+        fallback:
+          'Kept on the English site and flagged for counsel; no other superlatives are added.',
+        raised: ['brand', 'voice'],
+      },
+    ],
+  },
 ];
 
 /** Chapter 12 of the brand design manual: the decision log. */
