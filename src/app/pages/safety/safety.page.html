@@ -1,0 +1,188 @@
+<app-page-header
+  title="Safety & Oversight"
+  lede="Designed for families seeking a higher standard of oversight. Safety here means more than the cells: it is the people with your child, the readiness of every clinic and the rules each one follows."
+>
+  <div class="actions">
+    <a class="btn btn-ghost" routerLink="." fragment="measures">The six measures</a>
+    <a class="btn btn-ghost" routerLink="/chain-of-custody">Chain of custody</a>
+  </div>
+</app-page-header>
+
+<section class="section measures" id="measures" aria-labelledby="measures-h">
+  <div class="wrap">
+    <h2 class="h2" id="measures-h">Oversight Beyond the Cells</h2>
+    <p class="lede">
+      The cells are one part of a safe treatment. These six measures sit around them, at every stage
+      and at every participating clinic.
+    </p>
+
+    <ol class="list">
+      <li>
+        <span class="num" aria-hidden="true">01</span>
+        <h3 class="h3">Paediatric-focused clinical oversight</h3>
+        <div class="txt">
+          <p>
+            The protocol is designed around the needs of children, with age-adapted preparation,
+            observation and therapy support at every stage.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">02</span>
+        <h3 class="h3">Emergency readiness at every clinic</h3>
+        <div class="txt">
+          <p>
+            Participating clinics maintain response protocols, emergency pathways and continuous
+            patient monitoring throughout every stage of treatment.
+          </p>
+          <p class="who">
+            <bm-icon name="oversight" [size]="20" />
+            <span
+              >{{ emergency.name }}: {{ emergency.focus }}
+              @for (c of emergency.credentials ?? []; track c) {
+                {{ c }}.
+              }
+            </span>
+          </p>
+          @if (hospital) {
+            <p class="who">
+              <bm-icon name="location" [size]="20" />
+              <span
+                ><a [routerLink]="['/locations', hospital.slug]">{{ hospital.name }}</a>:
+                {{ hospital.summary }}</span
+              >
+            </p>
+          }
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">03</span>
+        <h3 class="h3">Anaesthesiology on the clinical team</h3>
+        <div class="txt">
+          <p>
+            An anaesthesiologist is part of the clinical team, alongside emergency medicine and
+            regenerative medicine.
+          </p>
+          <p class="who">
+            <bm-icon name="oversight" [size]="20" />
+            <span
+              >{{ anaesthesia.name }}, {{ anaesthesia.role }}.
+              {{ anaesthesia.credentials?.at(-1) }}.</span
+            >
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">04</span>
+        <h3 class="h3">Biologic handling under local rules</h3>
+        <div class="txt">
+          <p>
+            Cell biologics are handled according to applicable local rules, clinic requirements and
+            medical governance standards at each participating location.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">05</span>
+        <h3 class="h3">The clinic confirms before any administration</h3>
+        <div class="txt">
+          <p>
+            Before anything is given, the clinic confirms the cells are matched to your child. It is
+            step four of the chain of custody, and administration does not go ahead without it.
+          </p>
+          <p><a class="more" routerLink="/chain-of-custody">See all five custody steps</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">06</span>
+        <h3 class="h3">A medical director responsible for the protocol</h3>
+        <div class="txt">
+          <p>The programme is led by {{ director.name }}, {{ director.role }}.</p>
+          <p class="who">
+            <bm-icon name="oversight" [size]="20" />
+            <span>Clinical focus: {{ director.focus }}</span>
+          </p>
+          <p>
+            The live site states more than a decade of clinical experience in paediatric
+            neuroregeneration, treating children every week.
+          </p>
+          <!-- PLACEHOLDER: site claim (PRODUCT.md), not independently verified. -->
+          <p class="placeholder-note">Site claim, not yet independently verified.</p>
+        </div>
+      </li>
+    </ol>
+
+    <aside class="notfor" aria-labelledby="notfor-h">
+      <h3 class="h3" id="notfor-h">When this programme is not right for a child</h3>
+      <!-- PLACEHOLDER: contraindications and adverse-event reporting, to be written by the clinical team. -->
+      <p class="placeholder-note">Placeholder: to be written by the clinical team.</p>
+      <p>
+        This space is for the conditions under which the programme is not suitable, and for how the
+        team records and reports any adverse event. Until it is written, ask about both in your
+        consultation.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<section class="section ink" aria-labelledby="decide-h">
+  <div class="wrap decide">
+    <h2 class="display" id="decide-h">
+      Candidacy and treatment decisions are made by qualified medical professionals.
+    </h2>
+    <div class="prose">
+      <p>
+        A clinical review is required for candidacy. Nothing is promised in advance, and no route or
+        therapy is chosen until the team has assessed your child.
+      </p>
+      <p>
+        This programme is not a cure, and individual results vary. Participating clinics are
+        responsible for complying with applicable local medical, regulatory, biologic-handling and
+        patient safety requirements.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="team-h">
+  <div class="wrap">
+    <h2 class="h2" id="team-h">The Clinical Team</h2>
+    <ul class="team">
+      @for (c of team; track c.name) {
+        <li>
+          <p class="t-name">{{ c.name }}</p>
+          <p class="t-role">{{ c.role }}</p>
+        </li>
+      }
+    </ul>
+    <p><a class="more" routerLink="/team">Meet the clinical team</a></p>
+  </div>
+</section>
+
+<section class="section tint" aria-labelledby="check-h">
+  <div class="wrap">
+    <h2 class="h2" id="check-h">Check It for Yourself</h2>
+    <p class="lede">
+      Safety starts with the cell your child receives. These two pages show how to check it.
+    </p>
+    <ul class="next">
+      <li>
+        <a routerLink="/chain-of-custody">
+          <bm-icon name="receipt" [size]="32" />
+          <span class="nx-t">Chain of custody</span>
+          <span class="nx-d">Five documented steps, from the laboratory to your child.</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/authenticity">
+          <bm-icon name="lab" [size]="32" />
+          <span class="nx-t">Authenticity</span>
+          <span class="nx-d">Why the cell matters, and the questions to ask any clinic.</span>
+        </a>
+      </li>
+    </ul>
+    <div class="actions book">
+      <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+    </div>
+  </div>
+</section>

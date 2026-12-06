@@ -1,0 +1,166 @@
+<app-page-header
+  title="The Neorgana Paediatric Protocol"
+  lede="Four stages, designed for children from the ground up, not adapted from an adult protocol. Each stage below says what happens, who is involved and what your family does."
+>
+  <div class="actions">
+    <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+    <a class="btn btn-ghost" routerLink="/safety">Safety &amp; oversight</a>
+  </div>
+</app-page-header>
+
+<nav class="wrap" aria-label="The four stages">
+  <ol class="index">
+    @for (s of stages; track s.n) {
+      <li [class]="s.colour">
+        <a routerLink="." [fragment]="'stage-' + s.n">
+          <span class="n" aria-hidden="true">0{{ s.n }}</span>
+          <span class="nm"><span class="visually-hidden">Stage {{ s.n }}: </span>{{ s.name }}</span>
+        </a>
+      </li>
+    }
+  </ol>
+</nav>
+
+<div class="wrap stages">
+  <!-- PLACEHOLDER: stage detail drafted from the live site; awaiting clinical review. -->
+  <p class="placeholder-note">
+    Placeholder: the detail for each stage is drafted from the live site and has not yet been
+    reviewed by the clinical team.
+  </p>
+
+  @for (s of stages; track s.n) {
+    @let d = detail(s);
+    <section
+      class="stage"
+      [class]="s.colour"
+      [id]="'stage-' + s.n"
+      [attr.aria-labelledby]="'stage-h-' + s.n"
+    >
+      <h2 class="h2 stage-h" [id]="'stage-h-' + s.n">
+        <span class="n" aria-hidden="true">0{{ s.n }}</span>
+        <span><span class="visually-hidden">Stage {{ s.n }}: </span>{{ s.name }}</span>
+      </h2>
+      <div class="stage-body">
+        <p class="sum">
+          <bm-icon [name]="d.icon" [size]="28" />
+          <span>{{ s.summary }}</span>
+        </p>
+        <dl class="facts">
+          <div>
+            <dt>What happens</dt>
+            <dd>{{ d.happens }}</dd>
+          </div>
+          <div>
+            <dt>Who is involved</dt>
+            <dd>{{ d.who }}</dd>
+          </div>
+          <div>
+            <dt>What your family does</dt>
+            <dd>{{ d.family }}</dd>
+          </div>
+        </dl>
+        @if (s.n === 2) {
+          <p class="see"><a routerLink="." fragment="therapies">The integration therapies</a></p>
+        } @else if (s.n === 4) {
+          <p class="see"><a routerLink="." fragment="routes">The two administration routes</a></p>
+        }
+      </div>
+    </section>
+  }
+</div>
+
+<section class="section tint" id="therapies" aria-labelledby="therapies-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="therapies-h">Why Cellular Integration Therapies Are Included</h2>
+      <p class="lede">Regeneration is more than cell administration.</p>
+      <p class="prose">
+        Supportive therapies help prepare the nervous system, reinforce neurological communication
+        and create a more organised environment for integration. They support your child before,
+        during and after administration.
+      </p>
+    </div>
+    <div>
+      <ul class="therapies">
+        @for (t of therapies; track t) {
+          <li>{{ t }}</li>
+        }
+      </ul>
+      <p class="note">
+        <bm-icon name="info" [size]="22" />
+        <span
+          >Every child is re-evaluated on arrival to decide which integration therapies they qualify
+          for. Not every child receives all five.</span
+        >
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="routes" aria-labelledby="routes-h">
+  <div class="wrap">
+    <h2 class="h2" id="routes-h">Intranasal, Intravenous or Both</h2>
+    <p class="lede">
+      The administration route is a clinical decision made for each child, from their profile and
+      treatment plan. No route is recommended in advance.
+    </p>
+    <ul class="routes">
+      <li>
+        <bm-icon name="intranasal" [size]="40" />
+        <h3 class="h3">Intranasal route</h3>
+        <p>Through the nose.</p>
+      </li>
+      <li>
+        <bm-icon name="intravenous" [size]="40" />
+        <h3 class="h3">Intravenous route</h3>
+        <p>Into a vein.</p>
+      </li>
+      <li>
+        <span class="both" aria-hidden="true">+</span>
+        <h3 class="h3">Both routes</h3>
+        <p>
+          Some children receive both. The team explains the choice made for your child, and why.
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section ink" aria-labelledby="children-h">
+  <div class="wrap split">
+    <h2 class="display" id="children-h">
+      Designed for children from the ground up, not adapted from an adult protocol.
+    </h2>
+    <div class="prose">
+      <p>
+        The protocol was built around one cell type, Dezawa MuseCells®, and around the needs of
+        children: age-adapted preparation, observation and therapy support at every stage.
+      </p>
+      <p>
+        It is led by {{ director.name }}, {{ director.role }}, with emergency medicine and
+        anaesthesiology on the clinical team.
+      </p>
+      <p><a routerLink="/team">Meet the clinical team</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="book-h">
+  <div class="wrap book">
+    <div>
+      <h2 class="h2" id="book-h">Book a Complimentary Consultation</h2>
+      <p class="lede">
+        A one-hour video or telephone call with a Neorgana programme consultant. It includes a
+        candidacy review, and there is no obligation.
+      </p>
+      <p class="small">
+        Candidacy and treatment decisions are made by qualified medical professionals. A clinical
+        review is required for candidacy. This programme is not a cure, and individual results vary.
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+      <a class="btn btn-ghost" routerLink="/chain-of-custody">How the cells are tracked</a>
+    </div>
+  </div>
+</section>
