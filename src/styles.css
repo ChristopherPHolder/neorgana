@@ -204,3 +204,16 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+/* Printing (checklists, the clinician handover): the page only, no site frame. */
+@media print {
+  app-site-header,
+  app-site-footer,
+  .skip {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+}
