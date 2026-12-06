@@ -29,11 +29,11 @@ const STATUS_LABEL: Record<Location['status'], string> = {
             @if (l.photo; as ph) {
               <img class="photo" [src]="ph.src" [alt]="ph.alt" loading="lazy" />
             }
-            <span class="status">{{ label[l.status] }} · {{ l.country }}</span>
             <h3 class="h2">
               <a [routerLink]="['/locations', l.slug]">{{ l.name }}</a>
             </h3>
             <p>{{ l.summary }}</p>
+            <span class="status">{{ label[l.status] }} · {{ l.country }}</span>
           </li>
         }
       </ul>
@@ -58,7 +58,7 @@ const STATUS_LABEL: Record<Location['status'], string> = {
     }
     .head {
       max-width: 44rem;
-      margin-bottom: clamp(2rem, 5vw, 3rem);
+      margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
     }
     ul {
       margin: 0;
@@ -68,12 +68,11 @@ const STATUS_LABEL: Record<Location['status'], string> = {
     .active {
       display: grid;
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
     }
     .active li {
       padding: 0 0 clamp(1.5rem, 3vw, 2rem);
       overflow: clip;
-      border: 1px solid var(--line);
       border-radius: var(--radius-l);
       background: var(--card);
     }
@@ -85,21 +84,25 @@ const STATUS_LABEL: Record<Location['status'], string> = {
       width: 100%;
       height: auto;
       aspect-ratio: 16 / 9;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
       object-fit: cover;
     }
     .active .h2 {
-      margin: 0.25rem 0 0.5rem;
+      margin: 0 0 0.25rem;
+    }
+    .active .status {
+      display: block;
+      margin-top: 1rem;
     }
     .active a {
       display: inline-block;
       min-height: 44px;
       color: var(--ink);
-      text-decoration-color: var(--line-strong);
+      text-decoration: none;
     }
     .active a:hover {
-      color: var(--rose-deep);
-      text-decoration-color: currentColor;
+      color: var(--action-deep);
+      text-decoration: underline;
     }
     .active p {
       max-width: 40ch;
@@ -108,38 +111,41 @@ const STATUS_LABEL: Record<Location['status'], string> = {
     }
     .status {
       font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       color: var(--muted-text);
     }
     .others {
       margin-bottom: 1.5rem;
-      border-top: 1px solid var(--line-strong);
+      border-top: 1px solid var(--line);
     }
     .others li {
       display: grid;
       gap: 0.2rem;
-      padding-block: 1rem;
+      padding-block: 1.1rem;
       border-bottom: 1px solid var(--line);
     }
     .name {
       font-family: var(--disp);
-      font-weight: 600;
+      font-weight: 500;
       font-size: 1.125rem;
+      letter-spacing: -0.012em;
     }
     .summary {
       color: var(--ink-2);
     }
+    .others .placeholder-note {
+      justify-self: start;
+    }
     @media (min-width: 48rem) {
       .active {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
       }
       .others li {
         grid-template-columns: 13rem 12rem minmax(0, 1fr);
         gap: 1.5rem;
         align-items: baseline;
+      }
+      .others .placeholder-note {
+        grid-column: 3;
       }
     }
   `,

@@ -46,8 +46,18 @@ import { MoreLink } from './more-link';
       display: block;
     }
     .head {
-      max-width: 44rem;
-      margin-bottom: clamp(2rem, 5vw, 3rem);
+      display: grid;
+      gap: 0 3rem;
+      margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    }
+    .head .lede {
+      margin-bottom: 0;
+    }
+    @media (min-width: 60rem) {
+      .head {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: end;
+      }
     }
     .people {
       display: grid;
@@ -64,22 +74,23 @@ import { MoreLink } from './more-link';
       width: 100%;
       height: auto;
       aspect-ratio: 4 / 5;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
       object-fit: cover;
       object-position: 50% 20%;
       border-radius: var(--radius-l);
       background: var(--wash);
     }
     .h3 {
-      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
     }
     .role {
       margin: 0 0 0.35rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--ink);
     }
     .focus {
       margin: 0;
+      font-size: 0.9375rem;
       color: var(--ink-2);
     }
     .foot {
@@ -99,12 +110,13 @@ import { MoreLink } from './more-link';
       .portrait {
         grid-row: span 3;
         margin: 0;
+        border-radius: var(--radius);
       }
     }
     @media (min-width: 60rem) {
       .people {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: clamp(1.5rem, 3vw, 3rem);
+        column-gap: clamp(1.25rem, 2.4vw, 2rem);
       }
       .people li {
         padding-top: 0;

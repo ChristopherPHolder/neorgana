@@ -43,7 +43,7 @@
   min-height: 44px;
   padding: 0.4rem 1rem;
   border: 1px solid var(--line-strong);
-  border-radius: 100px;
+  border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--ink);
@@ -94,7 +94,7 @@
 }
 
 .toc-list a:hover {
-  color: var(--rose-deep);
+  color: var(--action-deep);
   text-decoration: underline;
 }
 
@@ -142,7 +142,7 @@
 .doc h2 .n {
   flex: none;
   font-variant-numeric: tabular-nums;
-  color: var(--rose-deep);
+  color: var(--action-deep);
 }
 
 .doc section.callout {

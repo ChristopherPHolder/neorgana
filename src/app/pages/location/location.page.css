@@ -16,18 +16,18 @@
 }
 
 .s-active {
-  background: #0e8a5f21;
-  color: var(--leaf-text);
+  background: var(--ok-wash);
+  color: var(--ink);
 }
 
 .s-coming {
-  background: #ffbf1f33;
-  color: var(--mustard-text);
+  background: var(--pending-wash);
+  color: var(--ink);
 }
 
 .s-partner {
-  background: #2f4fd821;
-  color: var(--cornflower-text);
+  background: var(--action-wash);
+  color: var(--ink-2);
 }
 
 .decision {
@@ -71,7 +71,7 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--rose-deep);
+  background: var(--action-deep);
 }
 
 .facts dl {

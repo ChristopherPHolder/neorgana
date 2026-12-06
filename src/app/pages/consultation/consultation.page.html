@@ -236,6 +236,7 @@
                 <label for="bk-language"
                   >Language for the consultation <span class="req">Required</span></label
                 >
+                <p class="help" id="bk-language-help">For example English, Spanish or Arabic.</p>
                 <input
                   id="bk-language"
                   class="input"
@@ -245,7 +246,6 @@
                   [attr.aria-invalid]="err('bk-language') ? true : null"
                   [attr.aria-describedby]="describedBy('bk-language', true)"
                 />
-                <p class="help" id="bk-language-help">For example English, Spanish or Arabic.</p>
                 @if (err('bk-language'); as e) {
                   <p class="error" id="bk-language-err">{{ e }}</p>
                 }

@@ -49,39 +49,29 @@ import { MoreLink } from './more-link';
     }
     .body p {
       margin: 0 0 1rem;
+      color: var(--ink-2);
       text-wrap: pretty;
     }
-    /* The challenge is a sewn patch: marigold cloth, a running stitch inside its edge. */
+    /* The challenge: the one statement on the page set on the logo's rose. */
     .challenge {
-      position: relative;
       margin: 0;
-      padding: clamp(1.75rem, 4vw, 2.75rem);
-      border-radius: var(--radius);
-      background: var(--marigold);
+      padding: clamp(1.75rem, 4vw, 3rem);
+      border-radius: var(--radius-l);
+      background: var(--rose-wash);
       color: var(--ink);
-      rotate: -1deg;
-    }
-    .challenge::after {
-      content: '';
-      position: absolute;
-      inset: 8px;
-      border: 2px dashed #16163a4d;
-      border-radius: 4px;
-      pointer-events: none;
     }
     .challenge p {
-      margin: 0 0 0.75rem;
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(1.5rem, 3vw, 2.125rem);
-      line-height: 1.25;
+      margin: 0 0 1.25rem;
+      font-family: var(--disp);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 2.9vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
       text-wrap: balance;
     }
     .challenge footer {
       font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--ink);
+      color: var(--ink-2);
     }
     @media (min-width: 60rem) {
       .auth {

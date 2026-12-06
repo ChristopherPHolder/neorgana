@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00.000Z",
+  "title": "Design System: Neorgana Paediatric NeuroRegeneration",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(87% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#f3f6fa",
+        "tonalRamp": [
+          "oklch(15% 0.003 255)",
+          "oklch(27% 0.004 255)",
+          "oklch(39% 0.006 255)",
+          "oklch(51% 0.006 255)",
+          "oklch(63% 0.006 255)",
+          "oklch(75% 0.005 255)",
+          "oklch(87% 0.004 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14181d",
+        "tonalRamp": [
+          "oklch(15% 0.005 254)",
+          "oklch(27% 0.008 254)",
+          "oklch(39% 0.011 254)",
+          "oklch(51% 0.012 254)",
+          "oklch(63% 0.011 254)",
+          "oklch(75% 0.010 254)",
+          "oklch(87% 0.007 254)",
+          "oklch(95% 0.005 254)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#434b56",
+        "tonalRamp": [
+          "oklch(15% 0.009 256)",
+          "oklch(27% 0.015 256)",
+          "oklch(39% 0.019 256)",
+          "oklch(51% 0.021 256)",
+          "oklch(63% 0.021 256)",
+          "oklch(75% 0.018 256)",
+          "oklch(87% 0.013 256)",
+          "oklch(95% 0.009 256)"
+        ]
+      },
+      "muted-text": {
+        "role": "neutral",
+        "displayName": "Muted Text",
+        "canonical": "#5d6672",
+        "tonalRamp": [
+          "oklch(15% 0.009 256)",
+          "oklch(27% 0.016 256)",
+          "oklch(39% 0.020 256)",
+          "oklch(51% 0.022 256)",
+          "oklch(63% 0.022 256)",
+          "oklch(75% 0.019 256)",
+          "oklch(87% 0.014 256)",
+          "oklch(95% 0.009 256)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#8791a0",
+        "tonalRamp": [
+          "oklch(15% 0.010 258)",
+          "oklch(27% 0.018 258)",
+          "oklch(39% 0.023 258)",
+          "oklch(51% 0.025 258)",
+          "oklch(63% 0.025 258)",
+          "oklch(75% 0.021 258)",
+          "oklch(87% 0.016 258)",
+          "oklch(95% 0.010 258)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#14181d1a",
+        "tonalRamp": [
+          "oklch(15% 0.005 254)",
+          "oklch(27% 0.008 254)",
+          "oklch(39% 0.011 254)",
+          "oklch(51% 0.012 254)",
+          "oklch(63% 0.011 254)",
+          "oklch(75% 0.010 254)",
+          "oklch(87% 0.007 254)",
+          "oklch(95% 0.005 254)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action",
+        "canonical": "#386eb0",
+        "tonalRamp": [
+          "oklch(15% 0.048 255)",
+          "oklch(27% 0.084 255)",
+          "oklch(39% 0.108 255)",
+          "oklch(51% 0.118 255)",
+          "oklch(63% 0.116 255)",
+          "oklch(75% 0.101 255)",
+          "oklch(87% 0.074 255)",
+          "oklch(95% 0.048 255)"
+        ]
+      },
+      "action-deep": {
+        "role": "primary",
+        "displayName": "Action Deep",
+        "canonical": "#2b5a96",
+        "tonalRamp": [
+          "oklch(15% 0.045 256)",
+          "oklch(27% 0.078 256)",
+          "oklch(39% 0.100 256)",
+          "oklch(51% 0.110 256)",
+          "oklch(63% 0.108 256)",
+          "oklch(75% 0.094 256)",
+          "oklch(87% 0.069 256)",
+          "oklch(95% 0.045 256)"
+        ]
+      },
+      "action-dark": {
+        "role": "primary",
+        "displayName": "Action Dark",
+        "canonical": "#1f4576",
+        "tonalRamp": [
+          "oklch(15% 0.038 256)",
+          "oklch(27% 0.067 256)",
+          "oklch(39% 0.085 256)",
+          "oklch(51% 0.094 256)",
+          "oklch(63% 0.092 256)",
+          "oklch(75% 0.080 256)",
+          "oklch(87% 0.058 256)",
+          "oklch(95% 0.038 256)"
+        ]
+      },
+      "action-wash": {
+        "role": "primary",
+        "displayName": "Action Wash",
+        "canonical": "#eaf1f9",
+        "tonalRamp": [
+          "oklch(15% 0.005 252)",
+          "oklch(27% 0.009 252)",
+          "oklch(39% 0.012 252)",
+          "oklch(51% 0.013 252)",
+          "oklch(63% 0.013 252)",
+          "oklch(75% 0.011 252)",
+          "oklch(87% 0.008 252)",
+          "oklch(95% 0.005 252)"
+        ]
+      },
+      "rose": {
+        "role": "secondary",
+        "displayName": "Rose",
+        "canonical": "#e29d9a",
+        "tonalRamp": [
+          "oklch(15% 0.034 22)",
+          "oklch(27% 0.059 22)",
+          "oklch(39% 0.075 22)",
+          "oklch(51% 0.083 22)",
+          "oklch(63% 0.081 22)",
+          "oklch(75% 0.071 22)",
+          "oklch(87% 0.052 22)",
+          "oklch(95% 0.034 22)"
+        ]
+      },
+      "rose-wash": {
+        "role": "secondary",
+        "displayName": "Rose Wash",
+        "canonical": "#fbf1f0",
+        "tonalRamp": [
+          "oklch(15% 0.004 24)",
+          "oklch(27% 0.008 24)",
+          "oklch(39% 0.010 24)",
+          "oklch(51% 0.011 24)",
+          "oklch(63% 0.011 24)",
+          "oklch(75% 0.009 24)",
+          "oklch(87% 0.007 24)",
+          "oklch(95% 0.004 24)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#14181d",
+        "tonalRamp": [
+          "oklch(15% 0.005 254)",
+          "oklch(27% 0.008 254)",
+          "oklch(39% 0.011 254)",
+          "oklch(51% 0.012 254)",
+          "oklch(63% 0.011 254)",
+          "oklch(75% 0.010 254)",
+          "oklch(87% 0.007 254)",
+          "oklch(95% 0.005 254)"
+        ]
+      },
+      "on-field": {
+        "role": "neutral",
+        "displayName": "On Field",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(87% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "on-field-2": {
+        "role": "neutral",
+        "displayName": "On Field 2",
+        "canonical": "#b9c2ce",
+        "tonalRamp": [
+          "oklch(15% 0.008 256)",
+          "oklch(27% 0.014 256)",
+          "oklch(39% 0.018 256)",
+          "oklch(51% 0.019 256)",
+          "oklch(63% 0.019 256)",
+          "oklch(75% 0.017 256)",
+          "oklch(87% 0.012 256)",
+          "oklch(95% 0.008 256)"
+        ]
+      },
+      "field-accent": {
+        "role": "neutral",
+        "displayName": "Field Accent",
+        "canonical": "#a9c8ec",
+        "tonalRamp": [
+          "oklch(15% 0.025 252)",
+          "oklch(27% 0.043 252)",
+          "oklch(39% 0.055 252)",
+          "oklch(51% 0.061 252)",
+          "oklch(63% 0.059 252)",
+          "oklch(75% 0.052 252)",
+          "oklch(87% 0.038 252)",
+          "oklch(95% 0.025 252)"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "OK",
+        "canonical": "#1f7a5c",
+        "tonalRamp": [
+          "oklch(15% 0.039 166)",
+          "oklch(27% 0.068 166)",
+          "oklch(39% 0.087 166)",
+          "oklch(51% 0.096 166)",
+          "oklch(63% 0.094 166)",
+          "oklch(75% 0.082 166)",
+          "oklch(87% 0.060 166)",
+          "oklch(95% 0.039 166)"
+        ]
+      },
+      "ok-wash": {
+        "role": "tertiary",
+        "displayName": "OK Wash",
+        "canonical": "#e6f3ee",
+        "tonalRamp": [
+          "oklch(15% 0.006 171)",
+          "oklch(27% 0.011 171)",
+          "oklch(39% 0.014 171)",
+          "oklch(51% 0.015 171)",
+          "oklch(63% 0.015 171)",
+          "oklch(75% 0.013 171)",
+          "oklch(87% 0.009 171)",
+          "oklch(95% 0.006 171)"
+        ]
+      },
+      "pending": {
+        "role": "tertiary",
+        "displayName": "Pending",
+        "canonical": "#a8690a",
+        "tonalRamp": [
+          "oklch(15% 0.050 68)",
+          "oklch(27% 0.088 68)",
+          "oklch(39% 0.112 68)",
+          "oklch(51% 0.123 68)",
+          "oklch(63% 0.121 68)",
+          "oklch(75% 0.105 68)",
+          "oklch(87% 0.077 68)",
+          "oklch(95% 0.050 68)"
+        ]
+      },
+      "pending-wash": {
+        "role": "tertiary",
+        "displayName": "Pending Wash",
+        "canonical": "#fbf1dd",
+        "tonalRamp": [
+          "oklch(15% 0.012 85)",
+          "oklch(27% 0.020 85)",
+          "oklch(39% 0.026 85)",
+          "oklch(51% 0.028 85)",
+          "oklch(63% 0.028 85)",
+          "oklch(75% 0.024 85)",
+          "oklch(87% 0.018 85)",
+          "oklch(95% 0.012 85)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "oklch(15% 0.073 29)",
+          "oklch(27% 0.127 29)",
+          "oklch(39% 0.161 29)",
+          "oklch(51% 0.177 29)",
+          "oklch(63% 0.174 29)",
+          "oklch(75% 0.152 29)",
+          "oklch(87% 0.111 29)",
+          "oklch(95% 0.073 29)"
+        ]
+      },
+      "danger-wash": {
+        "role": "tertiary",
+        "displayName": "Danger Wash",
+        "canonical": "#fbecea",
+        "tonalRamp": [
+          "oklch(15% 0.007 27)",
+          "oklch(27% 0.012 27)",
+          "oklch(39% 0.015 27)",
+          "oklch(51% 0.016 27)",
+          "oklch(63% 0.016 27)",
+          "oklch(75% 0.014 27)",
+          "oklch(87% 0.010 27)",
+          "oklch(95% 0.007 27)"
+        ]
+      },
+      "stage-1": {
+        "role": "tertiary",
+        "displayName": "Stage 1",
+        "canonical": "#dc8f8c",
+        "tonalRamp": [
+          "oklch(15% 0.038 22)",
+          "oklch(27% 0.067 22)",
+          "oklch(39% 0.085 22)",
+          "oklch(51% 0.094 22)",
+          "oklch(63% 0.092 22)",
+          "oklch(75% 0.080 22)",
+          "oklch(87% 0.059 22)",
+          "oklch(95% 0.038 22)"
+        ]
+      },
+      "stage-2": {
+        "role": "tertiary",
+        "displayName": "Stage 2",
+        "canonical": "#b583a4",
+        "tonalRamp": [
+          "oklch(15% 0.031 340)",
+          "oklch(27% 0.054 340)",
+          "oklch(39% 0.069 340)",
+          "oklch(51% 0.075 340)",
+          "oklch(63% 0.074 340)",
+          "oklch(75% 0.065 340)",
+          "oklch(87% 0.047 340)",
+          "oklch(95% 0.031 340)"
+        ]
+      },
+      "stage-3": {
+        "role": "tertiary",
+        "displayName": "Stage 3",
+        "canonical": "#7d7bb1",
+        "tonalRamp": [
+          "oklch(15% 0.033 285)",
+          "oklch(27% 0.058 285)",
+          "oklch(39% 0.074 285)",
+          "oklch(51% 0.081 285)",
+          "oklch(63% 0.079 285)",
+          "oklch(75% 0.069 285)",
+          "oklch(87% 0.051 285)",
+          "oklch(95% 0.033 285)"
+        ]
+      },
+      "stage-4": {
+        "role": "tertiary",
+        "displayName": "Stage 4",
+        "canonical": "#386eb0",
+        "tonalRamp": [
+          "oklch(15% 0.048 255)",
+          "oklch(27% 0.084 255)",
+          "oklch(39% 0.108 255)",
+          "oklch(51% 0.118 255)",
+          "oklch(63% 0.116 255)",
+          "oklch(75% 0.101 255)",
+          "oklch(87% 0.074 255)",
+          "oklch(95% 0.048 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home hero and one key statement per inner page. Fluid: clamp(2.75rem, 6.2vw, 5rem)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles and the closing call. Fluid: clamp(2.375rem, 5vw, 3.75rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings. Fluid: clamp(1.875rem, 3.4vw, 2.75rem)."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Card and item headings. Fluid: clamp(1.1875rem, 1.8vw, 1.375rem)."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One per heading, in Ink 2, at most 58ch. Fluid: clamp(1.0625rem, 1.6vw, 1.25rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text. Prose is capped at 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons. Chips and field labels use the same weight at smaller sizes."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Notes, captions and the disclaimer, in Muted Text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "primary-hover",
+        "value": "0 8px 20px -10px #2b5a96",
+        "purpose": "Under the primary pill on hover only. Removed on the field."
+      },
+      {
+        "name": "field-focus-ring",
+        "value": "0 0 0 5px #386eb026",
+        "purpose": "A soft Action halo around a focused input, outside its 2px outline."
+      },
+      {
+        "name": "field-error-ring",
+        "value": "0 0 0 3px #b3261e40",
+        "purpose": "Around an invalid field on the contact, consultation and story forms."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing, for every transition and the load reveal."
+      },
+      {
+        "name": "state",
+        "value": "200ms",
+        "purpose": "Colour, border and shadow changes on hover, focus and press."
+      },
+      {
+        "name": "nudge",
+        "value": "250ms",
+        "purpose": "The arrow moving 3px on hover, and the mobile menu sheet fading in."
+      },
+      {
+        "name": "hero-rise",
+        "value": "1.1s, tiles 120ms apart",
+        "purpose": "The hero photographs rise and unclip once on load; the large ring turns in over 1.6s."
+      },
+      {
+        "name": "hero-drift",
+        "value": "scroll(root), 0 to 100vh",
+        "purpose": "The two mosaic columns move 2.5rem down and 3rem up as the hero scrolls away."
+      },
+      {
+        "name": "custody-draw",
+        "value": "view-timeline, entry 30% to cover 42%",
+        "purpose": "The custody line draws from rose to blue and each ring fills in order. The signature motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "two-up",
+        "value": "40rem"
+      },
+      {
+        "name": "rows",
+        "value": "48rem"
+      },
+      {
+        "name": "split",
+        "value": "60rem"
+      },
+      {
+        "name": "nav-fold",
+        "value": "62rem"
+      },
+      {
+        "name": "wide",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action on a page: a flat Action pill with white text.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Book a consultation <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5.5 15.5 10 11 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; padding: 0.7rem 1.5rem; border: 1px solid transparent; border-radius: 999px; font: 550 1rem/1.25 var(--body); letter-spacing: -0.005em; text-decoration: none; cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), scale 0.2s var(--ease); } .ds-btn svg { width: 1.25rem; height: 1.25rem; flex: none; transition: translate 0.25s var(--ease); } .ds-btn:hover svg { translate: 3px 0; } .ds-btn:active { scale: 0.98; } .ds-btn:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; } .ds-btn-primary { background: var(--action); color: #fff; } .ds-btn-primary:hover { background: var(--action-deep); box-shadow: 0 8px 20px -10px #2b5a96; }"
+    },
+    {
+      "name": "Ghost button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The secondary action beside the primary pill.",
+      "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\">Read the protocol</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; padding: 0.7rem 1.5rem; border: 1px solid transparent; border-radius: 999px; font: 550 1rem/1.25 var(--body); letter-spacing: -0.005em; text-decoration: none; cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), scale 0.2s var(--ease); } .ds-btn svg { width: 1.25rem; height: 1.25rem; flex: none; transition: translate 0.25s var(--ease); } .ds-btn:hover svg { translate: 3px 0; } .ds-btn:active { scale: 0.98; } .ds-btn:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; } .ds-btn-ghost { border-color: var(--line-strong); background: transparent; color: var(--ink); } .ds-btn-ghost:hover { border-color: var(--ink); background: var(--wash); }"
+    },
+    {
+      "name": "Primary button on the field",
+      "kind": "button",
+      "refersTo": "button-primary-on-field",
+      "description": "On a charcoal sheet the action is white, because blue does not read on charcoal.",
+      "html": "<div class=\"ds-field-sheet\"><a class=\"ds-btn ds-btn-onfield\" href=\"#\">Book a consultation <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5.5 15.5 10 11 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; padding: 0.7rem 1.5rem; border: 1px solid transparent; border-radius: 999px; font: 550 1rem/1.25 var(--body); letter-spacing: -0.005em; text-decoration: none; cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), scale 0.2s var(--ease); } .ds-btn svg { width: 1.25rem; height: 1.25rem; flex: none; transition: translate 0.25s var(--ease); } .ds-btn:hover svg { translate: 3px 0; } .ds-btn:active { scale: 0.98; } .ds-btn:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; } .ds-field-sheet { padding: 2rem; border-radius: var(--radius-l); background: var(--field); } .ds-btn-onfield { background: #fff; color: #14181d; } .ds-btn-onfield:hover { background: #e3ebf5; } .ds-field-sheet .ds-btn:focus-visible { outline-color: var(--field-accent); }"
+    },
+    {
+      "name": "Read-on link",
+      "kind": "custom",
+      "refersTo": "button-ghost",
+      "description": "A text link with an underline and a trailing arrow, at least 44px tall.",
+      "html": "<a class=\"ds-more\" href=\"#\"><span>See what is recorded at each step</span><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5.5 15.5 10 11 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-more { display: inline-block; padding-block: 0.625rem; font: 550 1rem/1.5 var(--body); color: var(--action-deep); text-decoration: none; } .ds-more span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; } .ds-more svg { width: 20px; height: 20px; margin-left: 0.4rem; vertical-align: -0.3em; transition: transform 0.25s var(--ease); } .ds-more:hover { color: var(--action-dark); } .ds-more:hover svg { transform: translateX(3px); } .ds-more:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A quiet pill with a status dot, then the word in Ink.",
+      "html": "<span class=\"ds-chip\">Physiotherapy</span> <span class=\"ds-chip ds-chip-ok\">Clinic</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.35em 0.85em; border-radius: 999px; font: 550 0.8125rem/1.4 var(--body); background: var(--wash); color: var(--ink); --dot: var(--action); } .ds-chip::before { content: ''; flex: none; width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--dot); } .ds-chip-ok { --dot: var(--ok); }"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A white field with a Muted border, 12px corners and a soft Action focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your name</span><input class=\"ds-input\" type=\"text\" placeholder=\"Full name\" /><span class=\"ds-field-help\">As it appears on your child's records.</span></label>",
+      "css": ".ds-field { display: grid; gap: 0.4rem; max-width: 22rem; font-family: var(--body); color: var(--ink); } .ds-field-label { font-weight: 550; font-size: 0.9375rem; } .ds-field-help { font-size: 0.8125rem; line-height: 1.5; color: var(--muted-text); } .ds-input { width: 100%; min-height: 48px; padding: 0.7rem 0.95rem; border: 1px solid var(--muted); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 1rem; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); } .ds-input::placeholder { color: var(--muted-text); } .ds-input:hover { border-color: var(--ink-2); } .ds-input:focus-visible { border-color: var(--action); outline: 2px solid var(--action); outline-offset: -1px; box-shadow: 0 0 0 5px #386eb026; }"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Text links in Ink 2; hover and the active place sit on a Wash pill with Ink text.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-active\" aria-current=\"page\">Protocol</a><a href=\"#\">Safety</a><a href=\"#\">Science</a><a href=\"#\">Team</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.125rem; } .ds-nav a { padding: 0.5rem 0.85rem; border-radius: 999px; color: var(--ink-2); font: 500 0.9375rem/1.6 var(--body); text-decoration: none; transition: color 0.2s var(--ease), background 0.2s var(--ease); } .ds-nav a:hover, .ds-nav a.ds-nav-active { background: var(--wash); color: var(--ink); } .ds-nav a:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A white container with a hairline border and 24px corners. No shadow.",
+      "html": "<div class=\"ds-panel\"><h3>Regeneration is more than cell administration</h3><p>Cellular integration therapies run before, during and after administration.</p></div>",
+      "css": ".ds-panel { max-width: 26rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--card); color: var(--ink); font-family: var(--body); } .ds-panel h3 { margin: 0 0 0.5rem; font: 500 1.375rem/1.25 var(--disp); letter-spacing: -0.012em; } .ds-panel p { margin: 0; line-height: 1.6; color: var(--ink-2); }"
+    },
+    {
+      "name": "Ring marker and custody line",
+      "kind": "custom",
+      "refersTo": "ring-mark",
+      "description": "The logo's \"o\" as a numbered marker, joined by a line that runs from rose to blue.",
+      "html": "<ol class=\"ds-steps\"><li><span class=\"ds-ring\">1</span></li><li><span class=\"ds-ring\">2</span></li><li><span class=\"ds-ring\">3</span></li></ol>",
+      "css": ".ds-steps { position: relative; display: grid; grid-template-columns: repeat(3, 6rem); margin: 0; padding: 0; list-style: none; } .ds-steps::before { content: ''; position: absolute; top: calc(1.5rem - 1px); left: 1.5rem; right: 4.5rem; height: 2px; background: var(--ring); } .ds-ring { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1.5px solid transparent; border-radius: 50%; background: linear-gradient(var(--paper), var(--paper)) padding-box, var(--ring) border-box; font: 500 1rem/1 var(--disp); font-variant-numeric: tabular-nums; color: var(--ink); }"
+    },
+    {
+      "name": "Placeholder note and disclaimer",
+      "kind": "custom",
+      "refersTo": "placeholder-note",
+      "description": "The dashed label that marks a placeholder or unverified claim, and the outcome disclaimer on Rose Wash.",
+      "html": "<span class=\"ds-placeholder\">Site claim, not yet verified</span><p class=\"ds-disclaimer\">The outcome disclaimer is shown here word for word, never collapsed.</p>",
+      "css": ".ds-placeholder { display: inline-block; padding: 0.15em 0.7em; border: 1px dashed var(--line-strong); border-radius: 8px; font: 400 0.8125rem/1.5 var(--body); color: var(--muted-text); } .ds-disclaimer { max-width: 62ch; margin: 1rem 0 0; padding: 1.1rem 1.35rem; border-radius: var(--radius); background: var(--rose-wash); font: 400 0.875rem/1.6 var(--body); color: var(--ink); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Daylight",
+    "overview": "A clinic that hides nothing looks like daylight. The site is a white ground with charcoal text, cool grey sheets, real photographs and a great deal of space, so that the documentation (custody, authorisation, named clinicians, the protocol) is the loudest thing on the page. It is the category standard for calm clinical technology, played straight. The client chose it by name, alongside One Medical, Oscar and Maven Clinic, and chose the colour \"taken from the logo\".\n\nEverything comes from the logo. Its blue is the one action colour. Its soft rose is a quiet secondary tint. Its \"o\", a thin ring that runs from rose to blue, is the one device: it marks stages and custody steps, serves as a list marker, and appears once at large scale behind the home hero. There is no other ornament.\n\nThis system replaces the \"counted thread\" world, which the client rejected on 6 December 2026. Nothing from it carries over: no saturated field, no stitch ornament, no serif, no italic quotations. The brand manual at `/brand` is a separate surface with its own tokens under `.bm`. It still documents the live programme site's earlier brand (warm paper, Bricolage Grotesque, Newsreader italic). That is known drift and is left as it is.\n\nProduct truth always comes before the look. The tokens live in `src/styles.css` and the shared primitives in `src/app/ui/ui.css`. Inner pages inherit through the tokens.",
+    "keyCharacteristics": [
+      "White ground, charcoal ink, generous space between sections.",
+      "Tinted and charcoal sections are inset rounded sheets, never full-bleed slabs.",
+      "One action colour (the logo's blue) and one quiet tint (the logo's rose).",
+      "One device: the rose-to-blue ring from the logo's \"o\".",
+      "Host Grotesk at medium weight for display, Inter for text. No serif.",
+      "Pill buttons, hairline rules, large-radius photographs.",
+      "Flat at rest. Motion is saved for three moments.",
+      "Light only at launch (D16)."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Rule",
+        "body": "The logo's blue is the only action colour. If something is blue, it can be pressed or followed. Nothing else on a page competes with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rose Is A Tint Rule",
+        "body": "Rose is a wash, a marker or one end of the ring. It never sets text and never fills a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marker Rule",
+        "body": "Stage, status and ring colours mark things. They never carry small text and are never the only signal: a numeral, a name or a written label always sits beside them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stage Row Rule",
+        "body": "Never set the four stage colours side by side as equal fills, blocks, bars or cards: in a row they read as another company's brand. They appear only as a thin rule (3px on the home page) or a thin ring, each under or around an Ink numeral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token Turnover Rule",
+        "body": "Inside a charcoal sheet the text, line, card and link tokens are redefined, so anything a page places there reads on charcoal without its own rules. Do not write per-page colours for content on the field.",
+        "section": "colors"
+      },
+      {
+        "name": "The Medium Weight Rule",
+        "body": "Display type is Host Grotesk at 500. Hierarchy comes from size and space, never from bold.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every heading, button and label is in sentence case. There are no kickers above headings, no uppercase labels and no letter-spaced caps (D5, D6).",
+        "section": "typography"
+      },
+      {
+        "name": "The No Serif Rule",
+        "body": "The public site has no serif and no italic quotations. Quotations are set in Host Grotesk at 500, upright. Bricolage Grotesque and Newsreader italic are loaded only for the brand manual.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat At Rest Rule",
+        "body": "Surfaces carry no shadow at rest. A shadow appears only as a response to state: hover on the primary action, focus or error on a field.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep placeholders visible. Every placeholder or unverified claim carries the dashed placeholder note beside it.",
+      "Do show the outcome disclaimer word for word, on Rose Wash, never collapsed.",
+      "Do put tinted and charcoal sections in inset rounded sheets, and let the token turnover handle text on charcoal.",
+      "Do pair every colour marker with a numeral, a name or a written label.",
+      "Do write alt text that describes what is in the photograph.",
+      "Do use real photographs from the programme, and note open decision D14 wherever a child appears.",
+      "Do keep every touch target at least 44px, and buttons and fields at 48px.",
+      "Do gate motion behind `prefers-reduced-motion: no-preference` and a `@supports` check, with a finished static state as the fallback."
+    ],
+    "donts": [
+      "Don't set the four stage colours side by side as equal fills, blocks, bars or cards.",
+      "Don't set text in Rose, Muted, or the stage and ring colours.",
+      "Don't introduce a second action colour, a gradient button or a gradient fill. The gradient belongs to the ring and its line only.",
+      "Don't use alt text to make a claim.",
+      "Don't put a real family's photograph beside a placeholder quote.",
+      "Don't use stock or generated images.",
+      "Don't add kickers, uppercase labels or title case (D5, D6).",
+      "Don't use a serif, italic quotations or bold display type on the public site.",
+      "Don't run a tinted or dark section edge to edge.",
+      "Don't add resting shadows to cards, photographs or sheets.",
+      "Don't add a dark theme. The site is light only at launch (D16)."
+    ]
+  }
+}

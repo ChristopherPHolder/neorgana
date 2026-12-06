@@ -29,7 +29,7 @@ import { SiteHeader } from './site-header';
       left: 1rem;
       z-index: 30;
       padding: 0.6rem 1rem;
-      border-radius: 100px;
+      border-radius: 999px;
       background: var(--ink);
       color: var(--paper);
     }

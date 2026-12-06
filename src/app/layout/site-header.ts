@@ -6,7 +6,7 @@ import { PRIMARY_NAV } from '../content/site';
 
 /**
  * Site header: wordmark, primary navigation and the one primary action.
- * Below 64rem the navigation folds into a sheet behind a "Menu" button.
+ * Below 62rem the navigation folds into a sheet behind a "Menu" button.
  */
 @Component({
   selector: 'app-site-header',
@@ -78,8 +78,8 @@ import { PRIMARY_NAV } from '../content/site';
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: color-mix(in srgb, var(--paper) 92%, transparent);
-      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--paper) 86%, transparent);
+      backdrop-filter: saturate(1.4) blur(16px);
     }
     .hdr-in {
       display: flex;
@@ -90,8 +90,9 @@ import { PRIMARY_NAV } from '../content/site';
     .logo {
       flex: none;
       display: block;
-      width: 11.25rem;
+      width: 10.5rem;
       margin-right: auto;
+      border-radius: 8px;
     }
     .logo img {
       display: block;
@@ -100,18 +101,18 @@ import { PRIMARY_NAV } from '../content/site';
     }
     .nav ul {
       display: flex;
-      gap: 0.25rem;
+      gap: 0.125rem;
       margin: 0;
       padding: 0;
       list-style: none;
     }
     .nav a:not(.btn) {
       display: block;
-      padding: 0.5rem 0.75rem;
-      border-radius: 8px;
-      color: var(--ink);
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      color: var(--ink-2);
       font-size: 0.9375rem;
-      font-weight: 550;
+      font-weight: 500;
       text-decoration: none;
       transition:
         color 0.2s var(--ease),
@@ -121,13 +122,10 @@ import { PRIMARY_NAV } from '../content/site';
       background: var(--wash);
       color: var(--ink);
     }
-    /* The active place is stitched: a row of bugambilia crosses under the word. */
+    /* The active place: Ink on a quiet pill, so it is never colour alone. */
     .nav a.active {
+      background: var(--wash);
       color: var(--ink);
-      font-weight: 700;
-      background: url('/img/stitch/x-action.svg') repeat-x left bottom / 7px 7px;
-      background-origin: content-box;
-      border-radius: 0;
     }
     .nav-cta,
     .menu {
@@ -135,16 +133,13 @@ import { PRIMARY_NAV } from '../content/site';
     }
     .hdr-cta {
       flex: none;
-      min-height: 44px;
-      padding: 0.6rem 1.25rem;
+      min-height: 42px;
+      padding: 0.5rem 1.15rem;
       font-size: 0.9375rem;
     }
-    @media (max-width: 70rem) {
-      .nav ul {
-        gap: 0;
-      }
+    @media (max-width: 72rem) {
       .nav a:not(.btn) {
-        padding-inline: 0.55rem;
+        padding-inline: 0.6rem;
         font-size: 0.875rem;
       }
     }
@@ -157,12 +152,12 @@ import { PRIMARY_NAV } from '../content/site';
         align-items: center;
         gap: 0.5rem;
         min-height: 44px;
-        padding: 0 1rem;
-        border: 1.5px solid var(--ink);
-        border-radius: var(--radius-s);
+        padding: 0 1.1rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
         background: transparent;
         color: var(--ink);
-        font: 600 0.9375rem/1 var(--body);
+        font: 550 0.9375rem/1 var(--body);
         cursor: pointer;
       }
       .menu svg {
@@ -176,8 +171,8 @@ import { PRIMARY_NAV } from '../content/site';
         inset: var(--hdr) 0 0;
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
-        padding: 1rem var(--gutter) 2rem;
+        gap: 2rem;
+        padding: 0.5rem var(--gutter) 2rem;
         background: var(--paper);
         overflow-y: auto;
         visibility: hidden;
@@ -198,29 +193,35 @@ import { PRIMARY_NAV } from '../content/site';
       }
       .nav ul {
         flex-direction: column;
+        gap: 0;
       }
       .nav a:not(.btn) {
-        padding: 0.9rem 0;
+        padding: 0.95rem 0;
         border-bottom: 1px solid var(--line);
         border-radius: 0;
+        background: none;
         font-family: var(--disp);
-        font-size: 1.5rem;
-        font-weight: 700;
+        font-size: 1.625rem;
+        font-weight: 500;
+        letter-spacing: -0.02em;
         color: var(--ink);
       }
+      .nav a:not(.btn):hover {
+        background: none;
+      }
       .nav a.active {
-        background-position: left calc(100% - 0.35rem);
-        background-origin: border-box;
+        background: none;
         color: var(--action-deep);
       }
       .nav-cta {
         display: inline-flex;
         align-self: stretch;
+        min-height: 56px;
       }
     }
     @media (max-width: 26rem) {
       .logo {
-        width: 9.5rem;
+        width: 9.25rem;
       }
     }
   `,

@@ -4,11 +4,12 @@ import { CUSTODY_STEPS } from '../../content/site';
 import { MoreLink } from './more-link';
 
 /**
- * Part two of the case: the five-step chain of custody, sewn. Each step is a
- * square marker on one running stitch, the way a counted thread advances.
- * The page's one motion moment: on wide screens the stitch sews itself as
- * the stepper scrolls into view, only where scroll-driven animation exists
- * and motion is welcome. Without either, the stitch is simply there.
+ * Part two of the case: the five-step chain of custody. Each step is a ring
+ * marker on one line, in order. The page's signature motion: the line draws
+ * from rose to blue and each ring fills as the line reaches it, across the
+ * row on wide screens and down the column on a phone. It runs only where
+ * scroll-driven animation exists and motion is welcome; without either, the
+ * line is drawn and the rings are filled.
  */
 @Component({
   selector: 'section[appHomeCustody]',
@@ -25,8 +26,8 @@ import { MoreLink } from './more-link';
       </div>
       <ol class="stepper">
         @for (s of steps; track s.n) {
-          <li>
-            <span class="dot" aria-hidden="true">0{{ s.n }}</span>
+          <li [style.--i]="s.n - 1">
+            <span class="ring-mark" aria-hidden="true">{{ s.n }}</span>
             <span class="name">{{ s.name }}</span>
             <span class="gloss">{{ s.gloss }}</span>
           </li>
@@ -38,17 +39,19 @@ import { MoreLink } from './more-link';
   styles: `
     :host {
       display: block;
-      --dot: 3rem;
+      --dot: 3.75rem;
+      --gap: 2rem;
+      --ring-fill: var(--card);
     }
     .head {
       max-width: 44rem;
-      margin-bottom: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
     }
     .stepper {
       position: relative;
       display: grid;
-      gap: 1.75rem;
-      margin: 0 0 2rem;
+      gap: var(--gap);
+      margin: 0 0 2.5rem;
       padding: 0;
       list-style: none;
     }
@@ -56,53 +59,49 @@ import { MoreLink } from './more-link';
       position: relative;
       display: grid;
       grid-template-columns: var(--dot) minmax(0, 1fr);
-      column-gap: 1rem;
+      column-gap: 1.1rem;
       row-gap: 0.15rem;
+      /* Where this step sits on the rose-to-blue run, for its part of the line. */
+      --from: color-mix(in oklab, var(--action) calc(var(--i) * 25%), var(--rose));
+      --to: color-mix(in oklab, var(--action) calc(var(--i) * 25% + 25%), var(--rose));
     }
+    /* On a phone the line runs down the column, one segment between each pair of rings. */
     .stepper li:not(:last-child)::after {
       content: '';
       position: absolute;
       top: var(--dot);
-      bottom: -1.75rem;
+      bottom: calc(-1 * var(--gap));
       left: calc(var(--dot) / 2 - 1px);
-      width: 3px;
-      background: repeating-linear-gradient(180deg, var(--action) 0 9px, transparent 9px 15px);
+      width: 2px;
+      background: linear-gradient(180deg, var(--from), var(--to));
+      transform-origin: top;
     }
-    .dot {
+    .ring-mark {
       grid-row: span 2;
-      display: grid;
-      place-items: center;
-      width: var(--dot);
-      height: var(--dot);
       position: relative;
       z-index: 1;
-      border-radius: var(--radius-s);
-      background: var(--field);
-      box-shadow: 0 0 0 5px var(--wash);
-      font-family: var(--disp);
-      font-weight: 700;
-      font-size: 1rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-field);
+      width: var(--dot);
+      height: var(--dot);
+      border-width: 2px;
+      font-size: 1.25rem;
     }
     .name {
-      padding-top: 0.6rem;
+      padding-top: 0.85rem;
       font-family: var(--disp);
-      font-weight: 600;
-      font-size: 1.125rem;
+      font-weight: 500;
+      font-size: 1.25rem;
       line-height: 1.25;
+      letter-spacing: -0.015em;
     }
     .gloss {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.0625rem;
-      line-height: 1.45;
+      font-size: 0.9375rem;
+      line-height: 1.5;
       color: var(--ink-2);
+      text-wrap: pretty;
     }
     @media (min-width: 60rem) {
       .stepper {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 1.5rem;
       }
       .stepper::before {
         content: '';
@@ -110,11 +109,11 @@ import { MoreLink } from './more-link';
         top: calc(var(--dot) / 2 - 1px);
         left: calc(var(--dot) / 2);
         right: calc(20% - var(--dot) / 2);
-        height: 3px;
-        background: repeating-linear-gradient(90deg, var(--action) 0 12px, transparent 12px 20px);
+        height: 2px;
+        background: linear-gradient(90deg, var(--rose), var(--action));
         transform-origin: left;
       }
-      .stepper li::after {
+      .stepper li:not(:last-child)::after {
         display: none;
       }
       .stepper li {
@@ -122,26 +121,60 @@ import { MoreLink } from './more-link';
         align-content: start;
         row-gap: 0.5rem;
       }
-      .dot {
+      .ring-mark {
         grid-row: auto;
-        margin-bottom: 0.5rem;
+        margin-bottom: 1rem;
       }
       .name {
         padding-top: 0;
       }
     }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .ring-mark {
+          animation: fill linear both;
+          animation-timeline: view();
+          animation-range: entry 60% cover 30%;
+        }
+        .stepper li:not(:last-child)::after {
+          animation: draw-down linear both;
+          animation-timeline: view();
+          animation-range: entry 40% cover 38%;
+        }
+      }
+    }
     @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
       @supports (animation-timeline: view()) {
+        .stepper {
+          view-timeline: --custody block;
+        }
         .stepper::before {
           animation: draw linear both;
-          animation-timeline: view();
-          animation-range: entry 10% cover 40%;
+          animation-timeline: --custody;
+          animation-range: cover 10% cover 48%;
+        }
+        /* Ring i sits a quarter of the line further on, so it fills as the line arrives. */
+        .ring-mark {
+          animation-timeline: --custody;
+          animation-range: cover calc(8% + var(--i) * 9.5%) cover calc(12% + var(--i) * 9.5%);
         }
       }
     }
     @keyframes draw {
       from {
         scale: 0 1;
+      }
+    }
+    @keyframes draw-down {
+      from {
+        scale: 1 0;
+      }
+    }
+    @keyframes fill {
+      from {
+        --ring-fill: var(--wash);
+        opacity: 0.35;
+        scale: 0.86;
       }
     }
   `,

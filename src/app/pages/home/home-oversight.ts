@@ -55,19 +55,20 @@ import { MoreLink } from './more-link';
     }
     .rows {
       margin: 0;
-      border-top: 2px solid var(--ink);
+      border-top: 1px solid var(--line);
     }
     .rows div {
       display: grid;
       gap: 0.25rem;
-      padding-block: 1.25rem;
-      border-bottom: 1px solid var(--line-strong);
+      padding-block: 1.4rem;
+      border-bottom: 1px solid var(--line);
     }
     dt {
       font-family: var(--disp);
-      font-weight: 600;
+      font-weight: 500;
       font-size: 1.1875rem;
       line-height: 1.3;
+      letter-spacing: -0.012em;
     }
     dd {
       margin: 0;

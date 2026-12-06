@@ -1,11 +1,11 @@
 /*
- * Shared site primitives for the "counted thread" world (DESIGN.md). Global
- * so every page can use them; the brand manual's rules live under `.bm` and
+ * Shared site primitives for the "daylight" system (DESIGN.md). Global so
+ * every page can use them; the brand manual's rules live under `.bm` and
  * never collide with these. Pages add only what is unique to them.
  *
- * The grammar: white cotton ground; the añil field carries the hero, the
- * closing call and the footer; counted cross-stitch marks progress, seams and
- * the active place; thread colours never carry small text.
+ * The grammar: a white ground with generous space between sections; tinted
+ * and charcoal sections are inset rounded sheets, never full-bleed slabs;
+ * the logo's blue is the one action colour; the logo's ring marks sequence.
  */
 
 /* ---------- Layout ---------- */
@@ -25,65 +25,90 @@
 }
 
 .section {
-  padding-block: clamp(3.5rem, 9vw, 7rem);
+  padding-block: clamp(4rem, 9vw, 7.5rem);
 }
 
-.section + .section {
-  border-top: 1px solid var(--line);
+/* Two plain sections in a row share one measure of space, not two. */
+.section:not(.tint, .ink) + .section:not(.tint, .ink) {
+  padding-top: 0;
+}
+
+/* A sheet: an inset, rounded panel that carries a tinted or charcoal section. */
+.section.tint,
+.section.ink {
+  margin-inline: var(--sheet-inset);
+  border-radius: var(--radius-xl);
+}
+
+/* Inside a sheet the wrap gives the inset back, so text keeps the page's left edge. */
+.section.tint .wrap,
+.section.ink .wrap,
+.section.tint .wrap-narrow,
+.section.ink .wrap-narrow {
+  padding-inline: calc(var(--gutter) - var(--sheet-inset));
+}
+
+.section.tint .wrap,
+.section.ink .wrap {
+  max-width: calc(var(--max) - 2 * var(--sheet-inset));
+}
+
+.section.tint .wrap-narrow,
+.section.ink .wrap-narrow {
+  max-width: calc(48rem - 2 * var(--sheet-inset));
 }
 
 .section.tint {
   background: var(--wash);
 }
 
-/* The field: añil, full bleed. Used for the closing call on every page. */
-.section.ink,
-.yoke {
-  background: var(--field);
-  color: var(--on-field);
-  /*
-   * Inside the field the text tokens turn over, so anything a page places in
-   * its header (notes, chips, jump links, meta rows) reads on añil without
-   * its own rules. Aliases are restated: they resolve where declared.
-   */
-  --ink: #ffffff;
-  --ink-2: var(--on-field-2);
-  --muted-text: var(--on-field-2);
-  --muted: #aab3f0;
-  --line: #ffffff33;
-  --line-strong: #ffffff80;
-  --card: #ffffff12;
-  --wash: #ffffff1a;
-  --action-deep: var(--marigold);
-  --rose-deep: var(--marigold);
-  --plum: var(--marigold);
-  --coral-text: #ffffff;
-  --cornflower-text: #ffffff;
-  --leaf-text: #ffffff;
-  --mustard-text: #ffffff;
-}
-
-.section.ink + .section,
-.section + .section.ink,
-.section.tint + .section,
-.section + .section.tint {
-  border-top: 0;
+.section.tint + .section.tint,
+.section.tint + .section.ink,
+.section.ink + .section.tint,
+.section.ink + .section.ink {
+  margin-top: var(--sheet-inset);
 }
 
 /*
- * A stitched seam: one row of the yoke-edge flowers. Decorative; put it on an
- * empty element with aria-hidden="true".
+ * The field: a charcoal sheet. Inside it the text tokens turn over, so
+ * anything a page places there (notes, chips, links, meta rows) reads on
+ * charcoal without its own rules.
  */
-.seam {
-  display: block;
-  height: 33px;
-  background: var(--stitch-band) repeat-x left center / auto 33px;
+.section.ink {
+  background: var(--field);
+  color: var(--on-field);
+  --ink: #ffffff;
+  --ink-2: var(--on-field-2);
+  --muted-text: var(--on-field-2);
+  --muted: #8792a0;
+  --line: #ffffff24;
+  --line-strong: #ffffff66;
+  --card: #ffffff0f;
+  --wash: #ffffff14;
+  --action-deep: #ffffff;
+  --action-dark: var(--field-accent);
 }
 
-.seam.hem {
-  height: 21px;
-  background-image: var(--stitch-hem);
-  background-size: auto 21px;
+/* ---------- The ring ---------- */
+
+/*
+ * A numbered ring marker: the logo's "o" drawn as a hairline gradient ring
+ * around an Ink numeral. Used for protocol stages and custody steps.
+ */
+.ring-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--ring-fill, var(--paper)), var(--ring-fill, var(--paper))) padding-box,
+    var(--ring) border-box;
+  font: 500 1rem/1 var(--disp);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 /* ---------- Type ---------- */
@@ -93,80 +118,46 @@
 .h2,
 .h3 {
   font-family: var(--disp);
-  font-weight: 600;
+  font-weight: 500;
   text-wrap: balance;
   color: inherit;
 }
 
 .display {
-  margin: 0 0 1.25rem;
-  font-size: clamp(2.6rem, 7.4vw, 5.25rem);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-}
-
-.h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2.3rem, 5.6vw, 4rem);
-  font-weight: 800;
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.75rem, 6.2vw, 5rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
 }
 
+.h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.375rem, 5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
 .h2 {
   margin: 0 0 1rem;
-  font-size: clamp(1.85rem, 3.8vw, 2.875rem);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.028em;
+  font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 .h3 {
   margin: 0 0 0.5rem;
-  font-size: clamp(1.1875rem, 2vw, 1.375rem);
+  font-size: clamp(1.1875rem, 1.8vw, 1.375rem);
   line-height: 1.25;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
 }
 
 .lede {
   margin: 0 0 1.5rem;
-  max-width: 60ch;
-  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  max-width: 58ch;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   line-height: 1.55;
   color: var(--ink-2);
   text-wrap: pretty;
-}
-
-.section.ink .lede,
-.yoke .lede {
-  color: var(--on-field-2);
-}
-
-.section.ink a:not(.btn),
-.yoke a:not(.btn) {
-  color: var(--on-field);
-}
-
-.section.ink a:not(.btn):hover,
-.yoke a:not(.btn):hover {
-  color: var(--marigold);
-}
-
-.section.ink :focus-visible,
-.yoke :focus-visible {
-  outline-color: var(--marigold);
-}
-
-.section.ink .placeholder-note,
-.yoke .placeholder-note {
-  border-color: var(--marigold);
-  color: var(--on-field);
-}
-
-.section.ink .small,
-.yoke .small {
-  color: var(--on-field-2);
 }
 
 .prose {
@@ -181,10 +172,10 @@
 }
 
 .prose h2 {
-  margin: 2.5rem 0 0.75rem;
+  margin: 2.75rem 0 0.75rem;
   font-family: var(--disp);
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
@@ -193,7 +184,7 @@
   margin: 2rem 0 0.5rem;
   font-family: var(--disp);
   font-size: 1.1875rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .prose li {
@@ -213,21 +204,22 @@
 
 a {
   color: var(--action-deep);
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
+  transition: color 0.2s var(--ease);
 }
 
 a:hover {
   color: var(--action-dark);
-  text-decoration-thickness: 2px;
+}
+
+.section.ink :focus-visible {
+  outline-color: var(--field-accent);
 }
 
 /* ---------- Buttons ---------- */
 
-/*
- * A button is a sewn patch: a flat thread colour with a running stitch just
- * inside its edge. Square-shouldered, 48px tall, sentence case.
- */
+/* A pill: one flat colour, 48px tall, sentence case. */
 .btn {
   position: relative;
   display: inline-flex;
@@ -235,118 +227,86 @@ a:hover {
   justify-content: center;
   gap: 0.55rem;
   min-height: 48px;
-  padding: 0.75rem 1.6rem;
-  border: 0;
-  border-radius: var(--radius-s);
-  font: 650 1rem/1.25 var(--body);
+  padding: 0.7rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 550 1rem/1.25 var(--body);
+  letter-spacing: -0.005em;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
-    background 0.25s var(--ease),
-    color 0.25s var(--ease),
-    border-color 0.25s var(--ease),
-    box-shadow 0.25s var(--ease),
-    translate 0.25s var(--ease);
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    scale 0.2s var(--ease);
 }
 
 .btn svg {
   width: 1.25rem;
   height: 1.25rem;
   flex: none;
+  transition: translate 0.25s var(--ease);
+}
+
+.btn:hover svg {
+  translate: 3px 0;
 }
 
 .btn-primary {
   background: var(--action);
   color: #fff;
-  box-shadow:
-    0 1px 0 var(--action-dark),
-    0 6px 16px -6px #8a0a3c66;
-}
-
-.btn-primary::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1.5px dashed #ffffff8c;
-  border-radius: 2px;
-  pointer-events: none;
-}
-
-.btn-primary.btn-hero {
-  min-height: 56px;
-  padding-inline: 2rem;
-  font-size: 1.0625rem;
 }
 
 .btn-primary:hover {
   background: var(--action-deep);
   color: #fff;
-  translate: 0 -1px;
-  box-shadow:
-    0 1px 0 var(--action-dark),
-    0 10px 22px -8px #8a0a3c80;
+  box-shadow: 0 8px 20px -10px #2b5a96;
 }
 
-/* On the field, the action is marigold thread: Action would not read on añil. */
-.section.ink .btn-primary,
-.yoke .btn-primary {
-  background: var(--marigold);
-  color: #16163a;
-  box-shadow: 0 6px 18px -8px #0b114d;
+.btn-primary.btn-hero {
+  min-height: 56px;
+  padding-inline: 1.75rem;
+  font-size: 1.0625rem;
 }
 
-.section.ink .btn-primary::after,
-.yoke .btn-primary::after {
-  border-color: #16163a59;
+/* On the field the action is white: blue would not read on charcoal. */
+.section.ink .btn-primary {
+  background: #fff;
+  color: #14181d;
 }
 
-.section.ink .btn-primary:hover,
-.yoke .btn-primary:hover {
-  background: #ffd056;
-  color: #16163a;
+.section.ink .btn-primary:hover {
+  background: #e3ebf5;
+  color: #14181d;
+  box-shadow: none;
 }
 
 .btn-ghost {
-  border: 1.5px solid var(--ink);
+  border-color: var(--line-strong);
   background: transparent;
   color: var(--ink);
 }
 
 .btn-ghost:hover {
-  background: var(--ink);
-  color: #fff;
-}
-
-.section.ink .btn-ghost,
-.yoke .btn-ghost {
-  border-color: #ffffffb3;
-  color: var(--on-field);
-}
-
-.section.ink .btn-ghost:hover,
-.yoke .btn-ghost:hover {
-  border-color: #fff;
-  background: #fff;
-  color: var(--field);
+  border-color: var(--ink);
+  background: var(--wash);
+  color: var(--ink);
 }
 
 .btn:active {
-  translate: 0 1px;
+  scale: 0.98;
 }
 
 .btn[disabled],
 .btn[aria-disabled='true'] {
-  background: #16163a14;
+  border-color: transparent;
+  background: #14181d12;
   color: var(--muted-text);
   box-shadow: none;
-  translate: none;
+  scale: none;
   cursor: not-allowed;
-}
-
-.btn[disabled]::after,
-.btn[aria-disabled='true']::after {
-  border-color: #16163a26;
 }
 
 .actions {
@@ -358,46 +318,32 @@ a:hover {
 
 /* ---------- Chips ---------- */
 
-/* A chip is a sewn label: a thread-colour cross, then the word in Ink. */
+/* A chip: a quiet pill with a status dot, then the word in Ink. */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
-  padding: 0.3em 0.8em;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-s);
+  padding: 0.35em 0.85em;
+  border-radius: 999px;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 550;
   line-height: 1.4;
-  background: var(--card);
+  background: var(--wash);
   color: var(--ink);
-  --thread: var(--action);
+  --dot: var(--action);
 }
 
 .chip::before {
   content: '';
   flex: none;
-  width: 0.6em;
-  height: 0.6em;
-  background:
-    linear-gradient(45deg, transparent 42%, var(--thread) 42% 58%, transparent 58%),
-    linear-gradient(-45deg, transparent 42%, var(--thread) 42% 58%, transparent 58%);
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: var(--dot);
 }
 
-.chip.cornflower {
-  --thread: var(--cobalt);
-}
-
-.chip.leaf {
-  --thread: var(--emerald);
-}
-
-.chip.mustard {
-  --thread: var(--stage-4);
-}
-
-.chip.coral {
-  --thread: var(--action);
+.section.tint .chip {
+  background: var(--card);
 }
 
 /* ---------- Surfaces ---------- */
@@ -405,28 +351,29 @@ a:hover {
 .panel {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-l);
   background: var(--card);
 }
 
+/* Placeholders must always be visible: a dashed label, wherever one stands in. */
 .placeholder-note {
   display: inline-block;
-  padding: 0.15em 0.6em;
-  border: 1.5px dashed var(--cobalt);
-  border-radius: var(--radius-s);
+  padding: 0.15em 0.7em;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
   font-size: 0.8125rem;
-  color: var(--ink-2);
+  line-height: 1.5;
+  color: var(--muted-text);
 }
 
 /* The outcome disclaimer: word for word, never collapsed (manual, "Voice"). */
 .disclaimer {
   max-width: 62ch;
-  padding: 1rem 1.25rem;
-  border: 1px solid #e8a200;
-  border-radius: var(--radius-s);
-  background: var(--marigold-wash);
+  padding: 1.1rem 1.35rem;
+  border-radius: var(--radius);
+  background: var(--rose-wash);
   font-size: 0.875rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink);
 }
 
@@ -434,13 +381,14 @@ a:hover {
 
 .field {
   display: grid;
-  gap: 0.35rem;
+  align-content: start;
+  gap: 0.4rem;
   margin-bottom: 1.25rem;
 }
 
 .field > label,
 .field > legend {
-  font-weight: 600;
+  font-weight: 550;
   font-size: 0.9375rem;
 }
 
@@ -462,7 +410,7 @@ a:hover {
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--plum);
+  color: var(--danger);
 }
 
 .input,
@@ -470,18 +418,36 @@ a:hover {
 .textarea {
   width: 100%;
   min-height: 48px;
-  padding: 0.7rem 0.9rem;
-  border: 1.5px solid var(--muted);
-  border-radius: var(--radius-s);
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
   background: var(--card);
   color: var(--ink);
   font: inherit;
   font-size: 1rem;
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 }
 
 .textarea {
   min-height: 8rem;
   resize: vertical;
+}
+
+/* The select draws its own chevron, so the control matches the inputs beside it. */
+.select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2314181d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 8 4.5 4.5L14.5 8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1.25rem;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--muted-text);
 }
 
 .input:hover,
@@ -493,15 +459,16 @@ a:hover {
 .input:focus-visible,
 .select:focus-visible,
 .textarea:focus-visible {
-  border-color: var(--ink);
-  outline-offset: 1px;
-  box-shadow: 0 0 0 4px #ffbf1f59;
+  border-color: var(--action);
+  outline: 2px solid var(--action);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 5px #386eb026;
 }
 
 .input[aria-invalid='true'],
 .select[aria-invalid='true'],
 .textarea[aria-invalid='true'] {
-  border-color: var(--plum);
+  border-color: var(--danger);
 }
 
 .check {
@@ -532,13 +499,9 @@ a:hover {
 
 /* Forced colours (Windows High Contrast): keep controls and focus visible. */
 @media (forced-colors: active) {
-  .btn-primary::after,
-  .seam {
-    display: none;
-  }
-
   .btn,
   .chip,
+  .ring-mark,
   .input,
   .select,
   .textarea {

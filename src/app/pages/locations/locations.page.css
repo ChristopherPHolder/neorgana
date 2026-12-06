@@ -15,7 +15,7 @@
   min-height: 44px;
   padding: 0 1rem;
   border: 1px solid var(--line-strong);
-  border-radius: 100px;
+  border-radius: 999px;
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 600;
@@ -53,7 +53,7 @@
 }
 
 .card {
-  --accent: var(--leaf);
+  --accent: var(--ok);
   display: flex;
   flex-direction: column;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -62,43 +62,33 @@
   background: var(--card);
 }
 
-/* Status rule: a short straight bar inside the card, so it never bends round the corners. */
-.card::before {
-  content: '';
-  display: block;
-  width: 2.5rem;
-  height: 4px;
-  margin-bottom: 1rem;
-  border-radius: 100px;
-  background: var(--accent);
-}
-
 .card[data-status='coming'] {
-  --accent: var(--mustard);
+  --accent: var(--pending);
 }
 
 .card[data-status='partner'] {
-  --accent: var(--cornflower);
+  --accent: var(--action);
 }
 
 .status {
+  --dot: var(--accent);
   align-self: flex-start;
   margin: 0 0 1rem;
 }
 
 .s-active {
-  background: #0e8a5f21;
-  color: var(--leaf-text);
+  background: var(--ok-wash);
+  color: var(--ink);
 }
 
 .s-coming {
-  background: #ffbf1f33;
-  color: var(--mustard-text);
+  background: var(--pending-wash);
+  color: var(--ink);
 }
 
 .s-partner {
-  background: #2f4fd821;
-  color: var(--cornflower-text);
+  background: var(--action-wash);
+  color: var(--ink-2);
 }
 
 .card .h3 {

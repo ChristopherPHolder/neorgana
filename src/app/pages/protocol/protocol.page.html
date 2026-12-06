@@ -13,7 +13,7 @@
     @for (s of stages; track s.n) {
       <li [class]="s.colour">
         <a routerLink="." [fragment]="'stage-' + s.n">
-          <span class="n" aria-hidden="true">0{{ s.n }}</span>
+          <span class="n" aria-hidden="true">{{ s.n }}</span>
           <span class="nm"><span class="visually-hidden">Stage {{ s.n }}: </span>{{ s.name }}</span>
         </a>
       </li>
@@ -37,7 +37,7 @@
       [attr.aria-labelledby]="'stage-h-' + s.n"
     >
       <h2 class="h2 stage-h" [id]="'stage-h-' + s.n">
-        <span class="n" aria-hidden="true">0{{ s.n }}</span>
+        <span class="n" aria-hidden="true">{{ s.n }}</span>
         <span><span class="visually-hidden">Stage {{ s.n }}: </span>{{ s.name }}</span>
       </h2>
       <div class="stage-body">

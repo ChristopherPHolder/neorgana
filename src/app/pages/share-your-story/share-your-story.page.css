@@ -47,8 +47,8 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: #d4105a14;
-  color: var(--plum);
+  background: var(--action-wash);
+  color: var(--action-deep);
   font-weight: 700;
   font-size: 0.875rem;
 }
@@ -123,10 +123,10 @@ fieldset {
   cursor: pointer;
 }
 .consent-item .check:has(:checked) {
-  border-color: var(--rose-deep);
+  border-color: var(--action-deep);
 }
 .consent-item .check:has([aria-invalid='true']) {
-  border-color: var(--coral-text);
+  border-color: var(--ink);
 }
 .tag {
   margin-left: 0.4rem;
@@ -139,20 +139,19 @@ fieldset {
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--coral-text);
+  color: var(--ink);
 }
 
 .summary {
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem;
-  border: 1.5px solid var(--coral-text);
-  border-left-width: 6px;
-  border-radius: var(--radius-s);
-  background: #d4105a0d;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-wash);
   outline: none;
 }
 .summary:focus-visible {
-  box-shadow: 0 0 0 3px #b00c4c40;
+  box-shadow: 0 0 0 3px #b3261e40;
 }
 .sum-h {
   margin: 0 0 0.5rem;
@@ -166,7 +165,7 @@ fieldset {
   margin-bottom: 0.35rem;
 }
 .summary a {
-  color: var(--coral-text);
+  color: var(--ink);
 }
 
 .send {
@@ -190,6 +189,6 @@ fieldset {
   display: block;
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem;
-  border: 1.5px solid var(--coral-text);
+  border: 1.5px solid var(--ink);
   border-radius: var(--radius-s);
 }

@@ -27,10 +27,10 @@
   grid-row: span 2;
   font-family: var(--disp);
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
-  color: var(--rose-deep);
+  color: var(--ink);
 }
 
 .list .h3 {
@@ -61,7 +61,7 @@
 
 .who bm-icon {
   margin-top: 0.15rem;
-  color: var(--rose-deep);
+  color: var(--action-deep);
 }
 
 @media (min-width: 64rem) {
@@ -85,7 +85,7 @@
   max-width: 48rem;
   margin-top: 2.5rem;
   padding: clamp(1.25rem, 3vw, 1.75rem);
-  border: 1.5px dashed var(--cornflower-text);
+  border: 1.5px dashed var(--ink-2);
   border-radius: var(--radius);
 }
 
@@ -142,7 +142,7 @@
 .t-name {
   font-family: var(--disp);
   font-size: 1.1875rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
 }
 
@@ -177,21 +177,21 @@
 }
 
 .next a:hover {
-  border-color: var(--rose-deep);
+  border-color: var(--action-deep);
 }
 
 .next bm-icon {
   grid-row: span 2;
-  color: var(--rose-deep);
+  color: var(--action-deep);
 }
 
 .nx-t {
   font-family: var(--disp);
   font-size: 1.375rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   text-decoration: underline;
-  text-decoration-color: var(--rose-deep);
+  text-decoration-color: var(--action-deep);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }

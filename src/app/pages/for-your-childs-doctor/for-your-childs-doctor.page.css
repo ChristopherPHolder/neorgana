@@ -4,11 +4,23 @@
 
 .block {
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* A hairline between two plain blocks; a tinted block is an inset sheet instead. */
+.block:not(.tint) + .block:not(.tint) {
   border-top: 1px solid var(--line);
 }
 
 .block.tint {
+  margin-block: clamp(0.5rem, 2vw, 1.5rem);
+  margin-inline: var(--sheet-inset);
+  border-radius: var(--radius-xl);
   background: var(--wash);
+}
+
+.block.tint .wrap {
+  max-width: calc(var(--max) - 2 * var(--sheet-inset));
+  padding-inline: calc(var(--gutter) - var(--sheet-inset));
 }
 
 .split {
@@ -101,7 +113,7 @@ p.body {
 .n {
   font-family: var(--disp);
   font-size: 1.375rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   color: var(--muted-text);
   font-variant-numeric: tabular-nums;
@@ -112,8 +124,7 @@ p.body {
 .study {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--cornflower-text);
-  border-radius: var(--radius);
+  border-radius: var(--radius-l);
   background: var(--card);
 }
 

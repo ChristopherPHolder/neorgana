@@ -27,12 +27,12 @@
   place-items: center;
   width: 100%;
   aspect-ratio: 4 / 5;
-  border: 1.5px dashed var(--line-strong);
-  border-radius: var(--radius);
-  background: #d4105a14;
-  font: 600 clamp(1.75rem, 4vw, 3rem) / 1 var(--disp);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-l);
+  background: var(--wash);
+  font: 500 clamp(1.75rem, 4vw, 3rem) / 1 var(--disp);
   letter-spacing: -0.02em;
-  color: var(--plum);
+  color: var(--muted-text);
 }
 
 .photo {
@@ -77,9 +77,7 @@
 .detail dt {
   margin-bottom: 0.2rem;
   font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 500;
   color: var(--muted-text);
 }
 
