@@ -1,0 +1,232 @@
+:host {
+  display: block;
+}
+
+.section[id] {
+  scroll-margin-top: var(--hdr);
+}
+
+.note {
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.note .placeholder-note {
+  margin-right: 0.4rem;
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 100px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.jump a:hover {
+  border-color: var(--ink);
+}
+
+.steps {
+  display: grid;
+  gap: 2rem;
+  max-width: var(--measure);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  padding-left: 3.5rem;
+  counter-increment: step;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1.5px solid var(--rose-deep);
+  border-radius: 50%;
+  color: var(--rose-deep);
+  font: 600 1rem/1 var(--disp);
+}
+
+.steps p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+.cost {
+  max-width: var(--measure);
+  margin-top: 2.5rem;
+}
+
+.cost .note {
+  margin: 0;
+}
+
+.ticks {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  line-height: 1.55;
+}
+
+.ticks li::marker {
+  color: var(--rose-deep);
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 2rem 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.stages li {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.num {
+  display: block;
+  margin-bottom: 0.75rem;
+  font: 600 2.25rem/1 var(--disp);
+  letter-spacing: -0.03em;
+}
+
+.coral .num {
+  color: var(--coral);
+}
+
+.cornflower .num {
+  color: var(--cornflower);
+}
+
+.leaf .num {
+  color: var(--leaf);
+}
+
+.mustard .num {
+  color: var(--mustard-text);
+}
+
+.stages p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.pair,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem 3rem;
+}
+
+.grid {
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.grid .panel p {
+  line-height: 1.55;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chips .chip {
+  font-size: 0.8125rem;
+}
+
+.sources {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+
+.airports {
+  margin: 0 0 1rem;
+}
+
+.airports dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.airports dd {
+  margin: 0.15rem 0 0.9rem;
+}
+
+.airports strong {
+  margin-right: 0.4rem;
+  font-family: var(--disp);
+  font-size: 1.25rem;
+}
+
+.check-cols {
+  display: grid;
+  gap: 2rem;
+}
+
+.next {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .check-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 5rem;
+  }
+
+  .next {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .next .h2 {
+    margin: 0;
+  }
+}
