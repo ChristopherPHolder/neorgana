@@ -167,6 +167,8 @@ export interface Location {
   readonly url?: string;
   /** Open decision that still qualifies this entry (/brand#decisions). Show it as a placeholder note. */
   readonly pending?: string;
+  /** Photograph from the live programme site, with its description. */
+  readonly photo?: { readonly src: string; readonly alt: string };
 }
 
 export const LOCATIONS: readonly Location[] = [
@@ -176,6 +178,10 @@ export const LOCATIONS: readonly Location[] = [
     country: 'México',
     status: 'active',
     summary: 'The main clinic centre of the programme.',
+    photo: {
+      src: '/img/neorgana-clinic-merida.webp',
+      alt: 'The reception of the Neorgana clinic in Mérida: a white desk, a blue wall with the Neorgana name and a row of chairs.',
+    },
   },
   {
     slug: 'cancun',
@@ -183,6 +189,10 @@ export const LOCATIONS: readonly Location[] = [
     country: 'México',
     status: 'active',
     summary: 'A hospital campus, for medically complex cases that need hospital-level oversight.',
+    photo: {
+      src: '/img/Cancun.webp',
+      alt: 'Cancún from the air: the hotel zone between the lagoon and the turquoise sea.',
+    },
   },
   {
     slug: 'united-states',
@@ -215,6 +225,8 @@ export interface Clinician {
   readonly role: string;
   readonly focus: string;
   readonly credentials?: readonly string[];
+  /** Portrait from the live programme site. */
+  readonly portrait?: string;
 }
 
 export const TEAM: readonly Clinician[] = [
@@ -222,17 +234,20 @@ export const TEAM: readonly Clinician[] = [
     name: 'Dr. J. Omar Novelo-Baeza, MD',
     role: 'Medical director · Neorgana Regenerative',
     focus: 'Paediatric neuroregeneration, regenerative medicine, family medicine.',
+    portrait: '/img/dr-novelo.webp',
   },
   {
     name: 'Dr. Gabriel Jesús Salazar Estrella',
     role: 'Emergency response & regenerative medicine',
     focus: 'Emergency medicine, regenerative medicine.',
+    portrait: '/img/dr-gabriel-salazar.webp',
     credentials: ['AHA Advanced CPR'],
   },
   {
     name: 'Dra. Carla Cecilia Abud Eljure',
     role: 'Anaesthesiology',
     focus: 'Anaesthesiology.',
+    portrait: '/img/dr-carla-abud-clean.webp',
     credentials: [
       'MD, Universidad Anáhuac Mayab',
       'Internship, University Hospital of Santiago de Compostela',

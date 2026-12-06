@@ -16,17 +16,17 @@
 }
 
 .s-active {
-  background: #5d8e4e21;
+  background: #0e8a5f21;
   color: var(--leaf-text);
 }
 
 .s-coming {
-  background: #e8a33d29;
+  background: #ffbf1f33;
   color: var(--mustard-text);
 }
 
 .s-partner {
-  background: #4e7fc221;
+  background: #2f4fd821;
   color: var(--cornflower-text);
 }
 
@@ -157,4 +157,18 @@
     grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 1fr);
     align-items: start;
   }
+}
+
+.place {
+  margin-block: 0;
+}
+
+.place img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 32rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-l);
 }

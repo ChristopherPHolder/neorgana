@@ -25,6 +25,15 @@ import { MoreLink } from './more-link';
         <a appMore routerLink="/team">Who leads the protocol</a>
       </div>
       <div class="panel">
+        <!-- Photograph from the live programme site; family consent for web use is open decision D14. -->
+        <img
+          class="photo"
+          src="/img/neorgana-therapy-mirror.webp"
+          alt="A small boy in glasses standing at a table in a therapy room, with a treadmill and walking frame behind him."
+          width="1600"
+          height="1200"
+          loading="lazy"
+        />
         <h3 class="h3">Regeneration is more than cell administration</h3>
         <p>
           Cellular integration therapies run before, during and after administration. Each child is
@@ -54,6 +63,21 @@ import { MoreLink } from './more-link';
     .director .placeholder-note {
       margin-top: 0.4rem;
     }
+    .panel {
+      --pad: clamp(1.25rem, 3vw, 2rem);
+      overflow: clip;
+      padding: 0 var(--pad) var(--pad);
+      border-radius: var(--radius-l);
+    }
+    .photo {
+      display: block;
+      width: calc(100% + 2 * var(--pad));
+      max-width: none;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      margin: 0 calc(-1 * var(--pad)) 1.5rem;
+      object-fit: cover;
+    }
     .panel p {
       margin: 0 0 1.25rem;
       color: var(--ink-2);
@@ -77,7 +101,7 @@ import { MoreLink } from './more-link';
         align-items: center;
       }
       .panel {
-        padding: 2.5rem;
+        --pad: 2.5rem;
       }
     }
   `,

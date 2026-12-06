@@ -1,72 +1,85 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SITE_CLAIMS, STAGES, type StageColour } from '../../content/site';
+import { CONTACT, SITE_CLAIMS } from '../../content/site';
 import { Tm } from './tm';
 
-/** One arc of the hero mark, in SVG path syntax. Angles in degrees, clockwise from 3 o'clock. */
-function arc(r: number, start: number, sweep: number): string {
-  const c = 240;
-  const at = (deg: number) => {
-    const rad = (deg * Math.PI) / 180;
-    return `${(c + r * Math.cos(rad)).toFixed(1)} ${(c + r * Math.sin(rad)).toFixed(1)}`;
-  };
-  return `M ${at(start)} A ${r} ${r} 0 ${sweep > 180 ? 1 : 0} 1 ${at(start + sweep)}`;
-}
-
 /**
- * Decorative mark: one arc per protocol stage, inner to outer, in the stage
- * colours, opening outwards around a Rose Deep point. Authored here; no photo.
+ * The yoke: the añil field carries the promise, a real photograph from the
+ * programme and the consultation offer in its working form (what it costs,
+ * how long, how, and the one action). A stitched seam closes the yoke; the
+ * proof points sit on cotton below it.
+ *
+ * Photograph from the live programme site; family consent for web use is
+ * open decision D14, as it is on the live site.
  */
-const ARCS: readonly { d: string; colour: StageColour }[] = STAGES.map((s, i) => ({
-  d: arc(62 + i * 50, 168 + i * 24, 272 - i * 22),
-  colour: s.colour,
-}));
-
 @Component({
   selector: 'section[appHomeHero]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, Tm],
   template: `
-    <div class="wrap hero">
-      <div class="copy">
-        <h1 class="display" id="home-title">Paediatric NeuroRegeneration at a higher standard</h1>
-        <p class="lede">
-          A safety-first protocol designed for children, built around authentic Dezawa
-          MuseCells<span class="tm">®</span> and carried out with participating clinics. We explain
-          every step before we ask you to decide anything.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary btn-hero" routerLink="/consultation">Book a consultation</a>
-          <a class="btn btn-ghost" routerLink="/protocol">Read the protocol</a>
+    <div class="yoke">
+      <div class="wrap hero">
+        <div class="copy">
+          <h1 class="display" id="home-title">Paediatric NeuroRegeneration at a higher standard</h1>
+          <p class="lede">
+            A safety-first protocol designed for children, built around authentic Dezawa
+            MuseCells<span class="tm">®</span> and carried out with participating clinics. We
+            explain every step before we ask you to decide anything.
+          </p>
+
+          <div class="offer">
+            <h2 class="offer-title">Start with a consultation</h2>
+            <dl class="terms">
+              <div>
+                <dt>Cost</dt>
+                <dd>Complimentary</dd>
+              </div>
+              <div>
+                <dt>Length</dt>
+                <dd>One hour</dd>
+              </div>
+              <div>
+                <dt>Format</dt>
+                <dd>Video or telephone</dd>
+              </div>
+            </dl>
+            <div class="actions">
+              <a class="btn btn-primary btn-hero" routerLink="/consultation">Book a consultation</a>
+              <a class="btn btn-ghost" routerLink="/protocol">Read the protocol</a>
+            </div>
+            <p class="reply">No obligation. We reply {{ contact.responseTime }}.</p>
+          </div>
         </div>
+
+        <figure class="photo">
+          <img
+            src="/img/neorgana-hero-smile.webp"
+            alt="A young boy lying back on a pillow and laughing, with soft sensors on his forehead during a therapy session."
+            width="1036"
+            height="1295"
+            fetchpriority="high"
+          />
+          <img class="flower" src="/img/stitch/flower.svg" alt="" width="42" height="42" />
+        </figure>
       </div>
+    </div>
+    <span class="seam" aria-hidden="true"></span>
 
-      <svg class="mark" viewBox="0 0 480 480" aria-hidden="true" focusable="false">
-        @for (a of arcs; track a.colour) {
-          <path [attr.d]="a.d" [attr.stroke]="'var(--' + a.colour + ')'" />
-        }
-        <circle cx="240" cy="240" r="15" />
-      </svg>
-
+    <div class="wrap">
       <ul class="proof" aria-label="Proof points">
         <li class="seal">
-          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-            <path
-              d="M12 2.5 14.2 4.6 17.2 4.2 17.9 7.1 20.6 8.6 19.5 11.4 20.6 14.2 17.9 15.7 17.2 18.6 14.2 18.2 12 20.3 9.8 18.2 6.8 18.6 6.1 15.7 3.4 14.2 4.5 11.4 3.4 8.6 6.1 7.1 6.8 4.2 9.8 4.6Z"
-            />
-            <path class="tick" d="m8.4 11.6 2.5 2.4 4.8-5" />
-          </svg>
+          <img src="/img/seal.webp" alt="" width="778" height="168" />
           <span><app-tm [text]="claims.authorised" /></span>
         </li>
         <!-- Site claims: shown as written on the live site, unverified (open decisions D12, D10). -->
         <li class="claim">
-          <span>{{ claims.patients.text }}</span>
+          <span class="claim-text">{{ claims.patients.text }}</span>
           <span class="placeholder-note"
             >Site claim, not yet verified ({{ claims.patients.pending }})</span
           >
         </li>
         <li class="claim">
-          <span>{{ claims.locations.text }}</span>
+          <span class="claim-text">{{ claims.locations.text }}</span>
           <span class="placeholder-note"
             >Site claim, not yet verified ({{ claims.locations.pending }})</span
           >
@@ -78,104 +91,160 @@ const ARCS: readonly { d: string; colour: StageColour }[] = STAGES.map((s, i) =>
     :host {
       display: block;
     }
+    .yoke {
+      overflow: clip;
+    }
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
       gap: 2.5rem;
-      padding-block: clamp(2.5rem, 8vw, 6.5rem) clamp(1rem, 3vw, 2rem);
+      padding-block: clamp(2.5rem, 7vw, 5.5rem) 0;
     }
     .display {
-      max-width: 13ch;
-      font-size: clamp(2.5rem, 7.2vw, 4.75rem);
+      max-width: 12ch;
+      font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+      color: var(--on-field);
     }
     .lede {
+      max-width: 44ch;
       margin-bottom: 2rem;
-      max-width: 46ch;
     }
-    .mark {
-      display: none;
+    .offer {
+      max-width: 34rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #ffffff59;
     }
-    .mark path {
-      fill: none;
-      stroke-width: 22;
-      stroke-linecap: round;
+    .offer-title {
+      margin: 0 0 0.75rem;
+      font: 700 1.125rem/1.3 var(--disp);
+      color: var(--marigold);
     }
-    .mark circle {
-      fill: var(--rose-deep);
+    .terms {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      gap: 0.25rem 2rem;
+      margin: 0 0 1.5rem;
+    }
+    .terms div {
+      display: grid;
+      align-content: start;
+      gap: 0.1rem;
+    }
+    dt {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-field-2);
+    }
+    dd {
+      margin: 0;
+      font: 600 1.0625rem/1.3 var(--disp);
+      color: var(--on-field);
+    }
+    .reply {
+      margin: 1rem 0 0;
+      font-size: 0.9375rem;
+      color: var(--on-field-2);
+    }
+    .photo {
+      position: relative;
+      margin: 0;
+      align-self: end;
+    }
+    .photo img:first-child {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 50% 30%;
+      border: 10px solid var(--paper);
+      border-bottom: 0;
+      border-radius: var(--radius-l) var(--radius-l) 0 0;
+    }
+    .flower {
+      position: absolute;
+      top: -1.25rem;
+      left: -0.25rem;
+      width: 3.5rem;
+      height: auto;
+    }
+    .seam {
+      background-color: var(--paper);
     }
     .proof {
       display: grid;
-      gap: 0;
       margin: 0;
       padding: 0;
       list-style: none;
-      border-top: 1px solid var(--line-strong);
     }
     .proof li {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.35rem 0.75rem;
-      padding-block: 1rem;
+      gap: 0.4rem 0.75rem;
+      padding-block: 1.1rem;
       border-bottom: 1px solid var(--line);
       font-size: 0.9375rem;
       line-height: 1.4;
     }
-    .proof .seal {
+    .seal {
       font-weight: 600;
-      flex-wrap: nowrap;
     }
-    .seal svg {
-      flex: none;
+    .seal img {
+      width: 9.5rem;
+      height: auto;
     }
-    .seal path {
-      fill: #c2567814;
-      stroke: var(--rose-deep);
-      stroke-width: 1.4;
-      stroke-linejoin: round;
-    }
-    .seal .tick {
-      fill: none;
-      stroke-linecap: round;
-    }
-    .claim {
-      color: var(--ink-2);
+    .claim-text {
+      font: 700 1.25rem/1.2 var(--disp);
+      letter-spacing: -0.01em;
     }
     @media (min-width: 40rem) {
       .proof {
-        grid-template-columns: 1.2fr 1fr 1fr;
-        column-gap: 1.5rem;
+        grid-template-columns: 1.3fr 1fr 1fr;
+        column-gap: 2rem;
+        padding-block: 1.5rem 0.5rem;
       }
       .proof li {
-        align-content: start;
+        flex-direction: column;
         align-items: flex-start;
         border-bottom: 0;
-        padding-block: 1.25rem 0;
       }
-      .claim {
-        flex-direction: column;
+    }
+    @media (max-width: 30rem) {
+      .terms {
+        gap: 0.25rem 1.25rem;
+      }
+      .actions .btn {
+        flex: 1 1 100%;
       }
     }
     @media (min-width: 60rem) {
       .hero {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-        column-gap: clamp(2rem, 5vw, 5rem);
-        row-gap: clamp(3rem, 6vw, 4.5rem);
-        align-items: center;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        column-gap: clamp(2.5rem, 5vw, 5rem);
+        padding-top: clamp(3.5rem, 6vw, 5.5rem);
       }
-      .mark {
-        display: block;
-        width: 100%;
-        max-width: 26rem;
-        justify-self: end;
+      .copy {
+        padding-bottom: clamp(3rem, 5vw, 4.5rem);
       }
-      .proof {
-        grid-column: 1 / -1;
+      .photo {
+        align-self: stretch;
+        display: flex;
+      }
+      .photo img:first-child {
+        flex: 1;
+        min-height: 100%;
+        aspect-ratio: auto;
+      }
+      .flower {
+        top: -1.75rem;
+        left: -1.75rem;
+        width: 4.5rem;
       }
     }
   `,
 })
 export class HomeHero {
   protected readonly claims = SITE_CLAIMS;
-  protected readonly arcs = ARCS;
+  protected readonly contact = CONTACT;
 }

@@ -2,7 +2,7 @@
   display: block;
 }
 
-/* Stage colours: the vivid accent for bars, the text-grade shade for numerals. */
+/* Stage threads: the colour of each stage's cross-stitch flower. Numerals stay in Ink. */
 .coral {
   --accent: var(--coral);
   --accent-text: var(--coral-text);
@@ -22,7 +22,7 @@
 
 .n {
   font-family: var(--disp);
-  font-weight: 600;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: var(--accent-text);
 }
@@ -50,8 +50,6 @@
   min-height: 44px;
   height: 100%;
   padding: 1rem 0.75rem 1rem 0;
-  border-top: 3px solid var(--accent);
-  margin-top: -1px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -64,6 +62,17 @@
 .index .n {
   font-size: 1.75rem;
   line-height: 1;
+}
+
+.index a::before,
+.stage-h::before {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--accent);
+  mask: url('/img/stitch/flower.svg') center / contain no-repeat;
 }
 
 .index .nm {
@@ -105,13 +114,11 @@
 }
 
 .stage-h::before {
-  content: '';
   grid-column: 1 / -1;
-  width: 3rem;
-  height: 4px;
-  margin-bottom: 1rem;
-  border-radius: 2px;
-  background: var(--accent);
+  align-self: start;
+  width: 2.625rem;
+  height: 2.625rem;
+  margin-bottom: 0.75rem;
 }
 
 .sum {
@@ -269,7 +276,7 @@
 }
 
 .ink .prose {
-  color: #d9d3c8;
+  color: var(--on-field-2);
 }
 
 .ink a {

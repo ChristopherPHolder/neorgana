@@ -4,11 +4,11 @@ import { CUSTODY_STEPS } from '../../content/site';
 import { MoreLink } from './more-link';
 
 /**
- * Part two of the case: the five-step chain of custody as a compact stepper
- * (Rose line, numbered circles, Bricolage names, Newsreader glosses; manual,
- * "Web"). The page's one motion moment: on wide screens the line draws as
+ * Part two of the case: the five-step chain of custody, sewn. Each step is a
+ * square marker on one running stitch, the way a counted thread advances.
+ * The page's one motion moment: on wide screens the stitch sews itself as
  * the stepper scrolls into view, only where scroll-driven animation exists
- * and motion is welcome. Without either, the line is simply there.
+ * and motion is welcome. Without either, the stitch is simply there.
  */
 @Component({
   selector: 'section[appHomeCustody]',
@@ -65,8 +65,8 @@ import { MoreLink } from './more-link';
       top: var(--dot);
       bottom: -1.75rem;
       left: calc(var(--dot) / 2 - 1px);
-      width: 2px;
-      background: var(--rose);
+      width: 3px;
+      background: repeating-linear-gradient(180deg, var(--action) 0 9px, transparent 9px 15px);
     }
     .dot {
       grid-row: span 2;
@@ -74,14 +74,16 @@ import { MoreLink } from './more-link';
       place-items: center;
       width: var(--dot);
       height: var(--dot);
-      border: 2px solid var(--rose);
-      border-radius: 50%;
-      background: var(--card);
+      position: relative;
+      z-index: 1;
+      border-radius: var(--radius-s);
+      background: var(--field);
+      box-shadow: 0 0 0 5px var(--wash);
       font-family: var(--disp);
-      font-weight: 600;
-      font-size: 0.9375rem;
+      font-weight: 700;
+      font-size: 1rem;
       font-variant-numeric: tabular-nums;
-      color: var(--rose-deep);
+      color: var(--on-field);
     }
     .name {
       padding-top: 0.6rem;
@@ -108,8 +110,8 @@ import { MoreLink } from './more-link';
         top: calc(var(--dot) / 2 - 1px);
         left: calc(var(--dot) / 2);
         right: calc(20% - var(--dot) / 2);
-        height: 2px;
-        background: var(--rose);
+        height: 3px;
+        background: repeating-linear-gradient(90deg, var(--action) 0 12px, transparent 12px 20px);
         transform-origin: left;
       }
       .stepper li::after {

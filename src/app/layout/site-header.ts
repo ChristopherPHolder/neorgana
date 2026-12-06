@@ -78,7 +78,7 @@ import { PRIMARY_NAV } from '../content/site';
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: color-mix(in srgb, var(--paper) 94%, transparent);
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
       backdrop-filter: blur(12px);
     }
     .hdr-in {
@@ -109,22 +109,24 @@ import { PRIMARY_NAV } from '../content/site';
       display: block;
       padding: 0.5rem 0.75rem;
       border-radius: 8px;
-      color: var(--ink-2);
+      color: var(--ink);
       font-size: 0.9375rem;
-      font-weight: 500;
+      font-weight: 550;
       text-decoration: none;
       transition:
         color 0.2s var(--ease),
         background 0.2s var(--ease);
     }
     .nav a:not(.btn):hover {
-      background: #23201d0a;
+      background: var(--wash);
       color: var(--ink);
     }
+    /* The active place is stitched: a row of bugambilia crosses under the word. */
     .nav a.active {
       color: var(--ink);
-      font-weight: 600;
-      box-shadow: inset 0 -2px 0 var(--rose);
+      font-weight: 700;
+      background: url('/img/stitch/x-action.svg') repeat-x left bottom / 7px 7px;
+      background-origin: content-box;
       border-radius: 0;
     }
     .nav-cta,
@@ -156,8 +158,8 @@ import { PRIMARY_NAV } from '../content/site';
         gap: 0.5rem;
         min-height: 44px;
         padding: 0 1rem;
-        border: 1.5px solid var(--line-strong);
-        border-radius: 100px;
+        border: 1.5px solid var(--ink);
+        border-radius: var(--radius-s);
         background: transparent;
         color: var(--ink);
         font: 600 0.9375rem/1 var(--body);
@@ -202,13 +204,14 @@ import { PRIMARY_NAV } from '../content/site';
         border-bottom: 1px solid var(--line);
         border-radius: 0;
         font-family: var(--disp);
-        font-size: 1.375rem;
-        font-weight: 600;
+        font-size: 1.5rem;
+        font-weight: 700;
         color: var(--ink);
       }
       .nav a.active {
-        box-shadow: none;
-        color: var(--rose-deep);
+        background-position: left calc(100% - 0.35rem);
+        background-origin: border-box;
+        color: var(--action-deep);
       }
       .nav-cta {
         display: inline-flex;

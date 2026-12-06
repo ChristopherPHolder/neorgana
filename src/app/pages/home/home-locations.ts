@@ -26,6 +26,9 @@ const STATUS_LABEL: Record<Location['status'], string> = {
       <ul class="active">
         @for (l of active; track l.slug) {
           <li>
+            @if (l.photo; as ph) {
+              <img class="photo" [src]="ph.src" [alt]="ph.alt" loading="lazy" />
+            }
             <span class="status">{{ label[l.status] }} · {{ l.country }}</span>
             <h3 class="h2">
               <a [routerLink]="['/locations', l.slug]">{{ l.name }}</a>
@@ -68,10 +71,22 @@ const STATUS_LABEL: Record<Location['status'], string> = {
       margin-bottom: 2rem;
     }
     .active li {
-      padding: clamp(1.5rem, 3vw, 2.25rem);
+      padding: 0 0 clamp(1.5rem, 3vw, 2rem);
+      overflow: clip;
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: var(--radius-l);
       background: var(--card);
+    }
+    .active li > :not(.photo) {
+      margin-inline: clamp(1.5rem, 3vw, 2rem);
+    }
+    .photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      margin-bottom: 1.25rem;
+      object-fit: cover;
     }
     .active .h2 {
       margin: 0.25rem 0 0.5rem;
@@ -92,9 +107,9 @@ const STATUS_LABEL: Record<Location['status'], string> = {
       color: var(--ink-2);
     }
     .status {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted-text);
     }

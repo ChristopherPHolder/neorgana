@@ -87,17 +87,17 @@
 }
 
 .s-active {
-  background: #5d8e4e21;
+  background: #0e8a5f21;
   color: var(--leaf-text);
 }
 
 .s-coming {
-  background: #e8a33d29;
+  background: #ffbf1f33;
   color: var(--mustard-text);
 }
 
 .s-partner {
-  background: #4e7fc221;
+  background: #2f4fd821;
   color: var(--cornflower-text);
 }
 

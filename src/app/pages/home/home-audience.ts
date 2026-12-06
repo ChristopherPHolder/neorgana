@@ -23,11 +23,22 @@ import { MoreLink } from './more-link';
         </p>
         <a appMore routerLink="/faq">Questions families ask about candidacy</a>
       </div>
-      <ul class="conditions">
-        @for (c of conditions; track c) {
-          <li>{{ c }}</li>
-        }
-      </ul>
+      <div class="side">
+        <!-- Photograph from the live programme site; family consent for web use is open decision D14. -->
+        <img
+          class="photo"
+          src="/img/neorgana-hero-family.webp"
+          alt="A mother sitting on a sofa with her young son on her lap, talking."
+          width="1036"
+          height="1295"
+          loading="lazy"
+        />
+        <ul class="conditions">
+          @for (c of conditions; track c) {
+            <li>{{ c }}</li>
+          }
+        </ul>
+      </div>
     </div>
   `,
   styles: `
@@ -43,14 +54,26 @@ import { MoreLink } from './more-link';
       margin: 0 0 0.75rem;
       color: var(--ink-2);
     }
+    .photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      margin-bottom: 1.5rem;
+      object-fit: cover;
+      object-position: 50% 25%;
+      border-radius: var(--radius-l);
+    }
     .conditions {
       margin: 0;
       padding: 0;
       list-style: none;
-      border-top: 1px solid var(--line-strong);
     }
     .conditions li {
-      padding-block: 1.1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      padding-block: 1rem;
       border-bottom: 1px solid var(--line);
       font-family: var(--disp);
       font-size: clamp(1.375rem, 2.6vw, 1.875rem);
@@ -58,14 +81,21 @@ import { MoreLink } from './more-link';
       line-height: 1.2;
       letter-spacing: -0.015em;
     }
+    .conditions li::before {
+      content: '';
+      flex: none;
+      width: 0.875rem;
+      height: 0.875rem;
+      background: url('/img/stitch/x-action.svg') center / contain no-repeat;
+    }
     @media (min-width: 60rem) {
       .grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: clamp(3rem, 7vw, 6rem);
         align-items: start;
       }
-      .conditions {
-        margin-top: 0.5rem;
+      .grid {
+        align-items: center;
       }
     }
   `,
