@@ -1,0 +1,740 @@
+<app-page-header
+  title="Book a Complimentary Consultation"
+  lede="One hour with a Neorgana programme consultant, by video or telephone. It is a candidacy review: you learn whether the programme may suit your child, and there is no obligation."
+/>
+
+<section class="wrap facts" aria-label="About the consultation">
+  <ul>
+    <li>
+      <strong>Complimentary</strong>
+      <span>There is no charge for the consultation.</span>
+    </li>
+    <li>
+      <strong>One hour</strong>
+      <span>Time for your child's history and every question you bring.</span>
+    </li>
+    <li>
+      <strong>Video or telephone</strong>
+      <span>Whichever suits you. You choose in step 4.</span>
+    </li>
+    <li>
+      <strong>No obligation</strong>
+      <span>Qualified medical professionals decide candidacy. Nothing is promised in advance.</span>
+    </li>
+  </ul>
+</section>
+
+<div class="wrap layout">
+  <aside class="aside">
+    @if (phase() !== 'sent') {
+      <nav class="stepper" aria-label="Booking steps">
+        <p class="stepper-now" aria-hidden="true">
+          Step {{ step() + 1 }} of {{ steps.length }} · {{ steps[step()].name }}
+        </p>
+        <ol>
+          @for (s of steps; track s.n; let i = $index) {
+            <li
+              [class.done]="i < step()"
+              [class.current]="i === step()"
+              [attr.aria-current]="i === step() ? 'step' : null"
+            >
+              @if (i < step()) {
+                <button type="button" class="step" (click)="goTo(i)">
+                  <span class="num" aria-hidden="true">{{ s.n }}</span>
+                  <span class="name"
+                    >{{ s.name }}<span class="visually-hidden">, done. Go back to it</span></span
+                  >
+                </button>
+              } @else {
+                <span class="step">
+                  <span class="num" aria-hidden="true">{{ s.n }}</span>
+                  <span class="name"
+                    >{{ s.name
+                    }}<span class="visually-hidden">{{
+                      i === step() ? ', current step' : ', to do'
+                    }}</span></span
+                  >
+                </span>
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+    }
+
+    <div class="next-steps">
+      <h2 class="h3">What Happens Next</h2>
+      <ol>
+        <li>You send your request. Nothing is booked yet.</li>
+        <li>
+          A programme consultant reads it and replies {{ contact.responseTime }} to offer a time.
+        </li>
+        <li>You talk for an hour. The clinical team then decides candidacy with you.</li>
+      </ol>
+      <p class="small">
+        You are welcome to talk the programme over with your child's own doctor, before or after the
+        consultation.
+      </p>
+      <p class="small">
+        Questions first? Write to <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>.
+      </p>
+    </div>
+  </aside>
+
+  <div class="panel main">
+    @if (phase() === 'sent') {
+      <div class="done">
+        <h2 class="h2" #doneHeading tabindex="-1">Request Received</h2>
+        <p class="lede">
+          We have your request. A real person will read it and reply within 2 business days.
+        </p>
+        @if (records().length) {
+          <p>
+            We have your
+            {{ records().length === 1 ? 'document' : records().length + ' documents' }}. Only the
+            clinical team will review them.
+          </p>
+        }
+        <p>
+          The consultant will write to {{ form().email }} to offer a time for your
+          {{ form().mode === 'video' ? 'video' : 'telephone' }} consultation. It is complimentary,
+          one hour long, and there is no obligation.
+        </p>
+        <p class="placeholder-note">
+          Preview site: no booking service is connected yet (open decision D19), so nothing was sent
+          and no file left this device.
+        </p>
+        <div class="actions">
+          <a class="btn btn-ghost" routerLink="/plan-your-visit">Read about planning your visit</a>
+          <button type="button" class="btn btn-ghost" (click)="startAgain()">
+            Start a new request
+          </button>
+        </div>
+      </div>
+    } @else {
+      <noscript class="no-js"
+        >This form needs JavaScript, which is turned off in your browser. You can write to
+        {{ contact.email }} instead, and a real person will reply within 2 business days.</noscript
+      >
+      <form novalidate (submit)="onSubmit($event)" aria-labelledby="bk-step-h">
+        <h2 class="h2 step-h" id="bk-step-h" #stepHeading tabindex="-1">
+          <span class="visually-hidden">Step {{ step() + 1 }} of {{ steps.length }}: </span
+          >{{ steps[step()].title }}
+        </h2>
+
+        @if (errors().length) {
+          <div class="summary" #summary tabindex="-1" aria-labelledby="bk-sum-h">
+            <h3 class="sum-h" id="bk-sum-h">
+              {{ errors().length === 1 ? 'One thing' : errors().length + ' things' }} to check
+              before you continue
+            </h3>
+            <ul>
+              @for (e of errors(); track e.id) {
+                <li>
+                  <a [attr.href]="'#' + e.id" (click)="jump($event, e.id)">{{ e.message }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        @switch (step()) {
+          @case (0) {
+            <p class="intro">
+              Tell us a little about your child. We do not need their name at this stage.
+            </p>
+            <div class="field">
+              <label for="bk-age">Your child's age <span class="req">Required</span></label>
+              <p class="help" id="bk-age-help">
+                The paediatric programme is for children under 18.
+              </p>
+              <select
+                id="bk-age"
+                class="select"
+                (change)="set('childAge', value($event))"
+                [attr.aria-invalid]="err('bk-age') ? true : null"
+                [attr.aria-describedby]="describedBy('bk-age', true)"
+              >
+                <option value="">Choose an age</option>
+                @for (a of ages; track a) {
+                  <option [value]="a" [selected]="a === form().childAge">{{ a }}</option>
+                }
+              </select>
+              @if (err('bk-age'); as e) {
+                <p class="error" id="bk-age-err">{{ e }}</p>
+              }
+            </div>
+
+            <div class="field">
+              <label for="bk-condition"
+                >Your child's condition <span class="req">Required</span></label
+              >
+              <p class="help" id="bk-condition-help">
+                In your own words: the diagnosis if there is one, and what daily life is like. A
+                sentence or two is enough; the consultant will ask more.
+              </p>
+              <textarea
+                id="bk-condition"
+                class="textarea"
+                rows="4"
+                [value]="form().condition"
+                (input)="set('condition', value($event))"
+                [attr.aria-invalid]="err('bk-condition') ? true : null"
+                [attr.aria-describedby]="describedBy('bk-condition', true)"
+              ></textarea>
+              @if (err('bk-condition'); as e) {
+                <p class="error" id="bk-condition-err">{{ e }}</p>
+              }
+            </div>
+
+            <div class="field">
+              <label for="bk-choice"
+                >Does one of these describe it? <span class="opt">Optional</span></label
+              >
+              <p class="help" id="bk-choice-help">
+                It helps us prepare. It is not a diagnosis, and you can leave it.
+              </p>
+              <select
+                id="bk-choice"
+                class="select"
+                aria-describedby="bk-choice-help"
+                (change)="set('conditionChoice', value($event))"
+              >
+                <option value="">Choose one, if it fits</option>
+                @for (c of conditions; track c) {
+                  <option [value]="c" [selected]="c === form().conditionChoice">{{ c }}</option>
+                }
+                <option
+                  value="None of these, or not sure"
+                  [selected]="form().conditionChoice === 'None of these, or not sure'"
+                >
+                  None of these, or not sure
+                </option>
+              </select>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="bk-country"
+                  >Country where your child lives <span class="req">Required</span></label
+                >
+                <input
+                  id="bk-country"
+                  class="input"
+                  type="text"
+                  autocomplete="country-name"
+                  [value]="form().country"
+                  (input)="set('country', value($event))"
+                  [attr.aria-invalid]="err('bk-country') ? true : null"
+                  [attr.aria-describedby]="describedBy('bk-country')"
+                />
+                @if (err('bk-country'); as e) {
+                  <p class="error" id="bk-country-err">{{ e }}</p>
+                }
+              </div>
+              <div class="field">
+                <label for="bk-language"
+                  >Language for the consultation <span class="req">Required</span></label
+                >
+                <input
+                  id="bk-language"
+                  class="input"
+                  type="text"
+                  [value]="form().language"
+                  (input)="set('language', value($event))"
+                  [attr.aria-invalid]="err('bk-language') ? true : null"
+                  [attr.aria-describedby]="describedBy('bk-language', true)"
+                />
+                <p class="help" id="bk-language-help">For example English, Spanish or Arabic.</p>
+                @if (err('bk-language'); as e) {
+                  <p class="error" id="bk-language-err">{{ e }}</p>
+                }
+              </div>
+            </div>
+          }
+
+          @case (1) {
+            <p class="intro">So the consultant knows who to ask for, and how to reach you.</p>
+            <div class="field">
+              <label for="bk-name"
+                >Parent or guardian's full name <span class="req">Required</span></label
+              >
+              <input
+                id="bk-name"
+                class="input"
+                type="text"
+                autocomplete="name"
+                [value]="form().guardianName"
+                (input)="set('guardianName', value($event))"
+                [attr.aria-invalid]="err('bk-name') ? true : null"
+                [attr.aria-describedby]="describedBy('bk-name')"
+              />
+              @if (err('bk-name'); as e) {
+                <p class="error" id="bk-name-err">{{ e }}</p>
+              }
+            </div>
+
+            <div class="field">
+              <label for="bk-relationship"
+                >Your relationship to your child <span class="req">Required</span></label
+              >
+              <select
+                id="bk-relationship"
+                class="select"
+                (change)="set('relationship', value($event))"
+                [attr.aria-invalid]="err('bk-relationship') ? true : null"
+                [attr.aria-describedby]="describedBy('bk-relationship')"
+              >
+                <option value="">Choose one</option>
+                @for (r of relationships; track r) {
+                  <option [value]="r" [selected]="r === form().relationship">{{ r }}</option>
+                }
+              </select>
+              @if (err('bk-relationship'); as e) {
+                <p class="error" id="bk-relationship-err">{{ e }}</p>
+              }
+            </div>
+
+            <div class="field">
+              <label for="bk-email">Email <span class="req">Required</span></label>
+              <p class="help" id="bk-email-help">
+                We reply here {{ contact.responseTime }}, from {{ contact.email }}.
+              </p>
+              <input
+                id="bk-email"
+                class="input"
+                type="email"
+                autocomplete="email"
+                spellcheck="false"
+                [value]="form().email"
+                (input)="set('email', value($event))"
+                [attr.aria-invalid]="err('bk-email') ? true : null"
+                [attr.aria-describedby]="describedBy('bk-email', true)"
+              />
+              @if (err('bk-email'); as e) {
+                <p class="error" id="bk-email-err">{{ e }}</p>
+              }
+            </div>
+
+            <div class="field">
+              <label for="bk-phone">Telephone or WhatsApp <span class="opt">Optional</span></label>
+              <p class="help" id="bk-phone-help">
+                Include the country code. We use it only to arrange or hold the consultation.
+              </p>
+              <input
+                id="bk-phone"
+                class="input"
+                type="tel"
+                autocomplete="tel"
+                [value]="form().phone"
+                (input)="set('phone', value($event))"
+                [attr.aria-invalid]="err('bk-phone') ? true : null"
+                [attr.aria-describedby]="describedBy('bk-phone', true)"
+              />
+              @if (err('bk-phone'); as e) {
+                <p class="error" id="bk-phone-err">{{ e }}</p>
+              }
+            </div>
+
+            <div class="field">
+              <label for="bk-tz">Your time zone <span class="req">Required</span></label>
+              <p class="help" id="bk-tz-help">
+                We have suggested one from your device. Change it if it is wrong.
+              </p>
+              <select
+                id="bk-tz"
+                class="select"
+                (change)="set('timeZone', value($event))"
+                [attr.aria-invalid]="err('bk-tz') ? true : null"
+                [attr.aria-describedby]="describedBy('bk-tz', true)"
+              >
+                <option value="">Choose a time zone</option>
+                @for (z of timeZones(); track z) {
+                  <option [value]="z" [selected]="z === form().timeZone">{{ z }}</option>
+                }
+              </select>
+              @if (err('bk-tz'); as e) {
+                <p class="error" id="bk-tz-err">{{ e }}</p>
+              }
+            </div>
+          }
+
+          @case (2) {
+            <p class="intro">
+              Records are optional. If you have them to hand they help the consultant prepare, and
+              the consultation goes ahead without them.
+            </p>
+            <div class="field">
+              <p class="label" id="bk-files-label">
+                Medical records <span class="opt">Optional</span>
+              </p>
+              <div class="help records-help" id="bk-files-help">
+                <p>We can take:</p>
+                <ul class="accepted">
+                  @for (a of accepted; track a) {
+                    <li>{{ a }}</li>
+                  }
+                </ul>
+                <p>
+                  <strong>Only the clinical team reviews them.</strong> Please do not upload
+                  financial or insurance documents.
+                </p>
+                <p>
+                  {{ typesInWords }} files, up to {{ maxFileMb }} MB each and {{ maxFiles }} files
+                  in all.
+                </p>
+              </div>
+
+              <div
+                class="drop"
+                [class.over]="dragging()"
+                (dragover)="onDragOver($event)"
+                (dragleave)="dragging.set(false)"
+                (drop)="onDrop($event)"
+              >
+                <button
+                  type="button"
+                  id="bk-files"
+                  class="btn btn-ghost"
+                  aria-describedby="bk-files-help"
+                  (click)="chooseFiles()"
+                >
+                  Add medical records
+                </button>
+                <span class="drop-hint">or drop files here</span>
+                <input
+                  #fileInput
+                  id="bk-file-input"
+                  type="file"
+                  multiple
+                  class="visually-hidden"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  [attr.accept]="accept"
+                  (change)="onFiles($event)"
+                />
+              </div>
+
+              <p class="visually-hidden" aria-live="polite">{{ fileStatus() }}</p>
+
+              @if (rejected().length) {
+                <ul class="rejected" aria-label="Files not added">
+                  @for (p of rejected(); track $index) {
+                    <li class="error">{{ p }}</li>
+                  }
+                </ul>
+              }
+
+              @if (records().length) {
+                <p class="files-h" id="bk-files-list-h">Your records ({{ records().length }})</p>
+                <ul class="files" aria-labelledby="bk-files-list-h">
+                  @for (r of records(); track r.id) {
+                    <li class="file">
+                      <span class="fname">{{ r.file.name }}</span>
+                      <span class="fsize">{{ formatSize(r.file.size) }}</span>
+                      <button
+                        type="button"
+                        class="remove"
+                        [id]="'bk-remove-' + r.id"
+                        (click)="remove(r)"
+                      >
+                        Remove<span class="visually-hidden"> {{ r.file.name }}</span>
+                      </button>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="small">No records added. That is fine: they are optional.</p>
+              }
+              <p class="placeholder-note">
+                Preview site: files are listed here but never uploaded (open decision D19).
+              </p>
+            </div>
+          }
+
+          @case (3) {
+            <fieldset
+              class="field"
+              [attr.aria-describedby]="err('bk-mode-video') ? 'bk-mode-video-err' : null"
+            >
+              <legend>How would you like to talk? <span class="req">Required</span></legend>
+              <div class="choices">
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="bk-mode"
+                    id="bk-mode-video"
+                    [checked]="form().mode === 'video'"
+                    [attr.aria-invalid]="err('bk-mode-video') ? true : null"
+                    (change)="set('mode', 'video')"
+                  />
+                  <span><strong>Video</strong> On a computer, tablet or phone.</span>
+                </label>
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="bk-mode"
+                    id="bk-mode-telephone"
+                    [checked]="form().mode === 'telephone'"
+                    [attr.aria-invalid]="err('bk-mode-video') ? true : null"
+                    (change)="set('mode', 'telephone')"
+                  />
+                  <span><strong>Telephone</strong> We call the number you give us.</span>
+                </label>
+              </div>
+              @if (err('bk-mode-video'); as e) {
+                <p class="error" id="bk-mode-video-err">{{ e }}</p>
+              }
+            </fieldset>
+
+            @if (form().mode === 'telephone') {
+              <div class="field">
+                <label for="bk-phone-4">Number to call <span class="req">Required</span></label>
+                <p class="help" id="bk-phone-4-help">
+                  Include the country code. WhatsApp numbers are welcome.
+                </p>
+                <input
+                  id="bk-phone-4"
+                  class="input"
+                  type="tel"
+                  autocomplete="tel"
+                  [value]="form().phone"
+                  (input)="set('phone', value($event))"
+                  [attr.aria-invalid]="err('bk-phone-4') ? true : null"
+                  [attr.aria-describedby]="describedBy('bk-phone-4', true)"
+                />
+                @if (err('bk-phone-4'); as e) {
+                  <p class="error" id="bk-phone-4-err">{{ e }}</p>
+                }
+              </div>
+            }
+
+            <fieldset class="field" [attr.aria-describedby]="describedBy('bk-time-0', true)">
+              <legend>Times that suit you <span class="req">Required</span></legend>
+              <p class="help" id="bk-time-0-help">
+                In your time zone, {{ form().timeZone || 'from step 2' }}. Choose all that work; the
+                consultant offers a time from these.
+              </p>
+              <div class="times">
+                @for (t of times; track t; let i = $index) {
+                  <label class="check">
+                    <input
+                      type="checkbox"
+                      [id]="'bk-time-' + i"
+                      [checked]="form().times.includes(t)"
+                      [attr.aria-invalid]="err('bk-time-0') ? true : null"
+                      (change)="toggleTime(t, checked($event))"
+                    />
+                    <span>{{ t }}</span>
+                  </label>
+                }
+              </div>
+              @if (err('bk-time-0'); as e) {
+                <p class="error" id="bk-time-0-err">{{ e }}</p>
+              }
+            </fieldset>
+
+            <div class="field">
+              <label for="bk-note"
+                >Anything else about timing <span class="opt">Optional</span></label
+              >
+              <p class="help" id="bk-note-help">For example, days to avoid.</p>
+              <textarea
+                id="bk-note"
+                class="textarea short"
+                rows="2"
+                aria-describedby="bk-note-help"
+                [value]="form().timingNote"
+                (input)="set('timingNote', value($event))"
+              ></textarea>
+            </div>
+          }
+
+          @case (4) {
+            <p class="intro">
+              Check your request before you send it. Nothing is booked yet: a consultant replies
+              {{ contact.responseTime }} to offer a time.
+            </p>
+            <div class="review">
+              <section aria-labelledby="rv-1">
+                <div class="rv-head">
+                  <h3 class="h3" id="rv-1">Your child</h3>
+                  <button type="button" class="change" (click)="goTo(0)">
+                    Change<span class="visually-hidden"> details about your child</span>
+                  </button>
+                </div>
+                <dl>
+                  <dt>Age</dt>
+                  <dd>{{ form().childAge }}</dd>
+                  <dt>Condition</dt>
+                  <dd class="pre">{{ form().condition }}</dd>
+                  @if (form().conditionChoice) {
+                    <dt>Closest description</dt>
+                    <dd>{{ form().conditionChoice }}</dd>
+                  }
+                  <dt>Country</dt>
+                  <dd>{{ form().country }}</dd>
+                  <dt>Language</dt>
+                  <dd>{{ form().language }}</dd>
+                </dl>
+              </section>
+              <section aria-labelledby="rv-2">
+                <div class="rv-head">
+                  <h3 class="h3" id="rv-2">You</h3>
+                  <button type="button" class="change" (click)="goTo(1)">
+                    Change<span class="visually-hidden"> your details</span>
+                  </button>
+                </div>
+                <dl>
+                  <dt>Name</dt>
+                  <dd>{{ form().guardianName }} ({{ form().relationship }})</dd>
+                  <dt>Email</dt>
+                  <dd>{{ form().email }}</dd>
+                  <dt>Telephone</dt>
+                  <dd>{{ form().phone || 'Not given' }}</dd>
+                  <dt>Time zone</dt>
+                  <dd>{{ form().timeZone }}</dd>
+                </dl>
+              </section>
+              <section aria-labelledby="rv-3">
+                <div class="rv-head">
+                  <h3 class="h3" id="rv-3">Records</h3>
+                  <button type="button" class="change" (click)="goTo(2)">
+                    Change<span class="visually-hidden"> records</span>
+                  </button>
+                </div>
+                @if (records().length) {
+                  <ul class="rv-files">
+                    @for (r of records(); track r.id) {
+                      <li>{{ r.file.name }}</li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="small">None added.</p>
+                }
+              </section>
+              <section aria-labelledby="rv-4">
+                <div class="rv-head">
+                  <h3 class="h3" id="rv-4">Consultation</h3>
+                  <button type="button" class="change" (click)="goTo(3)">
+                    Change<span class="visually-hidden"> consultation preferences</span>
+                  </button>
+                </div>
+                <dl>
+                  <dt>By</dt>
+                  <dd>{{ form().mode === 'video' ? 'Video' : 'Telephone, ' + form().phone }}</dd>
+                  <dt>Times</dt>
+                  <dd>{{ form().times.join(', ') }}</dd>
+                  @if (form().timingNote) {
+                    <dt>Note</dt>
+                    <dd class="pre">{{ form().timingNote }}</dd>
+                  }
+                </dl>
+              </section>
+            </div>
+
+            <fieldset class="consent" aria-describedby="bk-consent-help">
+              <legend class="h3">Your Consent</legend>
+              <div class="help notice" id="bk-consent-help">
+                <p>
+                  <strong>Who:</strong> {{ contact.entity }}, {{ contact.city }}.
+                  <strong>What:</strong> your contact details, and your child's age, condition and
+                  any records, which are health information. <strong>Why:</strong> to review
+                  candidacy and arrange this consultation, and for nothing else. Records are
+                  reviewed only by the clinical team.
+                </p>
+                <p>
+                  You can withdraw consent at any time by writing to {{ contact.email }}. Read the
+                  <a href="/privacy-policy" target="_blank" rel="noopener">privacy policy</a> and
+                  the
+                  <a href="/medical-document-notice" target="_blank" rel="noopener"
+                    >medical document notice</a
+                  >; they open in a new tab, so your answers stay here.
+                </p>
+              </div>
+              <label class="check">
+                <input
+                  type="checkbox"
+                  id="bk-consent-contact"
+                  [checked]="form().consentContact"
+                  (change)="set('consentContact', checked($event))"
+                  [attr.aria-invalid]="err('bk-consent-contact') ? true : null"
+                  [attr.aria-describedby]="describedBy('bk-consent-contact')"
+                />
+                <span
+                  >Neorgana® may use my contact details to arrange this consultation.
+                  <span class="req">Required</span></span
+                >
+              </label>
+              @if (err('bk-consent-contact'); as e) {
+                <p class="error" id="bk-consent-contact-err">{{ e }}</p>
+              }
+              <label class="check">
+                <input
+                  type="checkbox"
+                  id="bk-consent-health"
+                  [checked]="form().consentHealth"
+                  (change)="set('consentHealth', checked($event))"
+                  [attr.aria-invalid]="err('bk-consent-health') ? true : null"
+                  [attr.aria-describedby]="describedBy('bk-consent-health')"
+                />
+                <span
+                  >I consent to Neorgana® processing my child's health information, including any
+                  records I have added, so the clinical team can review candidacy.
+                  <span class="req">Required</span></span
+                >
+              </label>
+              @if (err('bk-consent-health'); as e) {
+                <p class="error" id="bk-consent-health-err">{{ e }}</p>
+              }
+              <div class="field signature">
+                <label for="bk-signature"
+                  >Type your full name to sign <span class="req">Required</span></label
+                >
+                <p class="help" id="bk-signature-help">
+                  This is your written consent for your child's health information. Use the name you
+                  gave in step 2.
+                </p>
+                <input
+                  id="bk-signature"
+                  class="input"
+                  type="text"
+                  autocomplete="name"
+                  [value]="form().signature"
+                  (input)="set('signature', value($event))"
+                  [attr.aria-invalid]="err('bk-signature') ? true : null"
+                  [attr.aria-describedby]="describedBy('bk-signature', true)"
+                />
+                @if (err('bk-signature'); as e) {
+                  <p class="error" id="bk-signature-err">{{ e }}</p>
+                }
+              </div>
+            </fieldset>
+          }
+        }
+
+        @if (phase() === 'failed') {
+          <p class="not-sent" #notSent tabindex="-1" role="alert">
+            Your request did not reach us, and nothing was sent. Check your connection and try
+            again, or write to <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>.
+          </p>
+        }
+
+        <div class="nav">
+          @if (step() > 0) {
+            <button type="button" class="btn btn-ghost" (click)="back()">Back</button>
+          }
+          <button type="submit" class="btn btn-primary" [disabled]="phase() === 'sending'">
+            @if (!isLast()) {
+              Continue
+            } @else if (phase() === 'sending') {
+              Sending your request…
+            } @else {
+              Request this consultation
+            }
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

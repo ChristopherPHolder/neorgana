@@ -1,0 +1,172 @@
+:host {
+  display: block;
+  padding-bottom: clamp(3.5rem, 9vw, 7rem);
+}
+
+.layout {
+  display: grid;
+  gap: 2rem;
+}
+.main {
+  min-width: 0;
+}
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+}
+
+h2[tabindex] {
+  outline: none;
+  scroll-margin-top: calc(var(--hdr) + 1.5rem);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.topics {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+@media (min-width: 40rem) {
+  .topics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.topic {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.topic:has(:checked) {
+  border-color: var(--rose-deep);
+  background: #c2567810;
+}
+.topic input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  flex: none;
+  accent-color: var(--rose-deep);
+}
+.topic strong {
+  display: block;
+}
+.note {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+}
+
+.grid-2 {
+  display: grid;
+  column-gap: 1.25rem;
+}
+@media (min-width: 40rem) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.summary {
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid var(--coral-text);
+  border-left-width: 6px;
+  border-radius: var(--radius-s);
+  background: #d9503f0d;
+  outline: none;
+}
+.summary:focus-visible {
+  box-shadow: 0 0 0 3px #ad476840;
+}
+.sum-h {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+.summary ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.summary a {
+  color: var(--coral-text);
+}
+
+.privacy {
+  margin: 0 0 1.5rem;
+}
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.send p {
+  margin: 0;
+}
+
+.done .lede {
+  margin-bottom: 1rem;
+}
+.done .placeholder-note {
+  margin-bottom: 1rem;
+}
+
+.aside section + section {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.aside p {
+  margin: 0 0 0.5rem;
+}
+.email {
+  font-family: var(--disp);
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.places {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.places li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+.places a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* Text only inside <noscript>: element children break hydration (NG0500). */
+.no-js {
+  display: block;
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid var(--coral-text);
+  border-radius: var(--radius-s);
+}

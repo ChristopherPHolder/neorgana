@@ -1,0 +1,218 @@
+<app-page-header
+  title="Share Your Story"
+  lede="If your family has been through the programme, your experience can help another parent decide. A real person will read it, and nothing is published without your written permission."
+/>
+
+<div class="wrap layout">
+  <aside class="aside" aria-labelledby="st-rules-h">
+    <h2 class="h3" id="st-rules-h">Before You Begin</h2>
+    <ol class="rules">
+      <li>
+        <strong>Nothing is published automatically.</strong>
+        A member of the team reads every story.
+      </li>
+      <li>
+        <strong>We ask for your written permission first.</strong>
+        Nothing is published until you give it.
+      </li>
+      <li>
+        <strong>Your child's name is never published.</strong>
+        Please leave it out of your story, with any detail that could identify them, such as their
+        school.
+      </li>
+    </ol>
+    <p class="small">Every story we publish sits beside this reminder, word for word:</p>
+    <p class="disclaimer">{{ disclaimer }}</p>
+  </aside>
+
+  <div class="panel main">
+    @if (sent()) {
+      <div class="done">
+        <h2 class="h2" #doneHeading tabindex="-1">Thank You for Sharing</h2>
+        <p class="lede">
+          Thank you for sharing. Nothing is published automatically: we will ask for your written
+          permission first, and your child's name is never published.
+        </p>
+        <p>A real person will read it. We will write to {{ form().email }}.</p>
+        <p class="placeholder-note">
+          Preview site: no story service is connected yet (open decision D19), so nothing was sent
+          or stored.
+        </p>
+      </div>
+    } @else {
+      <noscript class="no-js"
+        >This form needs JavaScript, which is turned off in your browser. You can send your story to
+        {{ contact.email }} instead. The same rules apply: nothing is published without your written
+        permission.</noscript
+      >
+      <form novalidate (submit)="onSubmit($event)" aria-labelledby="st-h">
+        <h2 class="h2" id="st-h">Your Story</h2>
+
+        @if (errors().length) {
+          <div class="summary" #summary tabindex="-1" aria-labelledby="st-sum-h">
+            <h3 class="sum-h" id="st-sum-h">
+              {{ errors().length === 1 ? 'One thing' : errors().length + ' things' }} to check
+              before you send
+            </h3>
+            <ul>
+              @for (e of errors(); track e.id) {
+                <li>
+                  <a [attr.href]="'#' + e.id" (click)="jump($event, e.id)">{{ e.message }}</a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="st-name">Your name <span class="req">Required</span></label>
+            <p class="help" id="st-name-help">
+              So we know who wrote it. Not published without your permission.
+            </p>
+            <input
+              id="st-name"
+              class="input"
+              type="text"
+              autocomplete="name"
+              [value]="form().name"
+              (input)="set('name', value($event))"
+              [attr.aria-invalid]="err('st-name') ? true : null"
+              [attr.aria-describedby]="describedBy('st-name', true)"
+            />
+            @if (err('st-name'); as e) {
+              <p class="error" id="st-name-err">{{ e }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="st-email">Email <span class="req">Required</span></label>
+            <p class="help" id="st-email-help">
+              We write here to ask for your permission. It is never published.
+            </p>
+            <input
+              id="st-email"
+              class="input"
+              type="email"
+              autocomplete="email"
+              spellcheck="false"
+              [value]="form().email"
+              (input)="set('email', value($event))"
+              [attr.aria-invalid]="err('st-email') ? true : null"
+              [attr.aria-describedby]="describedBy('st-email', true)"
+            />
+            @if (err('st-email'); as e) {
+              <p class="error" id="st-email-err">{{ e }}</p>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="st-story">Your story <span class="req">Required</span></label>
+          <div class="help prompt" id="st-story-help">
+            <p>Write in your own words, as much or as little as you like. If it helps, tell us:</p>
+            <ul>
+              <li>what you were looking for when you found the programme;</li>
+              <li>how the consultation and preparation felt;</li>
+              <li>what your stay was like, for your child and for you;</li>
+              <li>what you would tell a parent who is where you were.</li>
+            </ul>
+            <p>Please write “my son” or “my daughter” rather than your child's name.</p>
+          </div>
+          <textarea
+            id="st-story"
+            class="textarea story"
+            rows="10"
+            [value]="form().story"
+            (input)="set('story', value($event))"
+            [attr.aria-invalid]="err('st-story') ? true : null"
+            [attr.aria-describedby]="describedBy('st-story', true)"
+          ></textarea>
+          @if (err('st-story'); as e) {
+            <p class="error" id="st-story-err">{{ e }}</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="st-described"
+            >How you would like to be described, if you allow publishing
+            <span class="opt">Optional</span></label
+          >
+          <p class="help" id="st-described-help">
+            For example: “Mother of a child with cerebral palsy · Paris, 2025”. You can change it
+            when we ask for your permission.
+          </p>
+          <input
+            id="st-described"
+            class="input"
+            type="text"
+            aria-describedby="st-described-help"
+            [value]="form().describedAs"
+            (input)="set('describedAs', value($event))"
+          />
+        </div>
+
+        <fieldset class="uses" aria-describedby="st-uses-help">
+          <legend>
+            Where it may appear, if you give permission <span class="tag">Optional</span>
+          </legend>
+          <p class="help" id="st-uses-help">
+            Tick only what you are comfortable with. Nothing is published until you give written
+            permission, and you can change these then.
+          </p>
+          @for (u of uses; track u.id) {
+            <label class="check">
+              <input
+                type="checkbox"
+                [id]="'st-c-' + u.id"
+                [checked]="form().consents[u.id]"
+                (change)="setConsent(u.id, $event)"
+              />
+              <span>{{ u.text }}</span>
+            </label>
+          }
+        </fieldset>
+
+        <fieldset class="consent" aria-describedby="st-consent-help">
+          <legend class="h3">Before You Send Your Story</legend>
+          <p class="help" id="st-consent-help">
+            Each box is separate. Your story is held by {{ contact.entity }}, {{ contact.city }}, to
+            read it and ask for your permission. You can withdraw it, or any consent, at any time by
+            writing to {{ contact.email }}. Read the
+            <a href="/privacy-policy" target="_blank" rel="noopener"
+              >privacy policy (opens in a new tab)</a
+            >.
+          </p>
+          @for (c of consentList; track c.id) {
+            <div class="consent-item">
+              <label class="check">
+                <input
+                  type="checkbox"
+                  [id]="'st-c-' + c.id"
+                  [checked]="form().consents[c.id]"
+                  (change)="setConsent(c.id, $event)"
+                  [attr.aria-invalid]="err('st-c-' + c.id) ? true : null"
+                  [attr.aria-describedby]="describedBy('st-c-' + c.id)"
+                />
+                <span
+                  >{{ c.text }}
+                  <span class="tag">{{ c.required ? 'Required' : 'Optional' }}</span></span
+                >
+              </label>
+              @if (err('st-c-' + c.id); as e) {
+                <p class="error" [id]="'st-c-' + c.id + '-err'">{{ e }}</p>
+              }
+            </div>
+          }
+        </fieldset>
+
+        <div class="send">
+          <button type="submit" class="btn btn-primary">Send my story</button>
+          <p class="small">
+            Questions first? Write to
+            <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>.
+          </p>
+        </div>
+      </form>
+    }
+  </div>
+</div>
