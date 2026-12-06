@@ -10,7 +10,7 @@ import { MoreLink } from './more-link';
   template: `
     <div class="wrap ov">
       <div class="head">
-        <h2 class="h2" id="home-oversight">Oversight Beyond the Cells</h2>
+        <h2 class="h2" id="home-oversight">Oversight beyond the cells</h2>
         <p class="lede">
           Authentic cells are the start, not the whole of safety. It also depends on who is in the
           room and what they are ready for.

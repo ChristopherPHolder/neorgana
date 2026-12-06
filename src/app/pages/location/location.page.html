@@ -21,7 +21,7 @@
   <section class="section" aria-labelledby="expect-h">
     <div class="wrap cols">
       <div>
-        <h2 class="h2" id="expect-h">What to Expect</h2>
+        <h2 class="h2" id="expect-h">What to expect</h2>
         <ul class="expect" role="list">
           @for (item of d.expect; track item) {
             <li>{{ item }}</li>
@@ -34,7 +34,7 @@
       </div>
 
       <aside class="panel facts" aria-labelledby="facts-h">
-        <h2 class="h3" id="facts-h">Practical Details</h2>
+        <h2 class="h3" id="facts-h">Practical details</h2>
         <dl>
           <dt>Address</dt>
           <dd>
@@ -91,7 +91,7 @@
 
   <section class="section tint" aria-labelledby="book-h">
     <div class="wrap">
-      <h2 class="h2" id="book-h">How to Book</h2>
+      <h2 class="h2" id="book-h">How to book</h2>
       <p class="lede">{{ d.book }}</p>
       <p class="book-facts">
         The consultation is complimentary and one hour long, by video or telephone, with a Neorgana
@@ -109,7 +109,7 @@
   </section>
 
   <nav class="wrap others" aria-labelledby="others-h">
-    <h2 class="h3" id="others-h">Other Locations</h2>
+    <h2 class="h3" id="others-h">Other locations</h2>
     <ul role="list">
       @for (o of others(); track o.slug) {
         <li>
@@ -122,7 +122,7 @@
   </nav>
 } @else {
   <app-page-header
-    title="We Could Not Find That Location"
+    title="We could not find that location"
     lede="The link may be out of date, or the address may have a typing error. These are the locations the programme names today."
   >
     <ul class="found" role="list">

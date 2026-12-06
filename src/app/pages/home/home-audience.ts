@@ -11,13 +11,13 @@ import { MoreLink } from './more-link';
   template: `
     <div class="wrap grid">
       <div class="intro">
-        <h2 class="h2" id="home-audience">Who the Programme Is For</h2>
+        <h2 class="h2" id="home-audience">Who the programme is for</h2>
         <p class="lede">
           Families who come to us have a child living with a complex neurological condition. These
           are the conditions they most often ask us about.
         </p>
         <p class="note">
-          A condition on this list is not a promise of treatment or of any result. Candidacy is
+          A condition on this list is not a promise of treatment or of any outcome. Candidacy is
           decided by qualified medical professionals, after a clinical review of your child's
           records.
         </p>

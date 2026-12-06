@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OUTCOME_DISCLAIMER } from '../../content/site';
 import { PageHeader } from '../../ui/page-header';
-import { SHORT_QUOTES, STORIES, UNVERIFIED_LABEL } from './stories.content';
+import { SHORT_QUOTES, STATUS_LABEL, STORIES } from './stories.content';
 
 /**
- * Family stories. Every entry is a placeholder until open decision D13 is
- * settled (see stories.content.ts), and every entry carries the outcome
+ * Family stories. Every entry is unverified or a placeholder until open
+ * decision D13 is settled (see stories.content.ts), and every entry carries the outcome
  * disclaimer in the same view, never collapsed.
  */
 @Component({
@@ -20,5 +20,5 @@ export class StoriesPage {
   protected readonly stories = STORIES;
   protected readonly quotes = SHORT_QUOTES;
   protected readonly disclaimer = OUTCOME_DISCLAIMER;
-  protected readonly unverified = UNVERIFIED_LABEL;
+  protected readonly labels = STATUS_LABEL;
 }

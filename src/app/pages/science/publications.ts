@@ -83,7 +83,7 @@ export const PUBLICATIONS: readonly Publication[] = [
     url: doi('10.1093/stcltm/szae071'),
     topic: 'Newborns with hypoxic-ischaemic encephalopathy (HIE)',
     summary:
-      'Newborns with moderate to severe HIE, who were also receiving cooling treatment, had one intravenous dose between 5 and 14 days of age. There were no significant adverse events, all survived, and two-thirds had normal developmental scores at follow-up. The authors say a larger randomised study is needed to test whether the treatment works.',
+      'A safety study with no control group. Nine newborns with moderate to severe HIE, who were also receiving cooling treatment, had one intravenous dose between 5 and 14 days of age. There were no significant adverse events, all survived, and two-thirds had normal developmental scores at follow-up. The authors say a larger randomised study is needed to test whether the treatment works. It says nothing about older children, cerebral palsy, autism or the intranasal route.',
     trial: {
       condition: 'Neonatal HIE, with cooling treatment',
       people: '9 newborns',
@@ -381,7 +381,7 @@ export const PUBLICATIONS: readonly Publication[] = [
 
 /** Articles the live site lists as "Coming soon". No links until they exist. */
 export const COMING_SOON: readonly { readonly series: string; readonly title: string }[] = [
-  { series: 'Family guide', title: 'What to Expect Before, During, and After Treatment' },
-  { series: 'Protocol', title: 'Chain of Custody: How We Track Every Cell from Lab to Clinic' },
-  { series: 'Science', title: 'Dezawa MuseCells® and Neuroplasticity: A Plain-Language Overview' },
+  { series: 'Family guide', title: 'What to expect before, during and after treatment' },
+  { series: 'Protocol', title: 'Chain of custody: how we track every cell from lab to clinic' },
+  { series: 'Science', title: 'Dezawa MuseCells® and neuroplasticity: a plain-language overview' },
 ];

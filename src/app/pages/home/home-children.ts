@@ -11,7 +11,7 @@ import { MoreLink } from './more-link';
   template: `
     <div class="wrap split">
       <div class="lead">
-        <h2 class="h2" id="home-children">Designed for Children From the Ground Up</h2>
+        <h2 class="h2" id="home-children">Designed for children from the ground up</h2>
         <p class="lede">
           The protocol was built for children, around this one cell type. It was not adapted from an
           adult protocol.
@@ -25,7 +25,7 @@ import { MoreLink } from './more-link';
         <a appMore routerLink="/team">Who leads the protocol</a>
       </div>
       <div class="panel">
-        <h3 class="h3">Regeneration Is More Than Cell Administration</h3>
+        <h3 class="h3">Regeneration is more than cell administration</h3>
         <p>
           Cellular integration therapies run before, during and after administration. Each child is
           re-evaluated on arrival to decide which of them they qualify for.

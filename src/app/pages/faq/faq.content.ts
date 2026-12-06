@@ -98,7 +98,7 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
   },
   {
     id: 'protocol',
-    title: 'The Protocol',
+    title: 'The protocol',
     items: [
       {
         id: 'stages',
@@ -168,8 +168,9 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
         id: 'research',
         q: 'What does the published research show?',
         a: [
-          'The SHIELD trial was published in Stem Cells Translational Medicine in November 2024. It studied a Muse cell-based product in newborns with hypoxic-ischaemic encephalopathy (brain injury from lack of oxygen around birth), given with therapeutic hypothermia. Nine patients took part. There were no significant adverse events, all survived, and two-thirds had normal developmental scores at follow-up.',
-          'The trial studied newborns with that one condition. It is not evidence for other conditions or for older children.',
+          'The SHIELD trial, published in Stem Cells Translational Medicine in November 2024, was a safety study. Nine newborns with hypoxic-ischaemic encephalopathy (brain injury from lack of oxygen around birth), who were also receiving therapeutic hypothermia, each had one intravenous dose of a Muse cell-based product. There was no control group.',
+          'There were no significant adverse events and all nine survived. Two-thirds had normal developmental scores at follow-up, but without a control group the trial cannot show whether the cells made any difference. The authors call the findings preliminary and say a randomised study is needed.',
+          'SHIELD says nothing about older children, cerebral palsy, autism or the intranasal route.',
         ],
         more: [{ label: 'The science', path: '/science' }],
       },
@@ -177,7 +178,7 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
   },
   {
     id: 'cells',
-    title: 'Cells & Authenticity',
+    title: 'Cells & authenticity',
     items: [
       {
         id: 'what-are',
@@ -210,7 +211,7 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
   },
   {
     id: 'travel',
-    title: 'Travel & Locations',
+    title: 'Travel & locations',
     items: [
       {
         id: 'where',
@@ -277,7 +278,7 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
   },
   {
     id: 'records',
-    title: 'Records & Privacy',
+    title: 'Records & privacy',
     items: [
       {
         id: 'who-sees',
@@ -315,7 +316,7 @@ export const FAQ_GROUPS: readonly FaqGroup[] = [
   },
   {
     id: 'after',
-    title: 'After Treatment',
+    title: 'After treatment',
     items: [
       {
         id: 'after-what',

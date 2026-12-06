@@ -1,20 +1,20 @@
 import type { LegalDocument } from './legal-document';
 
 /**
- * Privacy & Data Policy, reproduced word for word from the live page
+ * Privacy & data policy, reproduced word for word from the live page
  * https://pediatrics.neorgana.com/privacy-policy (fetched 6 December 2026,
  * document version 25 June 2026). Section numbers are the live document's
  * own. Do not edit the terms here: changes come from the legal owner.
  */
 export const PRIVACY_POLICY: LegalDocument = {
   path: '/privacy-policy',
-  title: 'Privacy & Data Policy',
+  title: 'Privacy & data policy',
   summary:
     'This Policy describes how Neorgana® / Clínica Serum collects, uses, stores, and shares personal information submitted through the website.',
   contactLabel: 'Privacy contact',
   intro: [
     {
-      p: 'This Privacy & Data Policy ("Policy") describes how Neorgana® / Clínica Serum ("we," "us," "our") collects, uses, stores, and shares personal information submitted through our website, including during consultation bookings, enquiry forms, and medical document uploads.',
+      p: 'This Privacy & data policy ("Policy") describes how Neorgana® / Clínica Serum ("we," "us," "our") collects, uses, stores, and shares personal information submitted through our website, including during consultation bookings, enquiry forms, and medical document uploads.',
     },
     {
       p: 'We are committed to handling all personal and medical information with the highest standard of care, confidentiality, and respect for your rights.',
@@ -23,7 +23,7 @@ export const PRIVACY_POLICY: LegalDocument = {
   sections: [
     {
       n: '2.1',
-      title: 'Data Controller',
+      title: 'Data controller',
       blocks: [
         { p: 'The data controller responsible for your personal information is:' },
         { p: 'Neorgana® / Clínica Serum · Mérida, Yucatán, México · contacto@neorgana.com' },
@@ -31,7 +31,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.2',
-      title: 'What Information We Collect',
+      title: 'What information we collect',
       blocks: [
         { p: 'We may collect the following categories of information:' },
         {
@@ -48,7 +48,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.3',
-      title: 'How We Use Your Information',
+      title: 'How we use your information',
       blocks: [
         { p: 'We use the information we collect for the following purposes:' },
         {
@@ -66,7 +66,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.4',
-      title: 'Legal Basis for Processing',
+      title: 'Legal basis for processing',
       blocks: [
         { p: 'We process your personal information on the following legal bases:' },
         {
@@ -81,7 +81,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.5',
-      title: 'Data Sharing: What We Do NOT Do',
+      title: 'Data sharing: what we do not do',
       callout: true,
       blocks: [
         {
@@ -91,7 +91,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.6',
-      title: 'Data Sharing: What We May Do',
+      title: 'Data sharing: what we may do',
       blocks: [
         { p: 'Your information may be shared in the following limited circumstances:' },
         {
@@ -109,7 +109,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.7',
-      title: 'Testimonials and Feedback',
+      title: 'Testimonials and feedback',
       blocks: [
         {
           p: 'If you voluntarily provide feedback about your experience with the Neorgana programme, we may request your consent to publish that feedback on our website, in promotional materials, or on our social media platforms. We will only publish testimonials with your explicit written consent. You may withdraw your consent at any time by contacting us at contacto@neorgana.com, and we will remove the content promptly.',
@@ -121,7 +121,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.8',
-      title: 'Photography and Video During Treatment',
+      title: 'Photography and video during treatment',
       callout: true,
       blocks: [
         {
@@ -131,7 +131,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.9',
-      title: "Sensitive Data: Children's Medical Information",
+      title: "Sensitive data: children's medical information",
       blocks: [
         {
           p: "We recognise that information about a child's medical condition is particularly sensitive. We apply strict access controls to all medical records and documents. Only members of the Neorgana clinical team with a direct role in the patient's programme will have access to medical information. All medical data is stored securely and is not used for any purpose other than programme delivery.",
@@ -140,7 +140,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.10',
-      title: 'Data Retention',
+      title: 'Data retention',
       blocks: [
         {
           p: 'We retain personal and medical information for as long as is necessary to fulfil the purposes described in this Policy, and in accordance with applicable legal and medical recordkeeping requirements. Where no specific legal obligation applies, we will retain your information for a maximum of five (5) years following your last interaction with us, after which it will be securely deleted or anonymised.',
@@ -149,7 +149,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.11',
-      title: 'Your Rights',
+      title: 'Your rights',
       blocks: [
         { p: 'Depending on your country of residence, you may have the right to:' },
         {
@@ -169,7 +169,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.12',
-      title: 'International Data Transfers',
+      title: 'International data transfers',
       blocks: [
         {
           p: 'Our operations span multiple countries, including México, the United States, and European Union member states. If you are located in a jurisdiction with specific data transfer restrictions (such as the EU/EEA), please be aware that your information may be transferred to México, where different data protection standards may apply. We take reasonable steps to ensure your information is treated securely and in accordance with this Policy regardless of where it is processed.',
@@ -178,7 +178,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.13',
-      title: 'Cookies and Technical Data',
+      title: 'Cookies and technical data',
       blocks: [
         {
           p: 'Our website may use cookies and similar technologies to support website functionality, analytics, and user experience. Technical data such as IP addresses and browser type may be collected automatically. You may control cookie settings through your browser preferences. Disabling certain cookies may affect website functionality.',
@@ -190,7 +190,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     },
     {
       n: '2.14',
-      title: 'Changes to This Policy',
+      title: 'Changes to this policy',
       blocks: [
         {
           p: 'We may update this Policy from time to time. The effective date at the top of this document reflects the most recent revision. We encourage you to review this Policy periodically.',
@@ -198,5 +198,5 @@ export const PRIVACY_POLICY: LegalDocument = {
       ],
     },
   ],
-  next: { label: 'Next: Medical Document Notice', path: '/medical-document-notice' },
+  next: { label: 'Next: medical document notice', path: '/medical-document-notice' },
 };

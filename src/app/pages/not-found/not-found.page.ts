@@ -16,7 +16,7 @@ import { PageHeader } from '../../ui/page-header';
   imports: [PageHeader, RouterLink],
   template: `
     <app-page-header
-      title="This Page Could Not Be Found"
+      title="This page could not be found"
       lede="The address may be mistyped, or the page may have moved. These links lead back to the programme."
     >
       <div class="actions">

@@ -39,7 +39,7 @@ const DETAIL: Record<number, StageDetail> = {
   2: {
     icon: 'therapy',
     happens:
-      'Supportive therapies begin. They prepare the nervous system and create a more organised environment for the cells to integrate into.',
+      'Supportive therapies begin, chosen for your child’s profile and readiness, as part of preparing for administration.',
     who: 'The clinical team and the therapists for each integration therapy your child qualifies for.',
     family:
       'Take part in the sessions with your child. Tell the team what you notice, at the clinic and in between: you know your child best.',

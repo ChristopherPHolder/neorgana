@@ -15,7 +15,7 @@ import { MoreLink } from './more-link';
   template: `
     <div class="wrap stories">
       <div class="head">
-        <h2 class="h2" id="home-stories">Family Stories</h2>
+        <h2 class="h2" id="home-stories">Family stories</h2>
         <p class="lede">
           Families who have finished the programme describe it in their own words. Each story is
           published only with written permission, and a child's name is never published.

@@ -1,16 +1,17 @@
 <app-page-header
-  title="Families Who Have Been Through the Programme"
+  title="Families who have been through the programme"
   lede="Experiences of the programme, in parents' own words. We publish a story only with the family's written permission, and we never publish a child's name."
 >
   <!-- PLACEHOLDER (D13): see stories.content.ts. -->
   <p class="placeholder-note page-note">
-    Placeholder content (D13). These stories are reproduced from the live site. Which of them are
-    real, and whether written consent is on file, is still to be confirmed.
+    Placeholder content (D13). Entries marked unverified are reproduced from the live site; which of
+    them are real, and whether written consent is on file, is still to be confirmed. Entries marked
+    placeholder were written for this preview and are not from real families.
   </p>
 </app-page-header>
 
 <section class="wrap stories" aria-labelledby="stories-h">
-  <h2 id="stories-h" class="h2">Four Family Stories</h2>
+  <h2 id="stories-h" class="h2">Four family stories</h2>
 
   @for (s of stories; track s.id) {
     <article class="story" [attr.aria-label]="s.attribution">
@@ -21,7 +22,7 @@
         <figcaption>{{ s.attribution }}</figcaption>
       </figure>
       <div class="story-aside">
-        <p class="placeholder-note">{{ unverified }}</p>
+        <p class="placeholder-note">{{ labels[s.status] }}</p>
         <p class="disclaimer">{{ disclaimer }}</p>
       </div>
     </article>
@@ -29,7 +30,7 @@
 </section>
 
 <section class="section wrap" aria-labelledby="notes-h">
-  <h2 id="notes-h" class="h2">Short Notes From Parents</h2>
+  <h2 id="notes-h" class="h2">Short notes from parents</h2>
 
   <ul class="notes" role="list">
     @for (q of quotes; track q.id) {
@@ -40,7 +41,7 @@
           </blockquote>
           <figcaption>{{ q.attribution }}</figcaption>
         </figure>
-        <p class="placeholder-note">{{ unverified }}</p>
+        <p class="placeholder-note">{{ labels[q.status] }}</p>
         <p class="disclaimer">{{ disclaimer }}</p>
       </li>
     }
@@ -50,7 +51,7 @@
 <section class="section tint" aria-labelledby="share-h">
   <div class="wrap share">
     <div>
-      <h2 id="share-h" class="h2">Share Your Story</h2>
+      <h2 id="share-h" class="h2">Share your story</h2>
       <p class="lede">
         If your child has been through the programme, you can tell us about it in your own words. A
         real person will read it.

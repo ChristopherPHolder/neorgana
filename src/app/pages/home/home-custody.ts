@@ -17,7 +17,7 @@ import { MoreLink } from './more-link';
   template: `
     <div class="wrap">
       <div class="head">
-        <h2 class="h2" id="home-custody">Your Child's Cells: Tracked at Every Step</h2>
+        <h2 class="h2" id="home-custody">Your child's cells: tracked at every step</h2>
         <p class="lede">
           Each batch is documented from the laboratory to your child in five steps. The clinic must
           confirm before any administration. Nothing is left to assumption.

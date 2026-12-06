@@ -39,7 +39,7 @@ export class LocationsPage {
   protected readonly groups: readonly LocationGroup[] = [
     {
       id: 'mexico',
-      title: 'Programme Clinics in México',
+      title: 'Programme clinics in México',
       intro: 'The programme runs at two sites in México today.',
       items: LOCATIONS.filter((l) => l.status === 'active'),
     },
@@ -51,7 +51,7 @@ export class LocationsPage {
     },
     {
       id: 'partners',
-      title: 'Partner Clinics',
+      title: 'Partner clinics',
       intro:
         'Clinics the programme names as partners. Each has its own site, which opens in a new tab.',
       items: LOCATIONS.filter((l) => l.status === 'partner'),

@@ -16,7 +16,7 @@ import { Tm } from './tm';
   template: `
     <div class="wrap">
       <div class="head">
-        <h2 class="h2" id="home-stages">The Neorgana Paediatric Protocol</h2>
+        <h2 class="h2" id="home-stages">The Neorgana paediatric protocol</h2>
         <p class="lede">
           Four stages, in the same order for every child. Preparation continues until your child is
           ready; the cells come last.

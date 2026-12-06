@@ -69,11 +69,11 @@ export interface FieldError {
 
 /** `name` labels the step indicator; `title` is the step's heading. */
 export const STEPS = [
-  { n: 1, name: 'Your child', title: 'About Your Child' },
-  { n: 2, name: 'You', title: 'About You' },
-  { n: 3, name: 'Records', title: 'Medical Records' },
-  { n: 4, name: 'Consultation', title: 'Your Consultation' },
-  { n: 5, name: 'Review', title: 'Review and Send' },
+  { n: 1, name: 'Your child', title: 'About your child' },
+  { n: 2, name: 'You', title: 'About you' },
+  { n: 3, name: 'Records', title: 'Medical records' },
+  { n: 4, name: 'Consultation', title: 'Your consultation' },
+  { n: 5, name: 'Review', title: 'Review and send' },
 ] as const;
 
 export const AGES: readonly string[] = [
