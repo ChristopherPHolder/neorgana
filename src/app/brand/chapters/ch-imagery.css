@@ -1,0 +1,183 @@
+:host {
+  display: block;
+}
+
+/*
+ * Drawn composition frames. They describe where things sit in a photograph;
+ * they are not photographs and must never be used as images.
+ */
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.frame > span {
+  position: absolute;
+  display: block;
+}
+
+/* Do: hands at work, warm side light. */
+.f-hands {
+  background:
+    radial-gradient(circle at 0% 30%, #fff4dd 0 20%, transparent 60%),
+    linear-gradient(160deg, #f3dcc0, #e2b48c);
+}
+
+.f-hands > span:nth-child(1) {
+  left: 12%;
+  top: 42%;
+  width: 42%;
+  height: 26%;
+  border-radius: 60% 40% 45% 55%;
+  background: #b97c5a;
+  transform: rotate(-8deg);
+}
+
+.f-hands > span:nth-child(2) {
+  right: 14%;
+  top: 50%;
+  width: 30%;
+  height: 20%;
+  border-radius: 45% 60% 55% 40%;
+  background: #d39b76;
+  transform: rotate(10deg);
+}
+
+.f-hands > span:nth-child(3) {
+  left: 47%;
+  top: 30%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cornflower);
+}
+
+/* Don't: needle close up, cold light. */
+.f-needle {
+  background: linear-gradient(200deg, #e8f0f6, #a9bccc);
+}
+
+.f-needle > span:nth-child(1) {
+  left: 8%;
+  top: 58%;
+  width: 70%;
+  height: 2px;
+  background: #66737e;
+  transform: rotate(-24deg);
+  transform-origin: left center;
+}
+
+.f-needle > span:nth-child(2) {
+  right: 4%;
+  top: 14%;
+  width: 34%;
+  height: 16%;
+  border-radius: 4px;
+  background: #f7fbff;
+  box-shadow: 0 6px 16px #3a4a5a40;
+  transform: rotate(-24deg);
+}
+
+/* Do: a small figure in a wide, bright room. Also the clinic below. */
+.f-distance,
+.f-clinic {
+  background:
+    radial-gradient(ellipse at 75% 20%, #fffaf0 0 15%, transparent 50%),
+    linear-gradient(to bottom, #f5ead9 0 64%, #dcc6a6 64%);
+}
+
+.f-distance > span:nth-child(1),
+.f-clinic > span:nth-child(1) {
+  right: 12%;
+  top: 12%;
+  width: 26%;
+  height: 34%;
+  border: 3px solid #fff;
+  background: #dbe7ef;
+}
+
+.f-distance > span:nth-child(2),
+.f-distance > span:nth-child(3) {
+  bottom: 26%;
+  border-radius: 40% 40% 20% 20%;
+  background: var(--ink-2);
+}
+
+.f-distance > span:nth-child(2) {
+  left: 38%;
+  width: 4%;
+  height: 12%;
+}
+
+.f-distance > span:nth-child(3) {
+  left: 44%;
+  width: 6%;
+  height: 24%;
+  background: var(--ink);
+}
+
+/* Don't: a face that fills the frame. */
+.f-face {
+  background: #ead2bc;
+}
+
+.f-face > span {
+  left: 14%;
+  top: 6%;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d2a07e;
+}
+
+/* Do: the clinic, calm and equipped. */
+.f-clinic > span:nth-child(2) {
+  left: 8%;
+  bottom: 12%;
+  width: 52%;
+  height: 16%;
+  border-radius: 6px;
+  background: var(--leaf);
+  opacity: 0.75;
+}
+
+.f-clinic > span:nth-child(3) {
+  left: 10%;
+  top: 14%;
+  width: 22%;
+  height: 44%;
+  border: 2px solid #c9b79c;
+  background: linear-gradient(135deg, #fff 0%, #eef2f3 100%);
+}
+
+/* Don't: glowing cells on dark “science” blue. */
+.f-cells {
+  background: #0d1b3d;
+}
+
+.f-cells > span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9fe3ff 0 20%, #2f8bd6 45%, transparent 70%);
+}
+
+.f-cells > span:nth-child(1) {
+  left: 12%;
+  top: 18%;
+  width: 34%;
+}
+
+.f-cells > span:nth-child(2) {
+  left: 52%;
+  top: 40%;
+  width: 28%;
+}
+
+.f-cells > span:nth-child(3) {
+  left: 72%;
+  top: 8%;
+  width: 16%;
+}

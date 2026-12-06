@@ -1,0 +1,161 @@
+:host {
+  display: block;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lockup {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+}
+
+.lockup img {
+  max-width: 20rem;
+}
+
+.figure figcaption .status {
+  margin-left: 0.35rem;
+}
+
+/* ---------- Anatomy ---------- */
+
+.anatomy-art {
+  position: relative;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+}
+
+.mark-word {
+  left: 6%;
+  top: 12%;
+}
+
+.mark-o {
+  left: 35.3%;
+  top: 8%;
+}
+
+.mark-desc {
+  left: 3%;
+  top: 81.5%;
+}
+
+/* A dashed ring round the gradient “o”. */
+.ring {
+  position: absolute;
+  left: 35.3%;
+  top: 38.7%;
+  width: 15%;
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--rose-deep);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- Clear space ---------- */
+
+svg.clear {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.clear .zone {
+  fill: #e499ae2e;
+  stroke: var(--rose);
+  stroke-width: 4;
+  stroke-dasharray: 18 14;
+}
+
+.clear .art {
+  fill: var(--paper);
+  stroke: var(--line-strong);
+  stroke-width: 3;
+}
+
+.clear .o {
+  fill: #c2567826;
+  stroke: var(--rose);
+  stroke-width: 3;
+}
+
+/* ---------- Don'ts ---------- */
+
+.dont-stage {
+  display: grid;
+  place-items: center;
+  min-height: 9rem;
+  overflow: hidden;
+}
+
+.dont-stage img {
+  max-width: 13rem;
+}
+
+.d-stretch {
+  transform: scale(1.35, 0.7);
+}
+
+.d-recolour {
+  filter: hue-rotate(150deg) saturate(2.4);
+}
+
+.d-rotate {
+  transform: rotate(-9deg);
+}
+
+.d-busy {
+  background:
+    radial-gradient(circle at 20% 30%, #e8a33d 0 14%, transparent 15%),
+    radial-gradient(circle at 75% 65%, #4e7fc2 0 18%, transparent 19%),
+    radial-gradient(circle at 55% 20%, #5d8e4e 0 10%, transparent 11%),
+    repeating-linear-gradient(45deg, #d9503f 0 6px, #f2efe9 6px 14px);
+}
+
+.d-gradient {
+  display: block;
+  width: 100%;
+  max-width: 13rem;
+  aspect-ratio: 2364 / 843;
+  background: linear-gradient(135deg, #e29d9a, #386eb0);
+  mask: url('/brand/neorgana-pediatrics-logo-mono.svg') center / contain no-repeat;
+}
+
+/* The descriptor hidden and retyped in the wrong face. */
+.d-retyped {
+  align-content: center;
+  gap: 0;
+}
+
+.d-retyped img {
+  clip-path: inset(0 0 26% 0);
+  margin-bottom: -1.5rem;
+}
+
+.d-retyped span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.8125rem;
+  color: var(--rose);
+}

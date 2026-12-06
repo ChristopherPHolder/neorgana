@@ -1,0 +1,257 @@
+<p class="lede">
+  Icons help a parent find their place: which stage, which step of the chain, what to do next. They
+  are never decoration and never the only carrier of a meaning. Each icon stands for one thing and
+  always appears with the word for it.
+</p>
+<p>
+  <span class="status proposed">Proposed</span> The live site has no icon system. Every icon below
+  was drawn for this manual and needs approval before it is used.
+</p>
+
+<h3>The set</h3>
+<p>
+  Twenty icons on a 24 × 24 grid. Each covers a job the programme actually has: the four stages, the
+  five steps of the chain of custody, the two routes of administration, and the actions a family
+  takes.
+</p>
+<ul class="set" aria-label="Icon set">
+  @for (i of icons; track i.id) {
+    <li>
+      <bm-icon [name]="i.id" />
+      <span class="set-name">{{ i.name }}</span>
+      <span class="set-meaning">{{ i.meaning }}</span>
+    </li>
+  }
+</ul>
+
+<h3>Drawing</h3>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    24 × 24 grid with a live area from 3 to 21, so 3 units of air on every side. Stroke 1.5 units,
+    round caps and round joins. Outlines only. The only fills are dots of radius 1, such as the “i”
+    of Information and the date in Appointment.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Corners have a radius of 1.5–2 units. Circles and rounded rectangles come first; diagonals are
+    kept for the few places that need them, such as the arrow of Upload. An icon has at most four
+    strokes. If it needs more, it is an illustration and goes through approval.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Colour is <code>currentColor</code>: an icon takes the colour of the word beside it. It never
+    has a colour of its own, a gradient, a second colour or a shadow.
+  </dd>
+  <dt class="dont">Don't</dt>
+  <dd>
+    Draw cells, DNA helices, brains or syringes as brand symbols. Intravenous is a drip bag, not a
+    needle. Don't mix in icons from another library, emoji or Unicode symbols.
+  </dd>
+</dl>
+
+<h3>The optical check</h3>
+<figure class="figure">
+  <div class="stage optical">
+    <div class="opt-head" aria-hidden="true">
+      <span></span>
+      @for (s of sizes; track s) {
+        <span class="label">{{ s }} px</span>
+      }
+    </div>
+    @for (id of checkSet; track id) {
+      <div class="opt-row">
+        <span class="small">{{ id }}</span>
+        @for (s of sizes; track s) {
+          <span class="opt-cell"><bm-icon [name]="id" [size]="s" /></span>
+        }
+      </div>
+    }
+  </div>
+  <figcaption>
+    The same five icons at the four approved sizes. The stroke scales with the icon: 1 px at 16, 2
+    px at 32. Check every new icon this way, on Paper and on Ink, before it ships.
+  </figcaption>
+</figure>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    Four sizes only: 16 px inline in small text, 20 px in buttons and form fields, 24 px in
+    navigation and step lists, 32 px for a step or stage heading. Nothing between them and nothing
+    larger. An icon blown up to fill space is decoration.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    16 px is the floor, and only beside 14–16 px text. Anything a parent acts on uses 20 px or
+    larger.
+  </dd>
+</dl>
+
+<h3>Icon roles</h3>
+<div class="tbl-wrap">
+  <table class="tbl stack">
+    <thead>
+      <tr>
+        <th scope="col">Role</th>
+        <th scope="col">Size</th>
+        <th scope="col">Colour</th>
+        <th scope="col">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Navigation</td>
+        <td data-label="Size">24 px</td>
+        <td data-label="Colour">Ink 2; Ink on hover; Rose Deep when current</td>
+        <td data-label="Example">Location, Message, Appointment beside their menu words</td>
+      </tr>
+      <tr>
+        <td>Step</td>
+        <td data-label="Size">24 or 32 px</td>
+        <td data-label="Colour">The stage's text-grade colour (Coral Text, Cornflower Text…)</td>
+        <td data-label="Example">The four protocol stages; the five chain-of-custody steps</td>
+      </tr>
+      <tr>
+        <td>Status</td>
+        <td data-label="Size">20 px</td>
+        <td data-label="Colour">Ink, with the status word in the same colour</td>
+        <td data-label="Example">Done, Information, Warning in form messages</td>
+      </tr>
+      <tr>
+        <td>Inline</td>
+        <td data-label="Size">16 px</td>
+        <td data-label="Colour">The colour of the running text</td>
+        <td data-label="Example">Video call or Telephone beside a consultation option</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h4>Steps, as a family sees them</h4>
+<figure class="figure">
+  <div class="stage on-paper">
+    <ol class="steps">
+      @for (s of steps; track s.icon; let n = $index) {
+        <li [style.color]="s.colour">
+          <bm-icon [name]="s.icon" [size]="32" />
+          <span class="step-n">Stage {{ n + 1 }}</span>
+          <span class="step-name">{{ s.name }}</span>
+        </li>
+      }
+    </ol>
+  </div>
+  <figcaption>
+    Step icons take the stage colour in its text-grade shade, and the stage is always named. The
+    colour helps; the word carries the meaning.
+  </figcaption>
+</figure>
+
+<h3>States</h3>
+<figure class="figure">
+  <div class="stage states">
+    <span class="st st-default"><bm-icon name="location" />Locations</span>
+    <span class="st st-hover"><bm-icon name="location" />Locations</span>
+    <span class="st st-active"><bm-icon name="location" />Locations</span>
+    <span class="st st-disabled"><bm-icon name="location" />Locations</span>
+  </div>
+  <figcaption>
+    Default (Ink 2), hover (Ink, underlined), current (Rose Deep, 600 weight) and not available
+    (Muted, with the reason said in words nearby). Icon and word always change together.
+  </figcaption>
+</figure>
+
+<h3>Icons in controls</h3>
+<figure class="figure">
+  <div class="stage controls">
+    <span class="btn primary"><bm-icon name="calendar" [size]="20" />Book a consultation</span>
+    <span class="btn ghost"><bm-icon name="upload" [size]="20" />Upload records</span>
+    <span class="btn ghost"><bm-icon name="video" [size]="20" />Video call</span>
+  </div>
+  <figcaption>
+    Demonstration only, not working buttons. The icon leads, 20 px, 0.5 rem from the word. The word
+    says what happens.
+  </figcaption>
+</figure>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    Every icon in a control or a link sits beside its word. There are no icon-only buttons for
+    anything a parent acts on: booking, uploading, signing, contacting. A parent reading a second
+    language, or using a screen reader, must not have to guess.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    The touch target is at least 44 × 44 px, whatever the icon size. The icon is hidden from screen
+    readers (<code>aria-hidden</code>); the word is the accessible name.
+  </dd>
+  <dt class="proposed">Proposed</dt>
+  <dd>
+    The one icon-only exception is the close button of a sheet or dialog. It gets an accessible name
+    (“Close”) and a 44 px target.
+  </dd>
+</dl>
+
+<h3>Words beside icons</h3>
+<div class="tbl-wrap">
+  <table class="tbl stack">
+    <thead>
+      <tr>
+        <th scope="col">Icon</th>
+        <th scope="col">Say</th>
+        <th scope="col">Never</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="cell-icon"><bm-icon name="upload" [size]="20" />Upload</span>
+        </td>
+        <td data-label="Say">Upload records; Add another file</td>
+        <td data-label="Never">Submit; Send; an arrow alone</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="cell-icon"><bm-icon name="consent" [size]="20" />Consent</span>
+        </td>
+        <td data-label="Say">Sign consent; Give written permission</td>
+        <td data-label="Never">Agree; OK; Accept all</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="cell-icon"><bm-icon name="video" [size]="20" />Video call</span>
+        </td>
+        <td data-label="Say">Video call; By video</td>
+        <td data-label="Never">A product name (Zoom, Meet) unless the invitation uses it</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="cell-icon"><bm-icon name="location" [size]="20" />Location</span>
+        </td>
+        <td data-label="Say">Mérida, México; Cancún, México</td>
+        <td data-label="Never">A pin with no place name</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="cell-icon"><bm-icon name="warning" [size]="20" />Warning</span>
+        </td>
+        <td data-label="Say">Before you upload: no financial or insurance documents</td>
+        <td data-label="Never">Error!; Oops; red colour alone</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="cell-icon"><bm-icon name="check" [size]="20" />Done</span>
+        </td>
+        <td data-label="Say">Request received; Records uploaded</td>
+        <td data-label="Never">Success!; All set; a tick alone</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    The word names the thing or the action, in sentence case, in the voice of chapter “Voice”. It is
+    the same word wherever the icon appears: Upload is never also Attach, and Appointment is never
+    also Booking slot.
+  </dd>
+</dl>

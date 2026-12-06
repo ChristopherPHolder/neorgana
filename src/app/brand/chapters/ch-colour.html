@@ -1,0 +1,269 @@
+<p class="lede">
+  The palette is warm paper and near-black ink, with a set of soft accents that mark the four stages
+  of the protocol. Colour supports the reading; it never carries a meaning on its own. Every ratio
+  on this page is measured from the hex values when the page renders, so it cannot drift from the
+  palette.
+</p>
+
+<h3>Grounds and text</h3>
+<div class="swatches">
+  @for (s of neutrals; track s.name) {
+    <figure class="sw">
+      <div class="chip" [style.background]="s.hex"></div>
+      <figcaption>
+        <span class="sw-name">{{ s.name }}</span>
+        <span class="status" [class]="s.status">{{
+          s.status === 'live' ? 'Live' : 'Proposed'
+        }}</span>
+        <code>{{ s.hex }}</code> <code>{{ s.token }}</code>
+        <span class="sw-job">{{ s.job }}</span>
+      </figcaption>
+    </figure>
+  }
+</div>
+
+<h3>Accent and action</h3>
+<div class="swatches">
+  @for (s of accents; track s.name) {
+    <figure class="sw">
+      <div class="chip" [style.background]="s.hex"></div>
+      <figcaption>
+        <span class="sw-name">{{ s.name }}</span>
+        <span class="status" [class]="s.status">{{
+          s.status === 'live' ? 'Live' : 'Proposed'
+        }}</span>
+        <code>{{ s.hex }}</code> <code>{{ s.token }}</code>
+        <span class="sw-job">{{ s.job }}</span>
+      </figcaption>
+    </figure>
+  }
+</div>
+
+<h3>The jobs</h3>
+<div class="tbl-wrap">
+  <table class="tbl stack">
+    <thead>
+      <tr>
+        <th scope="col">Job</th>
+        <th scope="col">Colour</th>
+        <th scope="col">Token</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Text</td>
+        <td data-label="Colour"><span class="dot" style="background: #23201d"></span>Ink</td>
+        <td data-label="Token"><code>--ink</code></td>
+        <td data-label="Status"><span class="status live">Live</span></td>
+      </tr>
+      <tr>
+        <td>Secondary text</td>
+        <td data-label="Colour"><span class="dot" style="background: #4a463f"></span>Ink 2</td>
+        <td data-label="Token"><code>--ink-2</code></td>
+        <td data-label="Status"><span class="status live">Live</span></td>
+      </tr>
+      <tr>
+        <td>Captions, credits</td>
+        <td data-label="Colour"><span class="dot" style="background: #6b665d"></span>Muted Text</td>
+        <td data-label="Token"><code>--muted-text</code></td>
+        <td data-label="Status"><span class="status proposed">Proposed</span></td>
+      </tr>
+      <tr>
+        <td>Action, links</td>
+        <td data-label="Colour"><span class="dot" style="background: #ad4768"></span>Rose Deep</td>
+        <td data-label="Token"><code>--rose-deep</code></td>
+        <td data-label="Status"><span class="status proposed">Proposed</span></td>
+      </tr>
+      <tr>
+        <td>Ground</td>
+        <td data-label="Colour"><span class="dot" style="background: #f2efe9"></span>Paper</td>
+        <td data-label="Token"><code>--paper</code></td>
+        <td data-label="Status"><span class="status live">Live</span></td>
+      </tr>
+      <tr>
+        <td>Raised surface</td>
+        <td data-label="Colour"><span class="dot" style="background: #ffffff"></span>Card</td>
+        <td data-label="Token"><code>--card</code></td>
+        <td data-label="Status"><span class="status live">Live</span></td>
+      </tr>
+      <tr>
+        <td>Line</td>
+        <td data-label="Colour">
+          <span class="dot" style="background: #23201d21"></span>Ink at 13%
+        </td>
+        <td data-label="Token"><code>--line</code></td>
+        <td data-label="Status"><span class="status live">Live</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>What the measurements say</h3>
+<dl class="rules">
+  <dt class="dont">Finding</dt>
+  <dd>
+    Muted (<code>#7a756b</code>) on Paper is 3.99 : 1. It fails for small text, and the live site
+    uses it for captions and metadata. Muted Text (<code>#6b665d</code>) replaces it there.
+  </dd>
+  <dt class="dont">Finding</dt>
+  <dd>
+    White on Rose (<code>#c25678</code>) is 4.29 : 1. The live primary button sets its label at
+    10–12px, so it fails. Rose Deep (<code>#ad4768</code>) carries white at 5.42 : 1 and works as
+    link text on Paper at 4.72 : 1.
+  </dd>
+  <dt class="dont">Finding</dt>
+  <dd>
+    Coral, Cornflower and Leaf sit between 3.4 and 3.6 : 1 on Paper: large type and marks only.
+    Mustard and Pink are under 2 : 1: decoration only, never text, never a line a parent has to see.
+  </dd>
+  <dt class="proposed">Proposed</dt>
+  <dd>
+    Text-grade shades for small stage text: Coral Text <code>#b8402f</code>, Cornflower Text
+    <code>#3d6aa8</code>, Leaf Text <code>#4a7740</code>, Mustard Text <code>#8a5a12</code>. Each
+    passes 4.5 : 1 on Paper. All of them, Muted Text and Rose Deep included, need the team's
+    approval before they ship.
+  </dd>
+</dl>
+
+<h3>Contrast reference</h3>
+<div class="tbl-wrap">
+  <table class="tbl stack matrix">
+    <thead>
+      <tr>
+        <th scope="col">Colour</th>
+        <th scope="col">On Paper</th>
+        <th scope="col">On Card</th>
+        <th scope="col">White on it</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of matrix; track r.swatch.name) {
+        <tr>
+          <td>
+            <span class="dot" [style.background]="r.swatch.hex"></span>{{ r.swatch.name }}
+            <code class="hex">{{ r.swatch.hex }}</code>
+          </td>
+          <td data-label="On Paper">
+            {{ r.onPaper.ratio.toFixed(2) }}
+            <span class="g" [class]="gradeClass(r.onPaper.grade)">{{ r.onPaper.grade }}</span>
+          </td>
+          <td data-label="On Card">
+            {{ r.onCard.ratio.toFixed(2) }}
+            <span class="g" [class]="gradeClass(r.onCard.grade)">{{ r.onCard.grade }}</span>
+          </td>
+          <td data-label="White on it">
+            {{ r.white.ratio.toFixed(2) }}
+            <span class="g" [class]="gradeClass(r.white.grade)">{{ r.white.grade }}</span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+<p class="small">
+  Text: 4.5 : 1 or more, any size. Large only: 3 : 1, for type 24px and up (19px bold) and for marks
+  and outlines. Decoration: below 3 : 1, never information. WCAG 2.2 AA.
+</p>
+
+<h3>The four stages</h3>
+<p>
+  The live site gives each stage of the protocol its own accent. The order is fixed, so a family
+  meets the same colour for the same stage on every page, leaflet and post.
+</p>
+<div class="stages">
+  @for (s of stages; track s.name; let i = $index) {
+    <figure class="stg">
+      <p class="stg-n" [style.color]="s.hex" aria-hidden="true">0{{ i + 1 }}</p>
+      <figcaption>
+        <span class="stg-name">{{ s.stage }}</span>
+        <span class="stg-small" [style.color]="s.text">
+          Stage {{ i + 1 }} · small text in {{ s.name }} Text
+        </span>
+        <span class="small">
+          {{ s.name }} <code>{{ s.hex }}</code> large · <code>{{ s.text }}</code>
+          {{ stageText(s.text).ratio.toFixed(2) }} : 1 small
+        </span>
+      </figcaption>
+    </figure>
+  }
+</div>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    A stage is never told by colour alone. The number and the name always stand together: “03
+    Regenerative Readiness”, never a green dot.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    The decorative shade sets the large numeral. Anything smaller than 24px in a stage colour takes
+    its text shade.
+  </dd>
+  <dt class="dont">Don't</dt>
+  <dd>
+    Reuse a stage colour for something else (an error, a location, a category), or give the
+    chain-of-custody steps stage colours. They are steps of one process, set in Rose.
+  </dd>
+</dl>
+
+<h3>The logo colours</h3>
+<div class="swatches">
+  @for (s of logo; track s.name) {
+    <figure class="sw">
+      <div class="chip" [style.background]="s.hex"></div>
+      <figcaption>
+        <span class="sw-name">{{ s.name }}</span>
+        <code>{{ s.hex }}</code>
+        <span class="sw-job">{{ s.job }}</span>
+      </figcaption>
+    </figure>
+  }
+</div>
+<figure class="figure">
+  <div class="stage on-paper">
+    <div class="gradient" role="img" aria-label="The logo gradient, Blush to Origin Blue"></div>
+  </div>
+  <figcaption>
+    The gradient of the “o”, Blush to Origin Blue. It lives inside the wordmark and nowhere else.
+  </figcaption>
+</figure>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    The four logo colours are artwork. They are not tokens, and no interface element is set in them.
+  </dd>
+  <dt class="dont">Don't</dt>
+  <dd>
+    Use the gradient as a button, a background, a divider or gradient text. Emphasis comes from
+    weight and size.
+  </dd>
+</dl>
+
+<h3>Flags</h3>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    The live site shows the flags of México, the United Arab Emirates, Austria and the United States
+    beside each location. Flags appear only as flags, at their own colours, beside the place name.
+    Their reds, greens and blues never become brand colours.
+  </dd>
+</dl>
+
+<h3>Three prohibitions</h3>
+<dl class="rules">
+  <dt class="dont">Don't</dt>
+  <dd>
+    Mix, tint or invent a colour. A new shade exists only when a job needs it and the team approves
+    it.
+  </dd>
+  <dt class="dont">Don't</dt>
+  <dd>
+    Set text in a colour that measures below 4.5 : 1 on its ground, at any size under 24px. Not even
+    a caption, not even a button.
+  </dd>
+  <dt class="dont">Don't</dt>
+  <dd>
+    Let colour alone carry a meaning or a state. A stage has its number and name; an error has a
+    sentence and an icon.
+  </dd>
+</dl>

@@ -1,0 +1,60 @@
+<p class="lede">
+  {{ total }} questions this manual cannot answer on its own. Each one comes from a contradiction on
+  the live sites or from a gap in what we know. Until a decision is made, the rebuild follows the
+  default in the third column.
+</p>
+
+<dl class="rules">
+  <dt>How to close</dt>
+  <dd>
+    The owner named for each area makes the call and writes it down, with the date. This manual is
+    then updated: the rule in the chapter it was raised in changes from
+    <span class="status decide">To decide</span> to <span class="status live">Live</span>, and the
+    row leaves this table. Quote a decision by its number, for example “D7”.
+  </dd>
+</dl>
+
+@for (area of areas; track area.name; let a = $index) {
+  <h3>{{ area.name }}</h3>
+  <p class="small owner">Decided by: {{ area.owner }}</p>
+  <div class="tbl-wrap">
+    <table class="tbl stack decisions">
+      <thead>
+        <tr>
+          <th scope="col">Decision</th>
+          <th scope="col">Question</th>
+          <th scope="col">Default until decided</th>
+          <th scope="col">Raised in</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (d of area.decisions; track d.title; let i = $index) {
+          <tr>
+            <td>
+              <span class="d-n">D{{ number(a, i) }}</span>
+              {{ d.title }}
+            </td>
+            <td data-label="Question">{{ d.question }}</td>
+            <td data-label="Default until decided">{{ d.fallback }}</td>
+            <td data-label="Raised in">
+              @for (id of d.raised; track id; let last = $last) {
+                <a [href]="'/brand#' + id">{{ chapterTitle(id) }}</a>
+                @if (!last) {
+                  ,
+                }
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    A new contradiction found while building goes into this table before anyone guesses an answer in
+    copy or code. A placeholder that is clearly marked is better than a fact that is quietly wrong.
+  </dd>
+</dl>

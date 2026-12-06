@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.owner {
+  margin-top: -0.5rem;
+}
+
+.d-n {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--mustard-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.decisions td:first-child {
+  width: 22%;
+  font-family: var(--disp);
+}
+
+.decisions td:nth-child(2) {
+  width: 40%;
+}
+
+.decisions td:last-child {
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .decisions td:first-child,
+  .decisions td:nth-child(2) {
+    width: auto;
+  }
+
+  .decisions td:last-child {
+    white-space: normal;
+  }
+}

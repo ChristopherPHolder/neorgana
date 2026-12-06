@@ -1,0 +1,297 @@
+<p class="lede">
+  Print matters to Neorgana for one reason above all: families carry the protocol home. A paediatric
+  neurologist who has never heard of Neorgana will judge the programme by the pages a parent puts on
+  their desk. Every printed piece is therefore written to be read by a sceptical clinician, and
+  designed to be filed, copied and annotated.
+</p>
+
+<h3>What we print</h3>
+<div class="tbl-wrap">
+  <table class="tbl stack">
+    <thead>
+      <tr>
+        <th scope="col">Piece</th>
+        <th scope="col">Reader and job</th>
+        <th scope="col">Format</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Protocol summary for home clinicians</td>
+        <td data-label="Reader and job">
+          The child's own doctors. States the stages, routes, chain of custody and contacts. The
+          main print piece.
+        </td>
+        <td data-label="Format">A4 portrait, 2–4 pages</td>
+        <td data-label="Status"><span class="status proposed">Proposed</span></td>
+      </tr>
+      <tr>
+        <td>Family preparation guide</td>
+        <td data-label="Reader and job">
+          Parents, before travel. What to expect before, during and after treatment.
+        </td>
+        <td data-label="Format">A5 portrait, stitched booklet</td>
+        <td data-label="Status"><span class="status proposed">Proposed</span></td>
+      </tr>
+      <tr>
+        <td>Consultation card</td>
+        <td data-label="Reader and job">
+          Parents. Date, time zone and how the one-hour consultation will reach them.
+        </td>
+        <td data-label="Format">85 × 55 mm, two sides</td>
+        <td data-label="Status"><span class="status proposed">Proposed</span></td>
+      </tr>
+      <tr>
+        <td>Consent forms</td>
+        <td data-label="Reader and job">
+          Parents and legal guardians. Treatment consent, story and photograph consent.
+        </td>
+        <td data-label="Format">A4 portrait, single-sided</td>
+        <td data-label="Status"><span class="status decide">To decide</span></td>
+      </tr>
+      <tr>
+        <td>Clinic signage, Mérida and Cancún</td>
+        <td data-label="Reader and job">Families on arrival. Wayfinding and the clinic's name.</td>
+        <td data-label="Format">Per site survey</td>
+        <td data-label="Status"><span class="status proposed">Proposed</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<dl class="rules">
+  <dt class="decide">To decide</dt>
+  <dd>
+    Consent forms are legal documents of Clínica Serum. Their wording belongs to the legal team;
+    this manual sets only their typography and layout.
+  </dd>
+</dl>
+
+<h3>Formats and grids</h3>
+<div class="tbl-wrap">
+  <table class="tbl stack">
+    <thead>
+      <tr>
+        <th scope="col">Format</th>
+        <th scope="col">Grid</th>
+        <th scope="col">Margins</th>
+        <th scope="col">Bleed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A4, 210 × 297 mm</td>
+        <td data-label="Grid">12 columns, 5 mm gutter</td>
+        <td data-label="Margins">15 mm; 20 mm at the binding edge</td>
+        <td data-label="Bleed">3 mm where colour reaches the edge</td>
+      </tr>
+      <tr>
+        <td>A5, 148 × 210 mm</td>
+        <td data-label="Grid">6 columns, 4 mm gutter</td>
+        <td data-label="Margins">12 mm; 15 mm inside</td>
+        <td data-label="Bleed">3 mm</td>
+      </tr>
+      <tr>
+        <td>Card, 85 × 55 mm</td>
+        <td data-label="Grid">4 columns, 3 mm gutter</td>
+        <td data-label="Margins">5 mm</td>
+        <td data-label="Bleed">2 mm</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<dl class="rules">
+  <dt class="proposed">Proposed</dt>
+  <dd>
+    All three grids, margins and bleeds above. A4 office documents printed on a desk printer carry
+    no bleed: nothing reaches the edge.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Text runs ragged right, never justified. Long lines break at 75 characters; on A4 that is eight
+    of the twelve columns.
+  </dd>
+</dl>
+
+<h3>A protocol summary, scaled</h3>
+<figure class="figure">
+  <div class="stage on-paper sheet-stage">
+    <article class="sheet" aria-label="Mock A4 protocol summary for home clinicians">
+      <header class="sh-head">
+        <img src="/brand/neorgana-pediatrics-logo.svg" alt="Neorgana Pediatric NeuroRegeneration" />
+        <p>
+          Protocol summary<br />
+          <span>For the child's home clinicians</span>
+        </p>
+      </header>
+
+      <h4 class="sh-title">Neorgana® Paediatric NeuroRegeneration Program</h4>
+
+      <dl class="sh-fields">
+        <div>
+          <dt>Patient</dt>
+          <dd><span class="ph">Placeholder · initials only</span></dd>
+        </div>
+        <div>
+          <dt>Date of birth</dt>
+          <dd><span class="ph">Placeholder</span></dd>
+        </div>
+        <div>
+          <dt>Clinic</dt>
+          <dd><span class="ph">Placeholder · Mérida</span></dd>
+        </div>
+        <div>
+          <dt>Route</dt>
+          <dd><span class="ph">Placeholder · per clinical decision</span></dd>
+        </div>
+      </dl>
+
+      <div class="sh-cols">
+        <section>
+          <p class="sh-label">Protocol stages</p>
+          <ol class="sh-stages">
+            @for (s of stages; track s.n) {
+              <li>
+                <span class="sh-n" [style.color]="s.colour">{{ s.n }}</span>
+                {{ s.name }}
+              </li>
+            }
+          </ol>
+        </section>
+        <section>
+          <p class="sh-label">Chain of custody</p>
+          <ul class="sh-check">
+            @for (c of custody; track c) {
+              <li><span class="box" aria-hidden="true"></span>{{ c }}</li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <footer class="sh-foot">
+        <div>
+          <p class="sh-label">Clinical contact</p>
+          <p>
+            <span class="ph">Placeholder · named clinician, licence number</span><br />
+            contacto&#64;neorgana.com
+          </p>
+        </div>
+        <p class="sh-disc">
+          Every child's course is different. Candidacy and all treatment decisions are made by
+          qualified medical professionals.
+        </p>
+      </footer>
+    </article>
+  </div>
+  <figcaption>
+    The A4 summary at reduced size. Placeholder fields are marked; a real summary is filled in by
+    the clinical team only. The shortened disclaimer on clinical documents is a proposal: on any
+    piece with a family story, the full text applies.
+  </figcaption>
+</figure>
+
+<h3>Print type scale</h3>
+<div class="tbl-wrap">
+  <table class="tbl stack">
+    <thead>
+      <tr>
+        <th scope="col">Role</th>
+        <th scope="col">Face</th>
+        <th scope="col">Size / leading</th>
+        <th scope="col">Floor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Title</td>
+        <td data-label="Face">Bricolage Grotesque SemiBold</td>
+        <td data-label="Size / leading">24 / 26 pt (A4), 18 / 20 pt (A5)</td>
+        <td data-label="Floor">14 pt</td>
+      </tr>
+      <tr>
+        <td>Heading</td>
+        <td data-label="Face">Bricolage Grotesque SemiBold</td>
+        <td data-label="Size / leading">13 / 16 pt</td>
+        <td data-label="Floor">11 pt</td>
+      </tr>
+      <tr>
+        <td>Body</td>
+        <td data-label="Face">Inter Regular</td>
+        <td data-label="Size / leading">10 / 14.5 pt</td>
+        <td data-label="Floor">8 pt</td>
+      </tr>
+      <tr>
+        <td>Label</td>
+        <td data-label="Face">Inter Bold caps, +0.14 em</td>
+        <td data-label="Size / leading">7.5 pt</td>
+        <td data-label="Floor">7 pt</td>
+      </tr>
+      <tr>
+        <td>Caption, credit</td>
+        <td data-label="Face">Inter Regular</td>
+        <td data-label="Size / leading">7.5 / 10 pt</td>
+        <td data-label="Floor">7 pt</td>
+      </tr>
+      <tr>
+        <td>Quotation</td>
+        <td data-label="Face">Newsreader Italic</td>
+        <td data-label="Size / leading">14 / 18 pt</td>
+        <td data-label="Floor">10 pt</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<dl class="rules">
+  <dt class="proposed">Proposed</dt>
+  <dd>The whole scale above. Operational facts (dates, times, contacts) never go below 8 pt.</dd>
+  <dt>Rule</dt>
+  <dd>
+    Muted (#7a756b) is never used for print text: on uncoated stock it fades further than on screen.
+    Captions use Muted Text or Ink 2.
+  </dd>
+</dl>
+
+<h3>Colour and paper</h3>
+<dl class="rules">
+  <dt class="decide">To decide</dt>
+  <dd>
+    No CMYK or Pantone values are defined for the palette yet. Until a printer proofs them, pieces
+    go out in Ink plus at most one stage colour, converted by the printer from the hex values and
+    checked on a hard proof.
+  </dd>
+  <dt class="proposed">Proposed</dt>
+  <dd>
+    Paper is printed as paper: an uncoated warm-white stock close to #f2efe9, not a flood of ink
+    over white. Office documents use plain white paper and lose nothing.
+  </dd>
+  <dt class="dont">Don't</dt>
+  <dd>
+    Print the logo gradient below 25 mm wide; use the one-colour logo instead. Never print a stage
+    colour as text: Mustard and Pink disappear on paper.
+  </dd>
+</dl>
+
+<h3>Privacy on paper</h3>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    A printed piece that carries a child's name, data or images is a medical record. It is handled,
+    stored and destroyed as one, under the clinic's records policy and the Privacy Policy of Clínica
+    Serum.
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    Templates ship with placeholders only. No real patient data ever lives in a design file, a proof
+    or a print-shop job.
+  </dd>
+</dl>
+
+<h3>Before a piece prints</h3>
+<ol class="plain">
+  <li>Copy passed the voice checklist; claims are sourced.</li>
+  <li>Logo from the master artwork, at or above its minimum size, with its clear space.</li>
+  <li>No text below its floor; no text in Muted, Mustard or Pink.</li>
+  <li>Disclaimer present where a family story, quote or outcome appears.</li>
+  <li>Hard proof checked against the hex values under daylight.</li>
+  <li>No patient data in the file sent to the printer.</li>
+</ol>

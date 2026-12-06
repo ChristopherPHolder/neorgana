@@ -1,0 +1,122 @@
+:host {
+  display: block;
+}
+
+/*
+ * A 1080 × 1350 post at any width: sizes are in container units, so 1cqw is
+ * 10.8 px of the real post.
+ */
+.post {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  padding: 8cqw;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.post p {
+  margin: 0;
+  max-width: none;
+}
+
+.p-n {
+  font-family: var(--disp);
+  font-size: 30cqw;
+  font-weight: 300;
+  line-height: 0.85;
+  color: var(--cornflower);
+}
+
+.p-label {
+  font-size: 3.4cqw;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.p-title {
+  margin-top: 5cqw !important;
+  font-family: var(--disp);
+  font-size: 8.5cqw;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.p-body {
+  margin-top: 4cqw !important;
+  font-size: 4.4cqw;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.p-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto !important;
+  font-size: 3.2cqw;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.p-foot img {
+  width: 30cqw;
+  height: auto;
+}
+
+.post-research {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.post-research .p-label {
+  color: var(--pink);
+}
+
+.p-quote {
+  margin-top: 8cqw !important;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 9cqw;
+  line-height: 1.15;
+}
+
+.p-cite {
+  margin-top: 6cqw !important;
+  font-size: 3.6cqw;
+  line-height: 1.45;
+  color: #d8d2c7;
+}
+
+.post-custody .p-label {
+  color: var(--rose-deep);
+}
+
+.p-steps {
+  display: flex;
+  gap: 3cqw;
+  margin: 7cqw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p-steps li {
+  width: 4cqw;
+  height: 4cqw;
+  border: 0.5cqw solid var(--rose);
+  border-radius: 50%;
+}
+
+.p-steps li.on {
+  background: var(--rose-deep);
+  border-color: var(--rose-deep);
+}

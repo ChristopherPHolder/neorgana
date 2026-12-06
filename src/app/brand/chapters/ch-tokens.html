@@ -1,0 +1,126 @@
+<p class="lede">
+  The values in this manual, ready to copy. Everything below is generated from the same data the
+  colour chapter reads, so the two cannot drift apart.
+</p>
+
+<h3>Colour tokens</h3>
+<pre class="code"><code>{{ css }}</code></pre>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    Code uses the token, never the hex. A colour without a token is not a brand colour; adding one
+    needs approval (chapter <a href="/brand#brand">The brand</a>).
+  </dd>
+  <dt>Rule</dt>
+  <dd>
+    A token marked <code>/* proposed */</code> is used in the rebuild only. It becomes a plain token
+    once its decision closes in <a href="/brand#decisions">Open decisions</a>.
+  </dd>
+</dl>
+
+<h3>Canonical names</h3>
+<div class="tbl-wrap">
+  <table class="tbl stack">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Group</th>
+        <th scope="col">Token</th>
+        <th scope="col">Hex</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of rows; track r.name) {
+        <tr>
+          <td>
+            <span class="chip-swatch" [style.background]="r.hex" aria-hidden="true"></span>
+            {{ r.name }}
+          </td>
+          <td data-label="Group">{{ r.group }}</td>
+          <td data-label="Token">
+            @if (r.token === '—') {
+              <span class="small">Artwork only</span>
+            } @else {
+              <code>{{ r.token }}</code>
+            }
+          </td>
+          <td data-label="Hex"><code>{{ r.hex }}</code></td>
+          <td data-label="Status">
+            <span
+              class="status"
+              [class.live]="r.status === 'live'"
+              [class.proposed]="r.status === 'proposed'"
+            >
+              {{ r.status === 'live' ? 'Live' : 'Proposed' }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<h3>Fonts</h3>
+<p>
+  The three faces are self-hosted from <code>/fonts</code>, as on the live site. No font is loaded
+  from a third party, which keeps the “no cookies” promise and the page fast on a hotel network.
+</p>
+<pre class="code"><code>{{ fonts }}</code></pre>
+
+<h3>Assets</h3>
+<div class="tbl-wrap">
+  <table class="tbl stack">
+    <thead>
+      <tr>
+        <th scope="col">File</th>
+        <th scope="col">What it is</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (a of assets; track a.path) {
+        <tr>
+          <td><code>{{ a.path }}</code></td>
+          <td data-label="What it is">{{ a.what }}</td>
+          <td data-label="Status">
+            <span
+              class="status"
+              [class.live]="a.status === 'live'"
+              [class.proposed]="a.status === 'proposed'"
+            >
+              {{ a.status === 'live' ? 'Live' : 'Proposed' }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+<dl class="rules">
+  <dt>Rule</dt>
+  <dd>
+    The reversed and one-colour logos were recoloured from the live file for this manual. They are
+    stand-ins until the logo's owner supplies masters; don't send them to a printer.
+  </dd>
+</dl>
+
+<h3>Handoff</h3>
+<dl class="rules">
+  <dt>Where</dt>
+  <dd>
+    The manual's tokens live in <code>src/app/brand/manual.css</code>, scoped to the manual. Its
+    colour data, contrast maths and chapter list live in <code>src/app/brand/manual.data.ts</code>.
+  </dd>
+  <dt>Next</dt>
+  <dd>
+    Once the team approves the proposals, the site's <code>src/styles.css</code> adopts the same
+    tokens and replaces its placeholder values. From then on there is one source of colour for the
+    site, the portal and this manual.
+  </dd>
+  <dt>Check</dt>
+  <dd>
+    Every change to a token is checked against the contrast table in
+    <a href="/brand#colour">Colour</a> before it ships.
+  </dd>
+</dl>
