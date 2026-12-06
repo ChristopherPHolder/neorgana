@@ -1,4 +1,5 @@
 @import './app/brand/manual.css';
+@import './app/ui/ui.css';
 
 /*
  * Brand faces, self-hosted from the live programme site (all SIL OFL 1.1).
@@ -98,31 +99,49 @@
 }
 
 /*
- * Placeholder tokens for the holding page. The real visual world (palette,
- * type, components) is decided in Impeccable's new-work step and recorded in
- * DESIGN.md; replace these then.
+ * Site tokens, from the brand manual (/brand, chapter "Colour"). Live values
+ * come from pediatrics.neorgana.com; the text-grade shades are the manual's
+ * proposals (open decision D4) so small text passes WCAG 2.2 AA on Paper.
+ * Light only until open decision D16 (dark theme) is settled.
  */
 :root {
-  color-scheme: light dark;
-  --paper: #fbfcfd;
-  --ink: #1d2a33;
-  --ink-soft: #4a5862;
-  --ink-hover: #33475a;
-  --rule: #d5dbe0;
-  --focus: #2f6f8f;
-  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: ui-serif, 'Iowan Old Style', Georgia, serif;
-}
+  color-scheme: light;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #141b20;
-    --ink: #e6ebef;
-    --ink-soft: #a9b3ba;
-    --ink-hover: #cfd6dc;
-    --rule: #2c3840;
-    --focus: #7fb8d4;
-  }
+  --paper: #f2efe9;
+  --card: #ffffff;
+  --ink: #23201d;
+  --ink-2: #4a463f;
+  --muted: #7a756b;
+  --muted-text: #6b665d;
+  --line: #23201d21;
+  --line-strong: #23201d40;
+
+  --rose: #c25678;
+  --rose-deep: #ad4768;
+  --plum: #8c2841;
+  --pink: #e499ae;
+
+  --coral: #d9503f;
+  --cornflower: #4e7fc2;
+  --leaf: #5d8e4e;
+  --mustard: #e8a33d;
+  --coral-text: #b8402f;
+  --cornflower-text: #3d6aa8;
+  --leaf-text: #4a7740;
+  --mustard-text: #8a5a12;
+
+  --disp: 'Bricolage Grotesque', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+
+  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+  --radius-s: 6px;
+  --radius: 14px;
+  --radius-l: 26px;
+  --max: 75rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --measure: 68ch;
+  --hdr: 4rem;
 }
 
 *,
@@ -133,30 +152,42 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--hdr) + 1rem);
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: var(--body);
   font-size: 1rem;
+  line-height: 1.6;
+  font-feature-settings: 'cv11', 'ss03';
   -webkit-font-smoothing: antialiased;
 }
 
+img,
+svg {
+  max-width: 100%;
+}
+
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--pink);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--rose-deep);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
   }
 }
