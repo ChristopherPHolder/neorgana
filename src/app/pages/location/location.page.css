@@ -1,0 +1,160 @@
+:host {
+  display: block;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.country {
+  font-size: 0.9375rem;
+  color: var(--muted-text);
+}
+
+.s-active {
+  background: #5d8e4e21;
+  color: var(--leaf-text);
+}
+
+.s-coming {
+  background: #e8a33d29;
+  color: var(--mustard-text);
+}
+
+.s-partner {
+  background: #4e7fc221;
+  color: var(--cornflower-text);
+}
+
+.decision {
+  max-width: 62ch;
+  margin: 0 0 2rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.decision .placeholder-note,
+.facts .placeholder-note {
+  margin-right: 0.4rem;
+}
+
+.cols {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.expect {
+  display: grid;
+  gap: 0.75rem;
+  max-width: var(--measure);
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.expect li {
+  position: relative;
+  padding-left: 1.5rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.expect li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--rose-deep);
+}
+
+.facts dl {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+}
+
+.facts dt {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.facts dd {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.alt {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.out,
+.back,
+.others a,
+.found a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.out svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.book-facts {
+  max-width: 60ch;
+  margin: 0 0 1.75rem;
+  color: var(--ink-2);
+}
+
+.others ul,
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.others li,
+.found li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.others {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.found {
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .cols {
+    grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 1fr);
+    align-items: start;
+  }
+}

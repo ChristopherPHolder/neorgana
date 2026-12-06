@@ -1,0 +1,88 @@
+<app-page-header
+  title="Locations"
+  lede="Where the programme runs today, where it is coming, and the partner clinics it names."
+>
+  <nav class="jump" aria-label="On this page">
+    @for (g of groups; track g.id) {
+      <a class="jump-link" routerLink="/locations" [fragment]="g.id">{{ g.title }}</a>
+    }
+  </nav>
+</app-page-header>
+
+@for (g of groups; track g.id) {
+  <section class="section group" [id]="g.id" [attr.aria-labelledby]="g.id + '-h'">
+    <div class="wrap">
+      <div class="group-head">
+        <h2 class="h2" [id]="g.id + '-h'">{{ g.title }}</h2>
+        <p class="group-intro">{{ g.intro }}</p>
+      </div>
+
+      <ul class="cards" role="list">
+        @for (l of g.items; track l.slug) {
+          <li class="card" [attr.data-status]="l.status">
+            <p class="chip status" [class]="'s-' + l.status">
+              {{ statusLabel[l.status] }}
+            </p>
+            <h3 class="h3">{{ l.name }}</h3>
+            <p class="country">{{ l.country }}</p>
+            @let d = details[l.slug];
+            <p class="summary">{{ d ? d.purpose : l.summary }}</p>
+            @if (d?.decision; as dec) {
+              <p class="decision">
+                <span class="placeholder-note">Open decision {{ dec.id }}</span>
+                Availability is being confirmed.
+              </p>
+            }
+
+            <div class="links">
+              <a class="more" [routerLink]="['/locations', l.slug]">
+                About {{ l.name }}
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 10h11m-4-4 4 4-4 4" />
+                </svg>
+              </a>
+              @if (l.url) {
+                <a class="out" [href]="l.url" target="_blank" rel="noopener">
+                  Visit the clinic's site<span class="visually-hidden"> (opens in a new tab)</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-7 7" />
+                  </svg>
+                </a>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
+<section class="section tint" aria-labelledby="choose-h">
+  <div class="wrap choose">
+    <div>
+      <h2 class="h2" id="choose-h">Choosing Where Your Child Is Seen</h2>
+      <div class="prose">
+        <p>
+          You do not have to decide on your own. The complimentary consultation is a candidacy
+          review and direct programme coordination, and that includes where your child would be
+          seen.
+        </p>
+        <p>
+          Cancún is a hospital campus, for medically complex cases that need hospital-level
+          oversight. Whether that applies to your child is a clinical decision, made by qualified
+          medical professionals.
+        </p>
+        <p class="note">
+          <span class="placeholder-note">Open decision {{ claimDecision }}</span>
+          The live site says the protocol is available in a number of locations that does not match
+          the list above. This page names the locations and gives no count until the programme
+          confirms it.
+        </p>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+      <a class="btn btn-ghost" routerLink="/plan-your-visit">Plan your visit</a>
+    </div>
+  </div>
+</section>

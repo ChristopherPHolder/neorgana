@@ -1,0 +1,165 @@
+<app-page-header
+  title="Dubai Registration"
+  lede="Leave your contact details and we will send you news of the programme in Dubai. We ask for contact details only."
+>
+  <p class="decision">
+    <span class="placeholder-note">Open decision D9</span>
+    The programme's status in Dubai is being confirmed. Registering signs you up for news; it is not
+    a booking, and this page makes no claim about when or where treatment is available.
+  </p>
+</app-page-header>
+
+<section class="section" aria-label="Registration">
+  <div class="wrap cols">
+    <div class="panel form-panel">
+      @if (registeredEmail(); as email) {
+        <div class="done" #confirmation tabindex="-1" role="status">
+          <svg class="tick" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" />
+            <path d="m7 12.5 3.2 3.2L17 9" />
+          </svg>
+          <h2 class="h3">You Are Registered</h2>
+          <p>
+            You are registered for news of the programme in Dubai. We will write to you at
+            <strong class="email">{{ email }}</strong>.
+          </p>
+          <p class="placeholder-note">
+            Preview: this form is not connected yet, so nothing was sent.
+          </p>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" (click)="startAgain()">
+              Register another address
+            </button>
+          </div>
+        </div>
+      } @else {
+        <form novalidate (submit)="submit($event)" aria-labelledby="form-h">
+          <h2 class="h3" id="form-h">Your Contact Details</h2>
+          <p class="no-medical" id="dubai-no-medical">
+            We do not need any medical information to register you. Please do not include any here.
+          </p>
+
+          <div class="field">
+            <label for="dubai-name">Full name <span class="req">Required</span></label>
+            <input
+              id="dubai-name"
+              class="input"
+              type="text"
+              name="name"
+              autocomplete="name"
+              required
+              [value]="values().name"
+              (input)="update('name', $event)"
+              [attr.aria-invalid]="shown().name ? 'true' : null"
+              [attr.aria-describedby]="describedBy('name')"
+            />
+            @if (shown().name; as err) {
+              <p class="error" id="dubai-name-err">{{ err }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="dubai-email">Email <span class="req">Required</span></label>
+            <input
+              id="dubai-email"
+              class="input"
+              type="email"
+              name="email"
+              autocomplete="email"
+              inputmode="email"
+              spellcheck="false"
+              required
+              [value]="values().email"
+              (input)="update('email', $event)"
+              [attr.aria-invalid]="shown().email ? 'true' : null"
+              [attr.aria-describedby]="describedBy('email')"
+            />
+            @if (shown().email; as err) {
+              <p class="error" id="dubai-email-err">{{ err }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="dubai-phone">Phone <span class="opt">Optional</span></label>
+            <p class="help" id="dubai-phone-help">
+              With the country code, such as +971. Only if you would like a call.
+            </p>
+            <input
+              id="dubai-phone"
+              class="input"
+              type="tel"
+              name="phone"
+              autocomplete="tel"
+              [value]="values().phone"
+              (input)="update('phone', $event)"
+              [attr.aria-invalid]="shown().phone ? 'true' : null"
+              [attr.aria-describedby]="describedBy('phone', true)"
+            />
+            @if (shown().phone; as err) {
+              <p class="error" id="dubai-phone-err">{{ err }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="dubai-country">Country you live in <span class="req">Required</span></label>
+            <input
+              id="dubai-country"
+              class="input"
+              type="text"
+              name="country"
+              autocomplete="country-name"
+              required
+              [value]="values().country"
+              (input)="update('country', $event)"
+              [attr.aria-invalid]="shown().country ? 'true' : null"
+              [attr.aria-describedby]="describedBy('country')"
+            />
+            @if (shown().country; as err) {
+              <p class="error" id="dubai-country-err">{{ err }}</p>
+            }
+          </div>
+
+          <div class="submit">
+            <button type="submit" class="btn btn-primary">Register for news</button>
+            <p class="count" aria-live="polite">
+              @if (errorCount() === 1) {
+                One field needs a change before we can register you.
+              } @else if (errorCount() > 1) {
+                {{ errorCount() }} fields need a change before we can register you.
+              }
+            </p>
+          </div>
+          <p class="placeholder-note">
+            Preview: this form is not connected yet. Nothing you enter leaves this page.
+          </p>
+        </form>
+      }
+    </div>
+
+    <aside class="why" aria-labelledby="why-h">
+      <h2 class="h3" id="why-h">What We Ask For, and Why</h2>
+      <dl>
+        <dt>Name and email</dt>
+        <dd>So we know who we are writing to, and where to send news of the programme in Dubai.</dd>
+        <dt>Phone</dt>
+        <dd>Optional. Leave it empty if you would rather hear from us by email only.</dd>
+        <dt>Country</dt>
+        <dd>So the news we send fits where you live.</dd>
+        <dt>Medical information</dt>
+        <dd>
+          None. If you want the clinical team to review your child's records, book the complimentary
+          consultation instead, where an upload is optional.
+        </dd>
+      </dl>
+      <p class="small">
+        Read how we handle your details in the <a routerLink="/privacy-policy">privacy policy</a>.
+        Questions: <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>. A real person will
+        read it.
+      </p>
+      <div class="actions">
+        <a class="btn btn-ghost" routerLink="/consultation">Book a consultation</a>
+        <a class="link" routerLink="/locations/dubai">About Hope AMC, Dubai</a>
+      </div>
+    </aside>
+  </div>
+</section>

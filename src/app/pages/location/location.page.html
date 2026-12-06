@@ -1,0 +1,140 @@
+@let l = location();
+@let d = detail();
+
+@if (l && d) {
+  <app-page-header [title]="l.name" [lede]="d.purpose">
+    <p class="meta">
+      <span class="chip" [class]="'s-' + l.status">{{ statusLabel[l.status] }}</span>
+      <span class="country">{{ l.country }}</span>
+    </p>
+  </app-page-header>
+
+  @if (d.decision; as dec) {
+    <div class="wrap">
+      <p class="decision">
+        <span class="placeholder-note">Open decision {{ dec.id }}</span>
+        {{ dec.text }}
+      </p>
+    </div>
+  }
+
+  <section class="section" aria-labelledby="expect-h">
+    <div class="wrap cols">
+      <div>
+        <h2 class="h2" id="expect-h">What to Expect</h2>
+        <ul class="expect" role="list">
+          @for (item of d.expect; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+        <p class="small">
+          Candidacy and every treatment decision are made by qualified medical professionals, for
+          each child.
+        </p>
+      </div>
+
+      <aside class="panel facts" aria-labelledby="facts-h">
+        <h2 class="h3" id="facts-h">Practical Details</h2>
+        <dl>
+          <dt>Address</dt>
+          <dd>
+            @if (l.url) {
+              Published on the clinic's own site.
+            } @else {
+              <!-- PLACEHOLDER: address not published; do not invent one. -->
+              <span class="placeholder-note">Address to be confirmed</span>
+            }
+          </dd>
+          <dt>Telephone</dt>
+          <dd>
+            <!-- PLACEHOLDER: no location phone number is published. -->
+            <span class="placeholder-note">To be confirmed</span>
+            <span class="alt"
+              >Until then, write to
+              <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>.</span
+            >
+          </dd>
+          <dt>Facilities</dt>
+          <dd>
+            <!-- PLACEHOLDER: facility details are not published. -->
+            <span class="placeholder-note">To be confirmed by the clinical team</span>
+          </dd>
+          <dt>Regulator</dt>
+          <dd>
+            <!-- PLACEHOLDER: the health authority overseeing this site is not published. -->
+            <span class="placeholder-note">To be confirmed</span>
+          </dd>
+          @if (l.status === 'partner') {
+            <dt>How referral works</dt>
+            <dd>
+              <!-- PLACEHOLDER: the hand-off between Neorgana and the partner is not published. -->
+              <span class="placeholder-note">To be confirmed</span>
+              <span class="alt">Ask your programme consultant in the consultation.</span>
+            </dd>
+          }
+          @if (d.portal) {
+            <dt>Existing patients</dt>
+            <dd>Use the {{ d.portal }} patient portal.</dd>
+          }
+        </dl>
+        @if (l.url) {
+          <a class="out" [href]="l.url" target="_blank" rel="noopener">
+            Visit {{ l.name }}<span class="visually-hidden"> (opens in a new tab)</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M8 4H4v12h12v-4M11 4h5v5M16 4l-7 7" />
+            </svg>
+          </a>
+        }
+      </aside>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="book-h">
+    <div class="wrap">
+      <h2 class="h2" id="book-h">How to Book</h2>
+      <p class="lede">{{ d.book }}</p>
+      <p class="book-facts">
+        The consultation is complimentary and one hour long, by video or telephone, with a Neorgana
+        programme consultant. There is no obligation.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+        @if (d.register; as r) {
+          <a class="btn btn-ghost" [routerLink]="r.path">{{ r.label }}</a>
+        } @else {
+          <a class="btn btn-ghost" routerLink="/plan-your-visit">Plan your visit</a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap others" aria-labelledby="others-h">
+    <h2 class="h3" id="others-h">Other Locations</h2>
+    <ul role="list">
+      @for (o of others(); track o.slug) {
+        <li>
+          <a [routerLink]="['/locations', o.slug]">{{ o.name }}</a>
+          <span class="small">{{ statusLabel[o.status] }}</span>
+        </li>
+      }
+    </ul>
+    <a class="back" routerLink="/locations">All locations</a>
+  </nav>
+} @else {
+  <app-page-header
+    title="We Could Not Find That Location"
+    lede="The link may be out of date, or the address may have a typing error. These are the locations the programme names today."
+  >
+    <ul class="found" role="list">
+      @for (o of others(); track o.slug) {
+        <li>
+          <a [routerLink]="['/locations', o.slug]">{{ o.name }}</a>
+          <span class="small">{{ statusLabel[o.status] }}</span>
+        </li>
+      }
+    </ul>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/locations">Back to all locations</a>
+    </div>
+  </app-page-header>
+}

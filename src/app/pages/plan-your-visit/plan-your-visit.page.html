@@ -1,0 +1,287 @@
+<app-page-header
+  title="Plan Your Visit"
+  lede="What happens before, during and after treatment, and how to prepare for the journey to México. One step at a time."
+>
+  <p class="note">
+    <!-- PLACEHOLDER: the full article is "Coming soon" on the live site. -->
+    <span class="placeholder-note">Outline</span>
+    The full article, “What to Expect Before, During, and After Treatment”, is still being written.
+    This outline uses only what the programme already publishes.
+  </p>
+  <nav class="jump" aria-label="On this page">
+    @for (j of jump; track j.id) {
+      <a routerLink="/plan-your-visit" [fragment]="j.id">{{ j.label }}</a>
+    }
+  </nav>
+</app-page-header>
+
+<section class="section" id="before" aria-labelledby="before-h">
+  <div class="wrap">
+    <h2 class="h2" id="before-h">Before Treatment</h2>
+    <ol class="steps" role="list">
+      <li>
+        <h3 class="h3">Book the complimentary consultation</h3>
+        <p>
+          One hour, by video or telephone, with a Neorgana programme consultant. It is a candidacy
+          review with no obligation, and the start of direct programme coordination.
+        </p>
+      </li>
+      <li>
+        <h3 class="h3">Share your child's records, if you wish</h3>
+        <p>Uploading records is voluntary. The clinical team can review:</p>
+        <ul class="ticks">
+          @for (r of records; track r) {
+            <li>{{ r }}</li>
+          }
+        </ul>
+        <p class="small">
+          Only the clinical team reviews them. Please do not upload financial or insurance
+          documents.
+        </p>
+      </li>
+      <li>
+        <h3 class="h3">The clinical team reviews candidacy</h3>
+        <p>
+          Qualified medical professionals decide whether the programme is right for your child.
+          Nothing is promised in advance.
+        </p>
+      </li>
+      <li>
+        <h3 class="h3">Agree the dates and the clinic</h3>
+        <p>
+          Your programme consultant coordinates them with you. Mérida is the main clinic centre;
+          Cancún is a hospital campus for medically complex cases.
+          <a routerLink="/locations">See all locations</a>.
+        </p>
+      </li>
+    </ol>
+    <div class="panel cost" id="cost">
+      <h3 class="h3">Cost and what is included</h3>
+      <p class="note">
+        <!-- PLACEHOLDER: cost, inclusions, deposit and refund terms are not published. Figures only if the owner approves. -->
+        <span class="placeholder-note">To be confirmed</span>
+        How cost is set, what it includes, and the deposit and refund terms will be added when the
+        programme approves them. Your programme consultant can explain them in the consultation,
+        before you commit to anything.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="during" aria-labelledby="during-h">
+  <div class="wrap">
+    <h2 class="h2" id="during-h">During Treatment</h2>
+    <p class="lede">
+      Your child is re-evaluated on arrival, to decide which integration therapies they qualify for.
+      Treatment then follows the four protocol stages.
+    </p>
+    <ol class="stages" role="list">
+      @for (s of stages; track s.n) {
+        <li [class]="s.colour">
+          <span class="num" aria-hidden="true">0{{ s.n }}</span>
+          <h3 class="h3"><span class="visually-hidden">Stage {{ s.n }}: </span>{{ s.name }}</h3>
+          <p>{{ s.summary }}</p>
+        </li>
+      }
+    </ol>
+
+    <div class="pair">
+      <div>
+        <h3 class="h3">Integration therapies</h3>
+        <p>The therapies your child qualifies for may include:</p>
+        <ul class="chips" role="list">
+          @for (t of therapies; track t) {
+            <li class="chip">{{ t }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="h3">Oversight at every stage</h3>
+        <ul class="ticks">
+          <li>Emergency readiness at every clinic, with anaesthesiology on the clinical team.</li>
+          <li>
+            A documented <a routerLink="/chain-of-custody">chain of custody</a>: the clinic confirms
+            the cells are for your child before any administration.
+          </li>
+          <li>The route of administration is a clinical decision, made for each child.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">
+      <!-- PLACEHOLDER: stay length and daily schedule are not published. -->
+      <span class="placeholder-note">To be confirmed</span>
+      How long a stay lasts, and what a typical day looks like, will be added when the clinical team
+      publishes them.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="after" aria-labelledby="after-h">
+  <div class="wrap">
+    <h2 class="h2" id="after-h">After Treatment</h2>
+    <div class="prose">
+      <p>
+        Regeneration is more than cell administration. Integration therapies run before, during and
+        after it.
+      </p>
+      <p>
+        Your child's home clinicians can review the protocol documentation you bring back. Ask the
+        clinical team which documents you will take home, and share them with your child's doctors
+        and therapists.
+      </p>
+      <p class="note">
+        <!-- PLACEHOLDER: the documents families receive and the follow-up plan are not published. -->
+        <span class="placeholder-note">To be confirmed</span>
+        The list of documents families receive, and how follow-up works once you are home, will be
+        added when the programme publishes them.
+      </p>
+      <p>
+        Progress differs from child to child, and no outcome is promised. When you are ready, you
+        are welcome to <a routerLink="/share-your-story">share your family's story</a>. Nothing is
+        published without your written permission.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="travel" aria-labelledby="travel-h">
+  <div class="wrap">
+    <h2 class="h2" id="travel-h">Travel to México</h2>
+    <p class="lede">
+      General guidance for families travelling from abroad. Rules change and depend on your
+      nationality, so check the official sources before you book, and again before you fly.
+    </p>
+
+    <div class="grid">
+      <article class="panel">
+        <h3 class="h3">Entry requirements</h3>
+        <ul class="ticks">
+          <li>Passports for you and your child must be valid for the whole stay.</li>
+          <li>
+            At the border you may be asked for a return ticket, proof of where you are staying, and
+            proof you can cover your stay.
+          </li>
+          <li>
+            Travelling with a child, you may be asked to prove your relationship to them, for
+            example with a birth or adoption certificate.
+          </li>
+        </ul>
+        <p class="small">Official sources:</p>
+        <ul class="sources" role="list">
+          @for (s of entrySources; track s.href) {
+            <li>
+              <a [href]="s.href" target="_blank" rel="noopener"
+                >{{ s.label }}<span class="visually-hidden"> (opens in a new tab)</span></a
+              >
+            </li>
+          }
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h3 class="h3">Nearest airports</h3>
+        <dl class="airports">
+          <dt>Mérida</dt>
+          <dd><strong>MID</strong> Mérida International Airport (Manuel Crescencio Rejón)</dd>
+          <dt>Cancún</dt>
+          <dd><strong>CUN</strong> Cancún International Airport</dd>
+        </dl>
+        <p>
+          Cancún is in the state of Quintana Roo, which charges visitors an entry tax. You can pay
+          it online, and you show proof of payment when you leave.
+        </p>
+        <ul class="sources" role="list">
+          <li>
+            <a href="https://www.asur.com.mx" target="_blank" rel="noopener"
+              >ASUR, the operator of both airports<span class="visually-hidden">
+                (opens in a new tab)</span
+              ></a
+            >
+          </li>
+          <li>
+            <a href="https://www.visitax.gob.mx/sitio/" target="_blank" rel="noopener"
+              >Visitax, the Quintana Roo entry tax<span class="visually-hidden">
+                (opens in a new tab)</span
+              ></a
+            >
+          </li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h3 class="h3">Accessibility</h3>
+        <ul class="ticks">
+          <li>
+            Tell the airline about wheelchairs, equipment or assistance when you book, not at the
+            airport.
+          </li>
+          <li>Ask for a seat that suits your child's needs, and for help through the airport.</li>
+          <li>
+            Tell your programme consultant what your child needs, so it can be planned before you
+            arrive.
+          </li>
+        </ul>
+        <p class="note">
+          <!-- PLACEHOLDER: clinic accessibility details are not published. -->
+          <span class="placeholder-note">To be confirmed</span>
+          Access details for each clinic.
+        </p>
+      </article>
+
+      <article class="panel">
+        <h3 class="h3">What to bring</h3>
+        <ul class="ticks">
+          <li>Your child's medicines in their original packaging, with the prescription.</li>
+          <li>
+            Copies of medical records, on paper and digitally: assessments, imaging, therapy
+            summaries.
+          </li>
+          <li>Mobility aids, equipment and comfort items your child relies on.</li>
+          <li>
+            Anything that may be taxed or restricted must be declared to Mexican customs. Check the
+            rules before you travel.
+          </li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h3 class="h3">Records to carry home</h3>
+        <p>
+          Keep the protocol documentation the clinical team gives you with your passports, not in
+          checked luggage. Your home clinicians will want to review it.
+        </p>
+        <p class="note">
+          <!-- PLACEHOLDER: list of documents to be confirmed by the clinical team. -->
+          <span class="placeholder-note">To be confirmed</span>
+          Which documents you receive.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="checklist" aria-labelledby="checklist-h">
+  <div class="wrap check-cols">
+    <div>
+      <h2 class="h2" id="checklist-h">Pre-arrival Checklist</h2>
+      <p class="lede">
+        Tick each item as you go. Your programme consultant can help with any of them.
+      </p>
+      <p class="small">
+        Questions: <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>. We reply
+        {{ contact.responseTime }}.
+      </p>
+    </div>
+    <app-pre-arrival-checklist />
+  </div>
+</section>
+
+<section class="section tint" aria-labelledby="next-h">
+  <div class="wrap next">
+    <h2 class="h2" id="next-h">The First Step Is a Conversation</h2>
+    <div class="actions">
+      <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+      <a class="btn btn-ghost" routerLink="/locations">See locations</a>
+    </div>
+  </div>
+</section>
