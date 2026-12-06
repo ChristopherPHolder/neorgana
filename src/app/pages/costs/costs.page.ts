@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CONTACT, INTEGRATION_THERAPIES, LOCATIONS } from '../../content/site';
+import { CONTACT, INTEGRATION_THERAPIES, LOCATIONS, therapyInText } from '../../content/site';
 import { PageHeader } from '../../ui/page-header';
 
 interface Factor {
@@ -31,7 +31,7 @@ export class CostsPage {
     },
     {
       name: 'Which integration therapies',
-      detail: `${INTEGRATION_THERAPIES.join(', ')}. Your child is re-evaluated on arrival to decide which ones they qualify for.`,
+      detail: `${INTEGRATION_THERAPIES.map(therapyInText).join(', ')}. Your child is re-evaluated on arrival to decide which ones they qualify for.`,
     },
     {
       name: 'How long preparation takes',

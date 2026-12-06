@@ -154,6 +154,10 @@ export const INTEGRATION_THERAPIES: readonly string[] = [
   'Neuroadaptive strategies',
 ];
 
+/** A therapy name as it reads mid-sentence: generic terms in lower case, NeuroPhysiotherapy kept as a name. */
+export const therapyInText = (name: string): string =>
+  name === 'NeuroPhysiotherapy' ? name : name.toLowerCase();
+
 export interface Location {
   readonly slug: string;
   readonly name: string;

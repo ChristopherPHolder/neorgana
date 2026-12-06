@@ -1,4 +1,4 @@
-import { CUSTODY_STEPS, INTEGRATION_THERAPIES, STAGES } from '../../content/site';
+import { CUSTODY_STEPS, INTEGRATION_THERAPIES, STAGES, therapyInText } from '../../content/site';
 
 /**
  * Glossary terms for /glossary.
@@ -208,7 +208,7 @@ export const TERMS: readonly Term[] = [
     aka: 'cellular integration therapies',
     def: [
       'Supportive therapies given before, during and after administration. Regeneration is more than cell administration.',
-      `There are ${INTEGRATION_THERAPIES.length}: ${INTEGRATION_THERAPIES.join(', ')}. Each child is re-evaluated on arrival to decide which ones they qualify for.`,
+      `There are ${INTEGRATION_THERAPIES.length}: ${INTEGRATION_THERAPIES.map(therapyInText).join(', ')}. Each child is re-evaluated on arrival to decide which ones they qualify for.`,
     ],
     see: [
       'neurophysiotherapy',
