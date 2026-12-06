@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+.doc {
+  display: grid;
+  gap: 2rem 4rem;
+  padding-bottom: clamp(3.5rem, 9vw, 6rem);
+}
+
+@media (min-width: 64rem) {
+  .doc {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+  }
+
+  .meta {
+    position: sticky;
+    top: calc(var(--hdr) + 1.5rem);
+  }
+}
+
+.meta {
+  border-top: 1.5px solid var(--ink);
+}
+
+.meta p {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.k {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  scroll-margin-top: calc(var(--hdr) + 1rem);
+}
+
+.prose a {
+  overflow-wrap: anywhere;
+}

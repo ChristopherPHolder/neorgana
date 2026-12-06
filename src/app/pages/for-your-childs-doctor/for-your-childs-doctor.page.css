@@ -1,0 +1,174 @@
+:host {
+  display: block;
+}
+
+.block {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.block.tint {
+  background: #fbf9f5;
+}
+
+.split {
+  display: grid;
+  gap: 1rem 4rem;
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+  }
+}
+
+.side {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--ink-2);
+}
+
+.body {
+  max-width: var(--measure);
+}
+
+.body p,
+p.body {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+/* ---------- Fact tables ---------- */
+
+.facts {
+  margin: 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.facts > div {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+@media (min-width: 40rem) {
+  .facts > div {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+.facts dt {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.facts.compact {
+  border-top-width: 1px;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Protocol ---------- */
+
+.stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+
+.stages li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.stages p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-2);
+}
+
+.n {
+  font-family: var(--disp);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Study ---------- */
+
+.study {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cornflower-text);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.cite {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--muted-text);
+  overflow-wrap: anywhere;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 1rem 0 0;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* ---------- Handover pack ---------- */
+
+.pack {
+  margin: 0;
+  padding-left: 1.25rem;
+  max-width: 62ch;
+}
+
+.pack li {
+  margin-bottom: 0.5rem;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .block {
+    padding-block: 1rem;
+    break-inside: avoid;
+  }
+
+  .block.tint {
+    background: none;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  }
+
+  .study {
+    border-left-width: 1px;
+  }
+}

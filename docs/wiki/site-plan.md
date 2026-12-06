@@ -49,7 +49,7 @@ The first plan for the rebuild's public site, written on 2026-12-06 from [PRODUC
 | Locations, Plan your visit, Dubai                | #10   | Merged (#15, #18) |
 | Consultation, Contact, Share your story          | #11   | In progress       |
 | Stories, FAQ, legal, Not found                   | #12   | Merged (#19)      |
-| Pages from research                              | #20   | Planned           |
+| Pages from research                              | #20   | Merged            |
 | Compliance copy pass and claims register         | #21   | Planned           |
 | Localisation (es-MX, Arabic-ready)               | #23   | Planned           |
 

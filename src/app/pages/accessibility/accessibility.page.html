@@ -1,0 +1,92 @@
+<app-page-header
+  title="Accessibility Statement"
+  lede="Many families read this site on a phone, while travelling, in a second language, or with a disability of their own or their child’s. It should work for all of them."
+/>
+
+<div class="wrap doc">
+  <div class="meta">
+    <p><span class="k">Standard</span> WCAG 2.2, level AA</p>
+    <p><span class="k">Status</span> Target, not yet audited</p>
+    <p><span class="k">Prepared</span> {{ statement.prepared }}</p>
+    <p><span class="k">Last reviewed</span> {{ statement.reviewed }}</p>
+  </div>
+
+  <div class="prose">
+    <h2 id="commitment">Our Commitment</h2>
+    <p>
+      We aim for this website to meet the
+      <a [href]="statement.wcag" target="_blank" rel="noopener"
+        >Web Content Accessibility Guidelines (WCAG) 2.2<span class="visually-hidden">
+          (opens in a new tab)</span
+        ></a
+      >
+      at level AA. This statement covers this website. It does not cover the booking portal, the
+      patient portals or the websites we link to.
+    </p>
+
+    <h2 id="status">Where We Are</h2>
+    <!-- PLACEHOLDER: no independent audit yet. Replace with the audit's date and result. -->
+    <p>
+      <span class="placeholder-note">Placeholder</span> This site has not yet been audited
+      independently. We check each page ourselves before it is published, and we will publish the
+      result of an independent audit here when one is done.
+    </p>
+    <p>What we check on every page:</p>
+    <ul>
+      <li>it can be used with a keyboard alone, with a visible focus indicator;</li>
+      <li>headings, landmarks and labels make sense to a screen reader;</li>
+      <li>text and controls meet AA colour contrast;</li>
+      <li>buttons and stand-alone links are at least 44 pixels tall, for a finger on a phone;</li>
+      <li>the page reflows at narrow widths and when text is enlarged;</li>
+      <li>movement is reduced when your device asks for reduced motion;</li>
+      <li>forms tie every error message to its field;</li>
+      <li>nothing is timed, and the site sets no cookies.</li>
+    </ul>
+
+    <h2 id="limits">Known Limitations</h2>
+    <ul>
+      <li>
+        <strong>English only.</strong> The site is not yet available in Spanish or Arabic. A
+        decision on translation is open.
+      </li>
+      <li>
+        <strong>Documents from other organisations.</strong> Some links open PDFs published by
+        others, such as the MuseCell Innovations® white paper and the ISSCR patient guide. We cannot
+        make those documents accessible.
+      </li>
+      <li>
+        <strong>The booking portal.</strong> “Book a consultation” leads to a separate booking
+        system, which this statement does not yet cover.
+      </li>
+      <li>
+        <strong>Clinic access.</strong> We have not yet published the physical accessibility of the
+        clinics, such as step-free access and accessible rooms.
+        <a routerLink="/plan-your-visit">Plan your visit</a> will carry it when we do.
+      </li>
+      <li>
+        <strong>Placeholders.</strong> Some content is still marked as a placeholder, such as the
+        authorisation certificate. When it arrives as an image or a document, it will need a text
+        alternative.
+      </li>
+    </ul>
+
+    <h2 id="report">Tell Us About a Problem</h2>
+    <p>
+      If something on this site does not work for you, or you need information in another format,
+      please write to <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>. It helps to
+      tell us:
+    </p>
+    <ul>
+      <li>the page, or what you were trying to do;</li>
+      <li>what happened;</li>
+      <li>the device, browser and any assistive technology you use.</li>
+    </ul>
+    <p>
+      A real person will read it and reply {{ contact.responseTime }}. You can also ask about
+      anything on this site in a complimentary consultation, by video or telephone.
+    </p>
+
+    <h2 id="who">Who Is Responsible</h2>
+    <p>{{ contact.entity }}, {{ contact.city }}.</p>
+  </div>
+</div>
