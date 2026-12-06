@@ -1,0 +1,240 @@
+<app-page-header
+  title="For Your Child’s Doctor"
+  lede="A summary for the child’s neurologist or paediatrician: what the protocol involves, the level of evidence behind it, the documentation the family brings home, and how to reach the clinical team."
+>
+  <div class="actions no-print">
+    <button type="button" class="btn btn-primary" (click)="print()">Print this page</button>
+  </div>
+</app-page-header>
+
+<section class="block" aria-labelledby="glance-h">
+  <div class="wrap split">
+    <h2 class="h2" id="glance-h">Summary</h2>
+    <dl class="facts">
+      <div>
+        <dt>Programme</dt>
+        <dd>
+          Neorgana® Paediatric NeuroRegeneration Program. {{ contact.entity }}, {{ contact.city }}.
+        </dd>
+      </div>
+      <div>
+        <dt>Product</dt>
+        <dd>
+          Dezawa MuseCells® (multilineage-differentiating stress-enduring cells), supplied under
+          authorisation from MuseCell Innovations®, the IP owner. Platform developed in Dr. Mari
+          Dezawa’s laboratory, Tohoku University.
+        </dd>
+      </div>
+      <div>
+        <dt>Routes</dt>
+        <dd>Intranasal, intravenous, or both. Chosen per child by the clinical team.</dd>
+      </div>
+      <div>
+        <dt>Dose and schedule</dt>
+        <dd>
+          <!-- PLACEHOLDER: dose, cell numbers and number of administrations (clinical team). -->
+          <span class="placeholder-note">Placeholder</span> Not yet published. Request it from the
+          clinical team.
+        </dd>
+      </div>
+      <div>
+        <dt>Regulatory status</dt>
+        <dd>
+          Investigational. Not approved by the EMA, FDA, PMDA or TGA for any paediatric neurological
+          indication.
+          <!-- PLACEHOLDER: status in México, and licence and permit numbers (open decision D23). -->
+          <span class="placeholder-note">Placeholder</span> Status in México to be confirmed with
+          counsel.
+        </dd>
+      </div>
+      <div>
+        <dt>Sites</dt>
+        <dd>
+          @for (l of active; track l.slug; let last = $last) {
+            {{ l.name }}, {{ l.country }}: {{ l.summary }}
+            @if (!last) {
+              <br />
+            }
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Responsible clinician</dt>
+        <dd>{{ director.name }}, {{ director.role }}.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="protocol-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="protocol-h">Protocol</h2>
+      <p class="side">
+        Candidacy requires clinical review. Treatment decisions, including the route, are made by
+        the clinical team for each child.
+      </p>
+    </div>
+    <ol class="stages" role="list">
+      @for (s of stages; track s.n) {
+        <li>
+          <span class="n" aria-hidden="true">{{ s.n }}</span>
+          <div>
+            <h3 class="h3">{{ s.name }}</h3>
+            @switch (s.n) {
+              @case (1) {
+                <p>
+                  Paediatric intake and functional neurological review. Sets the baseline and the
+                  plan.
+                </p>
+              }
+              @case (2) {
+                <p>
+                  Adjunctive therapies: {{ therapies }}. Eligibility for each is reassessed on
+                  arrival. They continue during and after administration.
+                </p>
+              }
+              @case (3) {
+                <p>
+                  Preparation continues until the team judges the child ready. Duration varies by
+                  child.
+                </p>
+              }
+              @case (4) {
+                <p>
+                  Administration under medical oversight, after the clinic has confirmed the batch
+                  is matched to the patient. Emergency medicine and anaesthesiology are on the
+                  clinical team.
+                </p>
+              }
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="evidence-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="evidence-h">Level of Evidence</h2>
+      <p class="side">
+        There are no controlled efficacy data for this protocol. The programme has not published
+        outcome data.
+      </p>
+    </div>
+    <div>
+      <p class="body">
+        The cell platform was first described in PNAS in 2010. MuseCell Innovations® maintains a
+        public hub of more than 120 studies. The published clinical study closest to the programme’s
+        population is the SHIELD trial.
+      </p>
+      <article class="study" aria-labelledby="shield-h">
+        <h3 class="h3" id="shield-h">SHIELD trial</h3>
+        <p class="cite">
+          Sato Y, et al. Stem Cells Translational Medicine 2024;13(11):1053–1066.
+          <a [href]="sources.shield" target="_blank" rel="noopener"
+            >doi:10.1093/stcltm/szae071<span class="visually-hidden"> (opens in a new tab)</span></a
+          >
+        </p>
+        <dl class="facts compact">
+          <div>
+            <dt>Population</dt>
+            <dd>
+              Nine neonates with moderate to severe hypoxic-ischaemic encephalopathy, all receiving
+              therapeutic hypothermia.
+            </dd>
+          </div>
+          <div>
+            <dt>Design</dt>
+            <dd>Single-centre, open-label, dose-escalation. No control group.</dd>
+          </div>
+          <div>
+            <dt>Intervention</dt>
+            <dd>One intravenous dose of a Muse cell-based product at 5–14 days of age.</dd>
+          </div>
+          <div>
+            <dt>Endpoint</dt>
+            <dd>Safety and tolerability: adverse events within 12 weeks.</dd>
+          </div>
+          <div>
+            <dt>Reported</dt>
+            <dd>
+              No significant adverse events. One mild, self-resolving liver-enzyme rise possibly
+              related to the product. All nine survived; six of nine had normal developmental
+              quotients at follow-up.
+            </dd>
+          </div>
+          <div>
+            <dt>Limits</dt>
+            <dd>
+              Without a comparison group, the developmental results cannot be attributed to the
+              cells. It did not study older children, cerebral palsy, autism spectrum disorder,
+              genetic conditions or intranasal delivery. The authors call the findings preliminary
+              and state that a randomised controlled study is warranted.
+            </dd>
+          </div>
+        </dl>
+        <p class="links no-print">
+          <a [href]="sources.shieldRegistry" target="_blank" rel="noopener"
+            >Registry entry NCT04261335<span class="visually-hidden"> (opens in a new tab)</span></a
+          >
+          <a routerLink="/science">Research library</a>
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="pack-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="pack-h">Documentation the Family Brings Home</h2>
+      <p class="side">
+        Families can ask for the protocol documentation before treatment, to review with you, and
+        receive a copy of their signed consent form.
+      </p>
+    </div>
+    <div>
+      <!-- PLACEHOLDER: the handover pack is proposed, not yet defined (see the component). -->
+      <p class="body">
+        <span class="placeholder-note">Placeholder</span> The clinical team has not yet published
+        the contents of the handover pack. The research behind this site proposes:
+      </p>
+      <ul class="pack">
+        @for (item of pack; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block tint" aria-labelledby="contact-h">
+  <div class="wrap split">
+    <h2 class="h2" id="contact-h">Contacting the Clinical Team</h2>
+    <div class="body">
+      <p>
+        Write to <a [href]="'mailto:' + contact.email">{{ contact.email }}</a> with “Clinician
+        enquiry” in the subject line, your name, role and institution, and the family’s consent to
+        discuss their child. Enquiries are answered {{ contact.responseTime }}.
+      </p>
+      <p>Please do not send clinical records by email. The team will arrange a route for them.</p>
+      <p>
+        <!-- PLACEHOLDER: direct clinician-to-clinician line and adverse-event reporting route. -->
+        <span class="placeholder-note">Placeholder</span> A direct line to the medical director and
+        a route for reporting adverse events after the family returns home are not yet published.
+        For any urgent concern, follow your local emergency pathway.
+      </p>
+      <p class="small no-print">
+        Families and clinicians may also find the
+        <a [href]="sources.isscr" target="_blank" rel="noopener"
+          >ISSCR patient guide<span class="visually-hidden"> (opens in a new tab)</span></a
+        >
+        useful. Our answers to each of its questions are on
+        <a routerLink="/questions-to-ask">Questions to ask any clinic</a>.
+      </p>
+    </div>
+  </div>
+</section>

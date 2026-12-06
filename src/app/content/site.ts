@@ -33,6 +33,7 @@ export const FOOTER_NAV: readonly { readonly title: string; readonly items: read
         { label: 'Authenticity', path: '/authenticity' },
         { label: 'The science', path: '/science' },
         { label: 'Clinical team', path: '/team' },
+        { label: 'For your child’s doctor', path: '/for-your-childs-doctor' },
       ],
     },
     {
@@ -40,6 +41,8 @@ export const FOOTER_NAV: readonly { readonly title: string; readonly items: read
       items: [
         { label: 'Family stories', path: '/stories' },
         { label: 'Share your story', path: '/share-your-story' },
+        { label: 'Questions to ask any clinic', path: '/questions-to-ask' },
+        { label: 'Costs & what is included', path: '/costs' },
         { label: 'Plan your visit', path: '/plan-your-visit' },
         { label: 'Locations', path: '/locations' },
         { label: 'Dubai registration', path: '/dubai' },
@@ -60,6 +63,8 @@ export const FOOTER_NAV: readonly { readonly title: string; readonly items: read
         { label: 'Privacy policy', path: '/privacy-policy' },
         { label: 'Terms & conditions', path: '/terms-and-conditions' },
         { label: 'Medical document notice', path: '/medical-document-notice' },
+        { label: 'Accessibility', path: '/accessibility' },
+        { label: 'Stories & photos policy', path: '/stories-policy' },
       ],
     },
   ];

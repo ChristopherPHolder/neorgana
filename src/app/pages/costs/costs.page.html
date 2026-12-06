@@ -1,0 +1,139 @@
+<app-page-header
+  title="Costs and What Is Included"
+  lede="We do not publish prices. Every child’s plan is different, so the cost is set for your child and given to you in writing before you commit to anything."
+/>
+
+<section class="block" aria-labelledby="how-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="how-h">How Cost Is Set</h2>
+      <p class="side">
+        You will never be asked to pay or commit before you have a written quote for your child.
+      </p>
+    </div>
+    <ol class="steps" role="list">
+      <li>
+        <span class="n" aria-hidden="true">1</span>
+        <div>
+          <h3 class="h3">A complimentary consultation</h3>
+          <p>
+            One hour, by video or telephone, with a Neorgana programme consultant. It costs nothing
+            and carries no obligation.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">2</span>
+        <div>
+          <h3 class="h3">A candidacy review</h3>
+          <p>
+            The clinical team decides whether the programme may be right for your child. You can
+            share medical records if you choose to.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">3</span>
+        <div>
+          <h3 class="h3">A written quote</h3>
+          <p>A quote for your child’s plan, in writing, before any commitment.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">4</span>
+        <div>
+          <h3 class="h3">Your decision, in your time</h3>
+          <p>
+            Read it, ask about every line, and talk to your child’s doctor. The ISSCR patient guide
+            says families should not be rushed, and we agree.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block tint" aria-labelledby="factors-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="factors-h">What Affects the Cost</h2>
+      <p class="side">These are the parts of a plan that differ from one child to the next.</p>
+    </div>
+    <dl class="factors">
+      @for (f of factors; track f.name) {
+        <div>
+          <dt>{{ f.name }}</dt>
+          <dd>{{ f.detail }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="cover-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="cover-h">What a Quote Should Cover</h2>
+      <p class="side">Ask for each of these in writing, so nothing is left to assumption.</p>
+    </div>
+    <div>
+      <!-- PLACEHOLDER: inclusions, exclusions and payment terms (research §8, question 8). -->
+      <p class="body">
+        <span class="placeholder-note">Placeholder</span> We have not yet published what a quote
+        includes and excludes. Until we do, ask whether yours covers:
+      </p>
+      <ul class="cover">
+        <li>the neurological assessment</li>
+        <li>the integration therapies, and how many sessions</li>
+        <li>the administration of the cells</li>
+        <li>accommodation, and transfers to and from the clinic</li>
+        <li>extra days, if preparation takes longer</li>
+        <li>emergency care, and who pays for it</li>
+        <li>follow-up after you go home</li>
+      </ul>
+      <p class="body">
+        Payment, cancellation and refund terms will be set out in the written quote and in our
+        <a routerLink="/terms-and-conditions">terms and conditions</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="ask-h">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" id="ask-h">Questions to Ask About Cost</h2>
+      <p class="side">
+        From the ISSCR guide. Ask them of any clinic you are considering, including ours.
+      </p>
+    </div>
+    <div>
+      <ol class="questions">
+        @for (q of questions; track q) {
+          <li>{{ q }}</li>
+        }
+      </ol>
+      <p class="body note">
+        Insurance cover is a question for your insurer. Please do not upload financial or insurance
+        documents when you book: the consultation form is for medical records only.
+      </p>
+      <a class="more" routerLink="/questions-to-ask" fragment="cost"
+        >All the ISSCR questions, with our answers</a
+      >
+    </div>
+  </div>
+</section>
+
+<section class="section tint" aria-labelledby="book-h">
+  <div class="wrap cta">
+    <div>
+      <h2 class="h2" id="book-h">Start With a Conversation</h2>
+      <p class="lede">
+        A complimentary one-hour consultation, by video or telephone. There is no obligation. Or
+        write to <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>: a real person will
+        reply {{ contact.responseTime }}.
+      </p>
+    </div>
+    <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+  </div>
+</section>

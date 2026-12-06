@@ -1,0 +1,157 @@
+:host {
+  display: block;
+}
+
+.block {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.block.tint {
+  background: #fbf9f5;
+}
+
+.split {
+  display: grid;
+  gap: 1rem 4rem;
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+.side {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--ink-2);
+}
+
+.body {
+  max-width: var(--measure);
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+/* ---------- Steps ---------- */
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.steps p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ink-2);
+}
+
+.n {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid var(--rose-deep);
+  border-radius: 50%;
+  font-family: var(--disp);
+  font-weight: 600;
+  color: var(--rose-deep);
+}
+
+/* ---------- Factors ---------- */
+
+.factors {
+  margin: 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.factors > div {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+@media (min-width: 40rem) {
+  .factors > div {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+}
+
+.factors dt {
+  font-family: var(--disp);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.factors dd {
+  margin: 0;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- Lists ---------- */
+
+.cover,
+.questions {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+  max-width: 62ch;
+}
+
+.cover li,
+.questions li {
+  margin-bottom: 0.5rem;
+  text-wrap: pretty;
+}
+
+.questions li {
+  padding-left: 0.25rem;
+  font-weight: 600;
+}
+
+.note {
+  color: var(--ink-2);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* ---------- Call to action ---------- */
+
+.cta {
+  display: grid;
+  gap: 1rem 3rem;
+  align-items: end;
+}
+
+.cta .lede {
+  margin: 0;
+}
+
+.cta .btn {
+  justify-self: start;
+}
+
+@media (min-width: 48rem) {
+  .cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

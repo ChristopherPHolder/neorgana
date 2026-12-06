@@ -1,0 +1,127 @@
+<app-page-header
+  title="Questions to Ask Any Clinic, Including Ours"
+  lede="The International Society for Stem Cell Research (ISSCR) publishes a guide for families considering a stem cell treatment. These are all {{
+    total
+  }} questions it tells you to ask. Our answer sits beside each one. Where we have not published an answer, ask us in your consultation."
+>
+  <div class="actions no-print">
+    <button type="button" class="btn btn-primary" (click)="print()">Print this list</button>
+    <a class="btn btn-ghost" [href]="isscr.guide" target="_blank" rel="noopener"
+      >Read the ISSCR guide<span class="visually-hidden"> (opens in a new tab)</span></a
+    >
+  </div>
+</app-page-header>
+
+<div class="wrap intro">
+  <div class="prose">
+    <p>
+      Take this list to every clinic you are considering. Tick a question when you have an answer
+      you can check, not only an answer you are told. A good clinic will welcome every one of them.
+    </p>
+    <p class="print-only">
+      Questions from the ISSCR Guide to Stem Cell Treatments (February 2024):
+      {{ isscr.guide }}
+    </p>
+  </div>
+  <nav class="topics no-print" aria-labelledby="topics-h">
+    <h2 id="topics-h" class="topics-h">Jump to</h2>
+    <ul role="list">
+      @for (g of groups; track g.id) {
+        <li>
+          <a [routerLink]="[]" [fragment]="g.id">{{ g.title }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+</div>
+
+@for (g of groups; track g.id) {
+  <section class="group" [id]="g.id" [attr.aria-labelledby]="g.id + '-h'">
+    <div class="wrap">
+      <h2 class="h2" [id]="g.id + '-h'">{{ g.title }}</h2>
+      <ol class="items" role="list">
+        @for (item of g.items; track item.id) {
+          <li class="item">
+            <div class="q-col">
+              <input type="checkbox" [id]="'q-' + item.id" />
+              <h3 class="q">
+                <label [for]="'q-' + item.id">{{ item.q }}</label>
+              </h3>
+            </div>
+            <div class="a-col">
+              <p class="a-label">Our answer</p>
+              @for (para of item.answer; track $index) {
+                <p>{{ para }}</p>
+              } @empty {
+                <p class="none">We have not published an answer to this yet.</p>
+              }
+              @if (item.placeholder) {
+                <!-- PLACEHOLDER: a fact the team still has to supply (see questions.content.ts). -->
+                <p><span class="placeholder-note">Placeholder</span> {{ item.placeholder }}</p>
+              }
+              @if (item.ask) {
+                <p class="ask">Ask us in your consultation</p>
+              }
+              @if (item.links) {
+                <p class="more no-print">
+                  @for (l of item.links; track l.path) {
+                    <a [routerLink]="l.path" [fragment]="l.fragment">{{ l.label }}</a>
+                  }
+                </p>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+}
+
+<section class="section tint" aria-labelledby="also-h">
+  <div class="wrap also">
+    <h2 class="h2" id="also-h">Two More Things the Guide Asks For</h2>
+    <div class="also-grid">
+      <div>
+        <h3 class="h3">A written consent form</h3>
+        <p>
+          The ISSCR says you should receive a written consent form before any treatment. It should
+          say plainly that the treatment is unproven and list its specific risks. You or your
+          child’s legal representative sign it, and you keep a copy.
+        </p>
+      </div>
+      <div>
+        <h3 class="h3">A second opinion</h3>
+        <p>
+          The guide encourages a second opinion, and says families should not be rushed. Talk to
+          your child’s own doctor. We have written a page for them.
+        </p>
+        <a class="link no-print" routerLink="/for-your-childs-doctor"
+          >Information for your child’s doctor</a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section no-print" aria-labelledby="ask-h">
+  <div class="wrap cta">
+    <div>
+      <h2 class="h2" id="ask-h">Ask Us Directly</h2>
+      <p class="lede">
+        Bring this list to a complimentary one-hour consultation, by video or telephone, with no
+        obligation. Ask every question on it.
+      </p>
+    </div>
+    <a class="btn btn-primary" routerLink="/consultation">Book a consultation</a>
+  </div>
+  <p class="wrap small source">
+    Questions from the
+    <a [href]="isscr.pdf" target="_blank" rel="noopener"
+      >ISSCR Guide to Stem Cell Treatments<span class="visually-hidden">
+        (PDF, opens in a new tab)</span
+      ></a
+    >
+    (February 2024), last checked {{ isscr.checked }}. Your ticks stay on this page only. Nothing is
+    saved or sent anywhere.
+  </p>
+</section>

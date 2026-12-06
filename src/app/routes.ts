@@ -47,6 +47,22 @@ export const ROUTES: Routes = [
           import('./pages/authenticity/authenticity.page').then((m) => m.AuthenticityPage),
       },
       {
+        path: 'questions-to-ask',
+        title: 'Questions to ask any clinic' + SUFFIX,
+        loadComponent: () =>
+          import('./pages/questions-to-ask/questions-to-ask.page').then(
+            (m) => m.QuestionsToAskPage,
+          ),
+      },
+      {
+        path: 'for-your-childs-doctor',
+        title: 'For your child’s doctor' + SUFFIX,
+        loadComponent: () =>
+          import('./pages/for-your-childs-doctor/for-your-childs-doctor.page').then(
+            (m) => m.ForYourChildsDoctorPage,
+          ),
+      },
+      {
         path: 'science',
         title: 'The science' + SUFFIX,
         loadComponent: () => import('./pages/science/science.page').then((m) => m.SciencePage),
@@ -72,6 +88,11 @@ export const ROUTES: Routes = [
         title: 'Plan your visit' + SUFFIX,
         loadComponent: () =>
           import('./pages/plan-your-visit/plan-your-visit.page').then((m) => m.PlanYourVisitPage),
+      },
+      {
+        path: 'costs',
+        title: 'Costs & what is included' + SUFFIX,
+        loadComponent: () => import('./pages/costs/costs.page').then((m) => m.CostsPage),
       },
       {
         path: 'stories',
@@ -133,6 +154,18 @@ export const ROUTES: Routes = [
           import('./pages/medical-document-notice/medical-document-notice.page').then(
             (m) => m.MedicalDocumentNoticePage,
           ),
+      },
+      {
+        path: 'accessibility',
+        title: 'Accessibility statement' + SUFFIX,
+        loadComponent: () =>
+          import('./pages/accessibility/accessibility.page').then((m) => m.AccessibilityPage),
+      },
+      {
+        path: 'stories-policy',
+        title: 'Stories & photos policy' + SUFFIX,
+        loadComponent: () =>
+          import('./pages/stories-policy/stories-policy.page').then((m) => m.StoriesPolicyPage),
       },
       {
         path: '**',

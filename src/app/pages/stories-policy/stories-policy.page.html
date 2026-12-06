@@ -1,0 +1,118 @@
+<app-page-header
+  title="How We Handle Family Stories and Photos"
+  lede="A family’s story belongs to that family. This page explains how we ask for permission, how a story is used, and how to take it back."
+>
+  <!-- PLACEHOLDER: draft policy for the rebuild; counsel must review it before launch. -->
+  <p class="placeholder-note">Draft policy, to be reviewed by counsel before publishing</p>
+</app-page-header>
+
+<section class="block" aria-labelledby="promises-h">
+  <div class="wrap split">
+    <h2 class="h2" id="promises-h">Four Promises</h2>
+    <ol class="promises" role="list">
+      @for (p of promises; track p.title) {
+        <li>
+          <h3 class="statement">{{ p.title }}</h3>
+          <p>{{ p.body }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="consent-h">
+  <div class="wrap split">
+    <h2 class="h2" id="consent-h">Permission for Each Use</h2>
+    <div class="prose">
+      <p>
+        We ask for permission separately for each way a story might be used. Every box starts
+        unticked, and saying no to one does not affect the others.
+      </p>
+      <ul>
+        <li>on this website;</li>
+        <li>on Neorgana’s social media;</li>
+        <li>in translation, for example into Spanish or Arabic;</li>
+        <li>with a photo.</li>
+      </ul>
+      <p>
+        <strong>Photos are always optional.</strong> A photo that shows your child is used only with
+        its own written permission, for each use, and never with your child’s name.
+      </p>
+      <p>
+        <strong>Who can give permission.</strong> A parent or legal guardian with parental
+        responsibility for the child. We keep a record of who gave permission, when, and for which
+        wording.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="block tint" aria-labelledby="describe-h">
+  <div class="wrap split">
+    <h2 class="h2" id="describe-h">What a Story Describes</h2>
+    <div class="prose">
+      <p>
+        A story on this site describes your family’s experience of care: how the team spoke with
+        you, how your child was looked after, the practical side of travel and treatment, and
+        whether you felt heard.
+      </p>
+      <p>
+        It never describes a clinical change in your child. One family’s experience is not evidence
+        that a treatment works, and the
+        <a [href]="isscr" target="_blank" rel="noopener"
+          >ISSCR patient guide<span class="visually-hidden"> (opens in a new tab)</span></a
+        >
+        lists claims based on patient testimonials as a warning sign. We agree with it, so we may
+        ask to leave out sentences about results.
+      </p>
+      <p>Every story and every quote is shown beside these words, in full:</p>
+      <p class="disclaimer">{{ disclaimer }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="withdraw-h">
+  <div class="wrap split">
+    <h2 class="h2" id="withdraw-h">Withdrawing Your Story</h2>
+    <div class="prose">
+      <p>
+        Write to <a [href]="'mailto:' + contact.email">{{ contact.email }}</a> with “Withdraw my
+        story” in the subject line. You can withdraw all of your permissions, or only one, such as
+        the photo.
+      </p>
+      <p>
+        We remove the story from this website and from Neorgana’s social media, and tell you when it
+        is done.
+      </p>
+      <!-- PLACEHOLDER: the time to remove a story is not yet set (counsel, with the team). -->
+      <p>
+        <span class="placeholder-note">Placeholder</span> How long removal takes is still to be
+        confirmed.
+      </p>
+      <p>
+        We will be honest about one limit: we cannot recall copies that other people have already
+        shared, or printed material that has already been handed out.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="today-h">
+  <div class="wrap split">
+    <h2 class="h2" id="today-h">Stories on This Site Today</h2>
+    <div class="prose">
+      <p>
+        The family stories on this site are marked as placeholders until written permission is
+        confirmed for each one. None is presented as a verified family until it is.
+      </p>
+      <p>
+        How we handle the personal information in a story is set out in our
+        <a routerLink="/privacy-policy">privacy policy</a>.
+      </p>
+      <p class="links">
+        <a routerLink="/stories">Family stories</a>
+        <a routerLink="/share-your-story">Share your story</a>
+      </p>
+    </div>
+  </div>
+</section>
